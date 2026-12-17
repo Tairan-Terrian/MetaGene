@@ -2,10 +2,13 @@
 from dataclasses import dataclass
 from pathlib import Path
 import json
+import os
 import time
 import warnings
 import numpy as np
 import pandas as pd
+# Set before initializing CUDA, including when a worker is invoked directly.
+os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -92,11 +95,14 @@ class Fit:
 def _tensors(features,pairs,normalizer,graphs,names,device):
     x=torch.as_tensor(normalizer.transform(features),device=device)
     p=torch.as_tensor(pairs,device=device)
-    gs={g:normalized_graph(graphs[g],len(features),device) for g in names}
+    gs={g:normalized_graph(graphs[g],len(features),device).to_dense() for g in names}
     return x,p,gs
 
 
 def fit(features,pairs,labels,graphs,train,val,variant,seed,config,device):
+    # The 898-node operators fit in memory. Dense GEMM avoids unordered
+    # sparse CUDA reductions and keeps the same normalized adjacency.
+    torch.use_deterministic_algorithms(True)
     torch.set_num_threads(4); torch.manual_seed(seed); np.random.seed(seed)
     normalizer=FeatureNormalizer.fit(features,np.unique(pairs[train]))
     delta=labels.dlfc.to_numpy(np.float32)
@@ -110,9 +116,9 @@ def fit(features,pairs,labels,graphs,train,val,variant,seed,config,device):
         dv=xgb.QuantileDMatrix(z[val],label=(delta[val]<-1).astype(float),ref=ds,max_bin=64)
         both_classes=len(np.unique(delta[val]<-1))==2
         params=dict(device=device,tree_method='hist',max_depth=3,max_bin=64,eta=.04,subsample=.8,colsample_bytree=.8,reg_lambda=10,nthread=4,seed=seed,objective='binary:logistic',eval_metric='aucpr' if both_classes else 'logloss')
-        h={}; classifier=xgb.train(params,ds,500,[(dv,'validation')],early_stopping_rounds=25,maximize=both_classes,evals_result=h,verbose_eval=False)
+        h={}; classifier=xgb.train(params,ds,500,evals=[(dv,'validation')],early_stopping_rounds=25,maximize=both_classes,evals_result=h,verbose_eval=False)
         ds.set_label(delta[train]);dv.set_label(delta[val]);params.update(objective='reg:squarederror',eval_metric='rmse')
-        reg=xgb.train(params,ds,500,[(dv,'validation')],early_stopping_rounds=25,verbose_eval=False)
+        reg=xgb.train(params,ds,500,evals=[(dv,'validation')],early_stopping_rounds=25,verbose_eval=False)
         return Fit((classifier,reg),normalizer,center,scale,variant,device,[],time.monotonic()-start,classifier.best_iteration+1,config)
     model=SynergyNet(features.shape[1],variant,config).to(device)
     x,p,gs=_tensors(features,pairs,normalizer,graphs,model.graph_names,device)

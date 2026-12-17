@@ -32,7 +32,7 @@ def main():
         'version': json.loads((ROOT / 'configs/experiment_sl.json').read_text())['version'],
         'file_count': len(records),
         'total_uncompressed_bytes': sum(row['bytes'] for row in records),
-        'scope': 'Implementation code, configuration, original data snapshots, processed inputs, model weights, per-run outputs, reports, figures, candidate tables and provenance. Environments, caches, new local reproduction runs, local-only bookkeeping and the retired delivery archive are excluded by .gitignore.',
+        'scope': 'Implementation code, configuration, original data snapshots, processed inputs, model weights, per-run outputs, reports, figures, candidate tables and provenance. Environments, caches, and new local reproduction runs are excluded by .gitignore.',
         'hash_basis': 'SHA256 of original working-tree bytes, including expanded Git LFS content. The manifest itself is excluded from its own hashes. The enclosing Git commit identifies this delivery snapshot.',
         'files': records,
     }

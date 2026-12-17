@@ -1,6 +1,6 @@
 {
-  "version": "sl_v2_2026-11-05",
-  "scope": "Fixed analysis inputs for full from-scratch model training; no model weights or training caches",
+  "version": "sl_v3_markers_2026-12-17",
+  "scope": "Fixed training inputs and downstream marker evidence. No pretrained parameters.",
   "files": [
     {
       "path": "data/pairs_sources/HT29_gene_lfc.csv",
@@ -55,9 +55,51 @@
       "bytes": 2699839,
       "sha256": "e53be6c3dd020632792eb29f848528f7b97fc2de057ce916ee11a43e7d2b78df",
       "role": "551 candidate identities and static biological context; old model outputs removed"
+    },
+    {
+      "path": "data/reference/markers/identifiers.csv",
+      "bytes": 1502,
+      "sha256": "5493932155565cbc6a7392bb4923921ef17a5477a2cd6a0085921708eab0b556",
+      "role": "Post-training resistance marker evidence only"
+    },
+    {
+      "path": "data/reference/markers/reactome.csv",
+      "bytes": 7104,
+      "sha256": "81d73213452394d5495f32c095f6c9263609f86b935d9136d6da542be1c15b10",
+      "role": "Post-training resistance marker evidence only"
+    },
+    {
+      "path": "data/reference/markers/gse299428.csv",
+      "bytes": 592,
+      "sha256": "61d63f2f87d8fb865dc1c209045a3055fb198922b0e1d68d6f24e048418b3382",
+      "role": "Post-training resistance marker evidence only"
+    },
+    {
+      "path": "data/reference/markers/bioplex.csv",
+      "bytes": 314,
+      "sha256": "e627d263b772e690e8c01d5b102d794d33035c0be8b8ebf763a7897cdd3ecda7",
+      "role": "Post-training resistance marker evidence only"
+    },
+    {
+      "path": "data/reference/markers/sources.json",
+      "bytes": 1277,
+      "sha256": "ba163ea9371d1a311a7a8a46e57dd9eecba4a610ef07cc678e090f690972d4e9",
+      "role": "Post-training resistance marker evidence only"
+    },
+    {
+      "path": "data/reference/markers/cptac_coad_tumor.cct",
+      "bytes": 4645204,
+      "sha256": "02d9f9ca83886cdff258ba23681423bfd3b9f7a45cdcbd7903b666612376b5ab",
+      "role": "Post-training resistance marker evidence only"
+    },
+    {
+      "path": "data/reference/markers/cptac_pancan_coad.tsv.gz",
+      "bytes": 5363317,
+      "sha256": "30ab649038aca56fb1d308794645847672921a25bdd2c4373b95f6f9210ca0b6",
+      "role": "Post-training resistance marker evidence only"
     }
   ],
   "candidate_rows": 551,
   "candidate_columns": 306,
-  "total_bytes": 16122160
+  "total_bytes": 26141470
 }

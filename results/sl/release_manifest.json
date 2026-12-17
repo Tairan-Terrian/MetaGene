@@ -1,36 +1,46 @@
 {
-  "version": "sl_v2_2026-11-05",
+  "version": "sl_v3_markers_2026-12-17",
   "scope": "Current release code and reading documents. Input checksums are recorded separately; model fits are counted from this run or its compact result records.",
   "files": [
     {
       "path": "README.md",
-      "bytes": 5216,
-      "sha256": "867c9a3d06f0274608a2a0104c6f39ca7782cdc3efe455ebad94edce9f17a9c3"
+      "bytes": 6870,
+      "sha256": "f91a8dc6926b5b0b8a8cc4ccd6eb457315c8b55a7dc96e1b9497b302ae920b5a"
     },
     {
       "path": "configs/experiment_sl.json",
-      "bytes": 2551,
-      "sha256": "cc85d0b19436ab3646dee62257cfb212bf3dc47b73e99d406d6cdd9b8ccf8b64"
+      "bytes": 2559,
+      "sha256": "06309417391d1217ff0c8a83ce7548b9e21a7b0e0f831c280c4149df303b24c5"
+    },
+    {
+      "path": "configs/resistance_markers.json",
+      "bytes": 1492,
+      "sha256": "e1a6aec90d90e09cff76bd6985e4b477ed3cae9a6dab683f67f90127d137c06a"
+    },
+    {
+      "path": "data/reference/input_manifest.json",
+      "bytes": 4098,
+      "sha256": "d28b8a0825b5b6bff51a1255f327f88f38d443ee9781bacbc98bd73b0049f00a"
     },
     {
       "path": "docs/CANDIDATE_HANDOFF.md",
-      "bytes": 3862,
-      "sha256": "4205cebd1ddeb47534615928fdbc96677ff1a18f0e78fc541234ffe84d35c787"
+      "bytes": 5368,
+      "sha256": "77f2aeacbf884a5684d59ee9f7ae7652449354077e2497a6a12d6755c2c9151f"
     },
     {
       "path": "docs/DATA_PROVENANCE.md",
-      "bytes": 10919,
-      "sha256": "3d716c4f51e26fb985c1dc90c1442c9a0ba8a7abaa7373ccd3ec8ac23dde6c30"
+      "bytes": 12913,
+      "sha256": "984be6d3ebb431ad867ace6acad9e9817fb20085f6b63070f64ffea509fd8e76"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 3398,
-      "sha256": "990f3ec2e54411655aa21e79067c5e73671231fa855b36a9d55dfa90021b03f9"
+      "bytes": 4336,
+      "sha256": "e70eecc0e74570b5dce3a04624901df448c7574aab46d0fedf3c6a9e73b55743"
     },
     {
       "path": "docs/RESEARCH_DESIGN.md",
-      "bytes": 4400,
-      "sha256": "9b01e3f90e941208fd39fe87577fa691e09e59584581424b2d0703c760279ddc"
+      "bytes": 4625,
+      "sha256": "26953f51bc96edef4c86ab22c874dff8fb47208e0d043a2506ae118c3aa60396"
     },
     {
       "path": "metagene/__init__.py",
@@ -38,49 +48,64 @@
       "sha256": "977e7fa50da32aebff8fd16a5392211280e688914a0291fa06d2831746d8f58d"
     },
     {
-      "path": "metagene/evaluation.py",
-      "bytes": 9282,
-      "sha256": "ad502267b39a0ebda1b3cbe1e0768bc931111a337a922ee9eeecc23e9350141e"
-    },
-    {
-      "path": "metagene/metrics.py",
-      "bytes": 2840,
-      "sha256": "6246d47debadea4abed87d61fc2845c7308749cb6eca1b54e28f091b894be5e9"
-    },
-    {
       "path": "metagene/models.py",
-      "bytes": 9106,
-      "sha256": "146fe1dd530df5b127df21b29900f3a039b12b32da65fc11598b7b609ac583d0"
+      "bytes": 1297,
+      "sha256": "9e9ebe0005b6edf921d0b96aa2ab634315d64b6ad10eb6d166875cdf2b8b8772"
     },
     {
       "path": "metagene/reproducibility.py",
-      "bytes": 5088,
-      "sha256": "de79f43d6d0f0031c0437c686cb959b1f18c057f152ff3643af1f16ad553ed81"
+      "bytes": 4963,
+      "sha256": "a6351c458e20ee2dfe26c2c90c78c57225b79e07b4e19556bb78998bd0a7bcbc"
     },
     {
       "path": "metagene/residual_models.py",
-      "bytes": 3816,
-      "sha256": "9fdb9c6df4c56b0d1e4b85d0d73e18684f4818fa2f50ec020dc379b853e578d7"
-    },
-    {
-      "path": "metagene/residual_training.py",
-      "bytes": 15151,
-      "sha256": "4b969820f8899bed23e0102d9da0160d519e3a7933d00229604757bb42cfd700"
+      "bytes": 1918,
+      "sha256": "cc076f66105ca8763bcabc2cfc480cbe85010a301d64a21e5b8968e2ad4d8691"
     },
     {
       "path": "metagene/sl.py",
-      "bytes": 12360,
-      "sha256": "fb470e469f4ef916571423e12779c10d7a7795768cae91adc6f8ca964a594707"
-    },
-    {
-      "path": "metagene/splits.py",
-      "bytes": 3446,
-      "sha256": "b331a2adbef924996a103216728bc1856a41bfabb74f10349886264d8f4b61e3"
+      "bytes": 12717,
+      "sha256": "864934dfafeab810f90021c145e092eb14515b78bf570cffab01e0fd77678d77"
     },
     {
       "path": "metagene/training.py",
-      "bytes": 24751,
-      "sha256": "2e98c0900ac255a7079b2e0fcdae75baa2dfee864c6d9c0eacdec25006b28665"
+      "bytes": 1276,
+      "sha256": "09dc462b195397e534850b508dbfe97a4f6320e06b8ee32a8d5a3b24ca27e141"
+    },
+    {
+      "path": "results/MetaGene实验汇报.md",
+      "bytes": 20256,
+      "sha256": "90fa3655242183ffa528d72be35e16e4cbdbed49fe392ea5736fa4a8e942f03a"
+    },
+    {
+      "path": "results/markers/gene_marker_evidence.csv",
+      "bytes": 15461,
+      "sha256": "47f3a4b34405a9782bd85590d4ce04d3e16d125f2fc8deebfea0f881401e175e"
+    },
+    {
+      "path": "results/markers/marker_review.csv",
+      "bytes": 11134,
+      "sha256": "20a72eaa717a983ddf8b1bedae5428a164433a9bd3015162fa2e6ae2eab5561a"
+    },
+    {
+      "path": "results/markers/marker_shortlist.csv",
+      "bytes": 10297,
+      "sha256": "28b6c94dc1236edfaf5d521d739e8b08f79a81b223d99e3523ec11fe686579a5"
+    },
+    {
+      "path": "results/markers/pair_annotations.csv",
+      "bytes": 134117,
+      "sha256": "d7b6fe67ba2ba284f2d775a0117ea8b7eeedc0abeff8213f121f43eea8f3587c"
+    },
+    {
+      "path": "results/markers/resistance_rna.csv",
+      "bytes": 1127,
+      "sha256": "8c68eafb9677bcffcc60a7641b30637da6293818556cc7b8af909400cd8b3324"
+    },
+    {
+      "path": "results/markers/summary.json",
+      "bytes": 3656,
+      "sha256": "b54dff8475dbd3fa92a6c5f15449cf200dce8b01be4541601785663c0a85c0d8"
     },
     {
       "path": "scripts/analyze_sl.py",
@@ -89,18 +114,18 @@
     },
     {
       "path": "scripts/audit_sl.py",
-      "bytes": 6094,
-      "sha256": "ab20f95fb4ba55c1304675ffc090c0728f1d1103f452ac6834f23289bf75a076"
+      "bytes": 6173,
+      "sha256": "9b572d1f1c28fe6a10e877008ba51dc8fb3c2fce7cdee23b05ba5e4c3fb7b196"
     },
     {
       "path": "scripts/deliver_sl.py",
-      "bytes": 18970,
-      "sha256": "89ffa59d316610243c8031ebb2dfbef666e49177a4ca9605510362b5c15e1c8d"
+      "bytes": 18841,
+      "sha256": "a91af5543ae48a7ae83ab4da06342bd2a6bc7b1485f4beae7030ff8206956dfe"
     },
     {
       "path": "scripts/finalize_sl_release.py",
-      "bytes": 6187,
-      "sha256": "20d662a7a954cbca6f85ed54bc9375d8e8d3752640a09444150fffb18665e45d"
+      "bytes": 6804,
+      "sha256": "b790d42192b8c4f685211c4fe254d59afbc3bbbb29cb375a39a5d0153006e5ce"
     },
     {
       "path": "scripts/make_sl_report.py",
@@ -108,19 +133,44 @@
       "sha256": "e22aa641340a701b5cdca66adc15eda8f1744f98c8a304bec811b60270d64051"
     },
     {
+      "path": "scripts/marker_sl_report.py",
+      "bytes": 7495,
+      "sha256": "c789668c2b445f41a7c0fa0bcf49d8ab9aac5379beecc143cf954a0eb919a5a5"
+    },
+    {
       "path": "scripts/prepare_sl_labels.py",
-      "bytes": 6426,
-      "sha256": "9d19ca2ca4be1d870353841471376a536b9099d8158ab98628cb84544be9dc72"
+      "bytes": 6489,
+      "sha256": "807439281e54b4a8504c29dee7c8fff39113b2cadcfd0191c7fb059882ed6884"
+    },
+    {
+      "path": "scripts/prepare_sl_marker_inputs.py",
+      "bytes": 3682,
+      "sha256": "e2e9762e11d876bab04688b448b0f8519e558bde0e00a230791c1af321a48ce9"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "bytes": 6718,
+      "sha256": "49529a1a215637163aad142299c201b71d76b30553cbdd5eed3ae9f22999c3e3"
+    },
+    {
+      "path": "scripts/run_pipeline.py",
+      "bytes": 996,
+      "sha256": "3bda54949339aa3d2d0dd1635792a24d91a9dca248eeaa8eff3d8a0b4ca5730b"
     },
     {
       "path": "scripts/run_sl_experiments.py",
-      "bytes": 14370,
-      "sha256": "fb06f3afab5605f056ab821224086c33433f97f4bbea71c715e4ecd6902d25f1"
+      "bytes": 14367,
+      "sha256": "8033f13ba1d010a2f5fe04b16faa529bc5f571f442250dfb8b2bbdff746a5a71"
+    },
+    {
+      "path": "scripts/screen_sl_markers.py",
+      "bytes": 13787,
+      "sha256": "eb600ba3a1548961cbea74da3794f86f585b6e84d505ddba69ef06d021848310"
     },
     {
       "path": "scripts/write_sl_documents.py",
-      "bytes": 41024,
-      "sha256": "7ccc9e07546000011e85faa4291056270e065f0f39f8bc9bb3a165809e5415e5"
+      "bytes": 44388,
+      "sha256": "12f907291019560a074b35d31d8eadbddcee1cabf245a41d7711f510c1f87859"
     }
   ]
 }

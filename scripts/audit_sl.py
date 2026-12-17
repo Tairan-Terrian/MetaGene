@@ -73,6 +73,8 @@ def main():
             check(f'active_{strategy}_{seed}_queries_only_training_pool',not q.row_id.duplicated().any() and set(q.row_id)<=set(part['train']))
     manifest=json.loads((out/'input_manifest.json').read_text())
     check('frozen_inputs_unchanged',all(hashlib.sha256((ROOT/r['path']).read_bytes()).hexdigest()==r['sha256'] for r in manifest['files']))
+    from screen_sl_markers import audit_markers
+    audit_markers(ROOT, check)
     result={'version':cfg['version'],'passed':all(x['passed'] for x in checks),'checks':checks,'count':len(checks)}
     for path in [out/'integrity_audit.json',ROOT/'results/integrity_audit.json']:path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'passed':result['passed'],'checks':len(checks)}))

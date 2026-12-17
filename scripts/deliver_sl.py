@@ -1,4 +1,4 @@
-"""Build the reviewed SL-v2 candidate handoff, with no invented interaction evidence."""
+"""Build the reviewed SL candidate handoff, with no invented interaction evidence."""
 from pathlib import Path
 import json
 import sys
@@ -165,7 +165,9 @@ def main():
     from write_sl_documents import render_candidate_cards
     (cand/'candidate_evidence_cards.md').write_text(render_candidate_cards(top30.to_dict('records')))
     handoff=out/'handoff';handoff.mkdir(exist_ok=True)
-    feedback=['record_id','pair_key','gene_a','gene_b','cell_model','parental_or_resistant','drug_condition_label','replicate_id','lfc_single_a','lfc_single_b','lfc_double','lfc_control','effect_scale','control_normalization','quality_pass','source_file','measured_at']
+    feedback=['record_id','pair_key','gene_a','gene_b','cell_model','parental_or_resistant','drug_condition_label','replicate_id','lfc_single_a','lfc_single_b','lfc_double','lfc_control','effect_scale','control_normalization','quality_pass','source_file','measured_at',
+              'matched_reference_id','perturbation','protein_marker','protein_assay','sample_compartment',
+              'protein_value','protein_unit','protein_normalization','response_metric','response_value','response_unit']
     pd.DataFrame(columns=feedback).to_csv(handoff/'measured_feedback_template.csv',index=False)
     top[['top500_rank','pair_key','metabolic_gene','chromatin_gene','synergy_probability','pred_dlfc','evidence_level']].to_csv(handoff/'500_pair_targets.csv',index=False)
     slots=[]
@@ -175,13 +177,8 @@ def main():
         slots.append({'slot_id':f'S{len(slots)+1:04d}','slot_type':'secondary_design_capacity','pair_key':row.pair_key,'status':'target-capacity allocation only; no guide sequence'})
     while len(slots)<1000:slots.append({'slot_id':f'S{len(slots)+1:04d}','slot_type':'control_or_single_capacity_reservation','pair_key':'','status':'partner to allocate'})
     pd.DataFrame(slots).to_csv(handoff/'1000_slot_capacity_draft.csv',index=False)
-    # Replace reader entry points only after all new artifacts exist; retain v1 once.
-    archive=ROOT/'results/legacy_v1';archive.mkdir(exist_ok=True)
     for name in ['candidates','handoff']:
-        current=ROOT/'results'/name
-        if current.exists() and not (archive/name).exists():shutil.copytree(current,archive/name)
-        # Preserve any additional results while updating this run's reader files.
-        current.mkdir(exist_ok=True)
+        (ROOT/'results'/name).mkdir(exist_ok=True)
     for name in ['core_candidates.csv','top500.csv','top30.csv','priority8.csv','candidate_evidence_cards.md','data_dictionary.csv','single_compatible_candidates.csv','single_evidence_missing_candidates.csv','strong_single_synergy_extension.csv','excluded_previously_assayed.csv']:
         shutil.copyfile(cand/name,ROOT/'results/candidates'/name)
     shutil.copyfile(cand/'first_round_representatives.csv',ROOT/'results/handoff/first_round_representatives.csv')

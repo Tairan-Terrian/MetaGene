@@ -3,6 +3,7 @@ from pathlib import Path
 import csv
 import json
 import statistics
+from marker_sl_report import marker_text
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'results/sl'
@@ -59,7 +60,7 @@ def table(headers, values):
             + '\n'.join('| ' + ' | '.join(str(v).replace('|',' / ') for v in row) + ' |' for row in values))
 
 
-def render_candidate_cards(records):
+def render_candidate_cards(records, markers=None):
     def number(value):
         try:
             x=float(value)
@@ -78,10 +79,21 @@ def render_candidate_cards(records):
                  f"- 作者control-scaled单基因：{row['gene_a']}={number(row['gene_a_colo1_single_control_scaled'])}；{row['gene_b']}={number(row['gene_b_colo1_single_control_scaled'])}。",
                  f"- 耐药表达关联背景数：{int(row['target_resistance_association_count'])}；外部组合数据：{coverage}。",
                  f"- 功能来源：[代谢酶]({row['metabolic_function_source']})；[组蛋白修饰酶]({row['histone_function_source']})。\n"]
+        if markers:
+            marker = markers[row['pair_key']]
+            links = [f"{m} {marker[m+'_evidence']}" for m in ['SERPINE1','ERCC1'] if marker[m+'_evidence']]
+            rank = marker['marker_rank']
+            annotation = '，'.join(links) or '未见通过门槛的蛋白关联，缺测情况见逐基因证据表'
+            if rank:
+                annotation += f"。标志物短名单第{rank}位"
+            if marker['direction_caution']:
+                annotation += '。'+marker['direction_caution']
+            text.append(f"- 蛋白关联 · {annotation}。未测量该组合对耐药的影响。\n")
     return '\n'.join(text)+'\n'
 
 
 def main():
+    marker_note, marker_examples, marker_section, marker_map = marker_text(ROOT, table)
     candidates = ROOT/'results/candidates'
     top = rows(candidates/'top500.csv')
     short = rows(candidates/'top30.csv')
@@ -106,7 +118,7 @@ def main():
         'direction_definition':'Negative predicted dLFC means predicted double-perturbation fitness below the additive expectation.',
         'training_definition':'The frozen main classifier and reported classification benchmarks retain dLFC < -1.',
         'result_type':'Model predictions; pair effects are to be measured by the collaborating laboratory.',
-        'prediction_values_and_rankings_changed':False,
+        'marker_screen_modifies_synergy_rank':False,
     }
     (OUT/'prediction_direction_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     selection = json.loads((OUT/'model_selection.json').read_text())
@@ -178,12 +190,16 @@ def main():
     external_table = table(['独立数据集','未在HT29出现的配对数','源定义阳性','AUPRC','AUROC'],
         [[r['dataset'],r['n'],r['positives'],f"{float(r['auprc']):.4f}",f"{float(r['auroc']):.4f}"] for r in external if r['scope']=='pair_not_in_ht29'])
     representative_names = '、'.join(f"{r['metabolic_gene']} × {r['chromatin_gene']}" for r in representatives)
-    reference_representatives = {('UCK2','KDM3B'),('PKM','HDAC2'),('HK2','KAT6B')}
-    representative_rationale = 'UCK2参与嘧啶核苷补救，KDM3B参与组蛋白去甲基化，组合假说连接核苷酸稳态与染色质适应；PKM与HK2参与糖酵解，分别与HDAC2的去乙酰化和KAT6B的乙酰化调控配对，形成代谢供给与染色质调节的双重干预方向。' if {(r['metabolic_gene'],r['chromatin_gene']) for r in representatives} == reference_representatives else '；'.join(r.get('biological_rationale','').split('当前单基因审查为')[0] for r in representatives)
+    representative_rationale = ' '.join(r.get('biological_rationale','').split('当前单基因审查为')[0] for r in representatives)
     version = cfg['version']
+    hit_genes = json.loads((ROOT/'results/markers/summary.json').read_text())['linked_genes']
+    hit_note = '。'.join(f"{name}的关联基因有{'、'.join(hit_genes[key])}" for key, name in
+                          [('SERPINE1','PAI-1'),('ERCC1','ERCC1')] if hit_genes[key])
+    if hit_note:
+        hit_note = hit_note + '。多个组合共享同一基因的关联证据。'
     report = f'''# {PROJECT_TITLE}
 
-**干实验阶段报告｜AI模型、主动学习与基因组合交付**
+**干实验阶段报告｜AI模型、主动学习、基因组合与耐药蛋白标志物筛选**
 
 计算流程名称：MetaGene。实验版本：{version}。
 
@@ -193,7 +209,9 @@ def main():
 
 整体研究路径为：**多源数据整合 → AI预测与主动学习 → Top500基因组合交付 → 医学院聚焦筛选与耐药逆转验证 → 实测结果回传与模型更新**。计算团队负责模型、候选排序、解释和更新；医学院团队负责后续湿实验及功能验证。
 
-本次干实验已完成“**同时干预代谢酶与组蛋白修饰酶，预测超出单基因加性预期的协同抑制，形成潜在合成致死候选**”的计算流程，交付Top500排序、Top30短名单、逐对生物学解释及结果回传接口。下文汇报该计算阶段的方法与结果。
+计算团队以HT29组合筛选为基础，优选可能产生额外生长抑制的代谢酶与组蛋白修饰酶配对，交付Top500排序、Top30短名单、逐对解释和标志物关联筛选结果。
+
+{marker_note} 见[标志物短名单](markers/marker_shortlist.csv)和第6.1节。
 
 **Top500的{direction_text}，范围为{min(delta):.3f}至{max(delta):.3f}，中位数为{statistics.median(delta):.3f}。** {direction_interpretation}：双干预后的适应性低于两单基因效应的加性预期。这里评价的是相对预期的协同恶化，无须设定绝对致死水平。
 
@@ -202,13 +220,13 @@ def main():
 | 研究对象 | {n_metabolic}个代谢酶 × {n_histone}个直接组蛋白修饰酶 |
 | 候选空间 | {candidate_space}种配对，排除{previously_assayed}种既有设计后进入排序{candidate_universe}对 |
 | Top500预测方向 | {negative_count}/{n_top}对预测dLFC<0 |
-| 交接层级 | Top500（{n_top}对）→ Top30（{n_short}对）→ Priority8（{n_priority}对）→ {n_representatives}对首轮代表组合 |
-| 首轮代表组合 | {representative_names} |
+| 交接层级 | Top500（{n_top}对）→ Top30（{n_short}对）→ Priority8（{n_priority}对）→ {n_representatives}对协同筛选代表组合 |
+| 协同筛选代表组合 | {representative_names} |
 | 主动学习 | {ac['rounds']}轮；{active_brief} |
 | 计算规模 | {fit_counts['benchmark']}次基准拟合、{fit_counts['final']}次最终拟合、{fit_counts['active_learning']}次主动学习拟合 |
 | 完整性检查 | {audit['count']}项通过 |
 
-阅读入口：[Top500](candidates/top500.csv)、[Top30](candidates/top30.csv)、[逐对证据卡](candidates/candidate_evidence_cards.md)、[首轮代表组合](handoff/first_round_representatives.csv)、[字段字典](candidates/data_dictionary.csv)。每对Top500均附催化功能、组合机制假说、细胞背景信息及来源链接。
+阅读入口：[Top500](candidates/top500.csv)、[Top30](candidates/top30.csv)、[逐对证据卡](candidates/candidate_evidence_cards.md)、[协同筛选代表组合](handoff/first_round_representatives.csv)、[字段字典](candidates/data_dictionary.csv)。每对Top500均附催化功能、组合机制假说、细胞背景信息及来源链接。
 
 ## 2. 协同效应的定义
 
@@ -227,7 +245,7 @@ def main():
 | dLFC<−0.75 | 辅助分类头与阈值敏感性分析 |
 | synergy_probability | 校准后的HT29 dLFC<−1事件分数，用于候选优先级 |
 
-{range_text}−1用于区分本次训练定义的强协同事件；候选的协同方向按0判断。训练标签、原有评价指标和候选数值均沿用已完成的实验配置。
+{range_text}−1用于区分本次训练定义的强协同事件；候选的协同方向按0判断。协同分数来自HT29基础生长筛选，不能直接用于判断耐药逆转。
 
 ## 3. 数据处理与模型
 
@@ -299,11 +317,13 @@ HT29原始LFC以质粒为参照。本次按生物重复和guide位置匹配单�
 
 {short_table}
 
-首轮代表组合为 **{representative_names}**。{representative_rationale}逐对说明将已知催化功能、预测效应和机制假说分别写明，并链接功能来源。
+协同筛选代表组合为 **{representative_names}**。{representative_rationale}逐对说明将已知催化功能、预测效应和机制假说分别写明，并链接功能来源。
 
 Top500中{background_count}对具有HCT116/SW480耐药表达关联。DepMap、肿瘤/单细胞表达、模型通量与组蛋白峰提供对应背景信息。耐药关联及单基因数据作为候选讨论依据，配对效应通过合作方的结果回传继续评价。
 
 ![候选分层](sl/figures/05_candidates.png)
+
+{marker_section}
 
 ## 7. 计算结果与课题衔接
 
@@ -313,23 +333,24 @@ Top500中{background_count}对具有HCT116/SW480耐药表达关联。DepMap、�
 
 医学院交接入口为[MetaGene GitHub仓库]({REPOSITORY_URL})。建议依次阅读仓库README、本报告、Top500／Top30及逐对证据卡，再查看交接说明与结果回传模板。网页阅读无需运行模型。
 
-交付包含Top500、Top30、Priority8、首轮代表组合、逐对解释、[500配对靶点表](handoff/500_pair_targets.csv)、[1,000容量草案](handoff/1000_slot_capacity_draft.csv)及[真实结果回传模板](handoff/measured_feedback_template.csv)。容量草案安排{slot_counts.get('primary_candidate_capacity',0)}个首设计、{slot_counts.get('secondary_design_capacity',0)}个次设计和{slot_counts.get('control_or_single_capacity_reservation',0)}个控制占位；guide由合作方衔接。
+交付包含Top500、Top30、Priority8、协同筛选代表组合、逐对解释、[500配对靶点表](handoff/500_pair_targets.csv)、[1,000容量草案](handoff/1000_slot_capacity_draft.csv)及[真实结果回传模板](handoff/measured_feedback_template.csv)。容量草案安排{slot_counts.get('primary_candidate_capacity',0)}个首设计、{slot_counts.get('secondary_design_capacity',0)}个次设计和{slot_counts.get('control_or_single_capacity_reservation',0)}个控制占位；guide由合作方衔接。
 
 回传内容包括细胞模型、亲本/耐药状态、药物条件、重复、单A/单B/双干预及对照LFC、标尺、质控和来源。后续先评价当前预测在新测量上的表现，再将新标签纳入下一轮学习。
 
-{audit['count']}项完整性检查覆盖标签代数、分割隔离、配对交换对称性、候选唯一性、类别、排序、多样性及冻结输入，详见[审计记录](integrity_audit.json)。GitHub提供代码、配置、报告、数据、模型权重和运行结果，大文件使用Git LFS，获取方式见[仓库README]({REPOSITORY_URL}#复现与存储)。以下为计算阶段顺序；设备选择与独立运行目录请按[复现说明]({REPOSITORY_URL}/blob/main/docs/REPRODUCIBILITY.md)执行：
+{audit['count']}项完整性检查覆盖标签代数、分割隔离、配对交换对称性、候选唯一性、类别、排序、多样性、标志物分层及冻结输入，详见[审计记录](integrity_audit.json)。GitHub提供代码、配置、报告、数据、模型权重和运行结果，大文件使用Git LFS，获取方式见[仓库README]({REPOSITORY_URL}#复现与存储)。以下为计算阶段顺序；设备选择与独立运行目录请按[复现说明]({REPOSITORY_URL}/blob/main/docs/REPRODUCIBILITY.md)执行：
 
 ```bash
 python scripts/prepare_sl_labels.py
 python -u scripts/run_sl_experiments.py --phase all
 python scripts/deliver_sl.py
+python scripts/screen_sl_markers.py
 python scripts/analyze_sl.py
 python scripts/audit_sl.py
 python scripts/make_sl_report.py
 python scripts/finalize_sl_release.py
 ```
 
-GitHub网页可直接阅读结果，也可运行`python scripts/write_sl_documents.py`重新生成阅读文档。报告中的拟合次数汇总已有运行记录；修改模型或配置后，按复现说明在独立运行目录训练并生成新报告。交接直接使用GitHub，不生成交接压缩包。
+GitHub网页可直接阅读结果，也可运行`python scripts/write_sl_documents.py`重新生成阅读文档。报告中的拟合次数汇总已有运行记录；修改模型或配置后，按复现说明在独立运行目录训练并生成新报告。交接直接使用GitHub。
 
 ## 9. 主要来源
 
@@ -355,6 +376,14 @@ GitHub网页可直接阅读结果，也可运行`python scripts/write_sl_documen
 - {ac['rounds']}轮回顾性主动学习中，{active_result}
 - 已有运行记录汇总{total_fits}次模型拟合及{audit['count']}项完整性检查。
 
+## 耐药蛋白标志物筛选
+
+以 **SERPINE1 编码的 PAI-1 为主，ERCC1 为辅**。{marker_note}
+
+[标志物短名单](results/markers/marker_shortlist.csv)按两种蛋白各自关联的基因数及协同交付序位排列。{marker_examples}{hit_note}仅有通路联系的组合不入围。单基因测量不完整或存在强单基因耗竭的关联组合见[待复核表](results/markers/marker_review.csv)。
+
+蛋白关联来自CPTAC结肠癌组织，耐药背景差异来自GSE299428的RNA数据。两者都不能推断组合会降低PAI-1或恢复药敏。请先确认实际模型中的蛋白基线，再结合奥沙利铂反应评价耐药逆转。方法、方向风险和结果详见[实验汇报第6.1节](results/MetaGene实验汇报.md)。
+
 ## 阅读与交接入口
 
 医学院直接访问[MetaGene GitHub仓库]({REPOSITORY_URL})即可阅读交付内容，无需运行模型。建议顺序：**本README → [实验汇报](results/MetaGene实验汇报.md) → [Top500](results/candidates/top500.csv)／[Top30](results/candidates/top30.csv)／[证据卡](results/candidates/candidate_evidence_cards.md) → [交接说明](docs/CANDIDATE_HANDOFF.md)／[回传模板](results/handoff/measured_feedback_template.csv)**。
@@ -362,11 +391,13 @@ GitHub网页可直接阅读结果，也可运行`python scripts/write_sl_documen
 | 文件 | 内容 |
 |---|---|
 | [实验汇报](results/MetaGene实验汇报.md) | 总课题目标与干实验阶段的方法、结果、候选及图表 |
+| [标志物短名单](results/markers/marker_shortlist.csv) / [全部配对](results/markers/pair_annotations.csv) | 面向耐药机制讨论，标明关联基因、方向、协同交付名次和单基因条件 |
+| [蛋白关联](results/markers/gene_marker_evidence.csv) / [耐药背景RNA](results/markers/resistance_rna.csv) | 有效样本量、相关系数、校正结果和不同耐药模型的表达差异 |
 | [Top500](results/candidates/top500.csv) | 排序后的潜在合成致死／协同抑制候选及逐对解释 |
 | [Top30](results/candidates/top30.csv) / [证据卡](results/candidates/candidate_evidence_cards.md) | 用于首批候选讨论的多样化短名单 |
-| [首轮3对代表组合](results/handoff/first_round_representatives.csv) | {representative_names} |
+| [协同筛选3对代表组合](results/handoff/first_round_representatives.csv) | {representative_names} |
 | [字段字典](results/candidates/data_dictionary.csv) | 分数、区间、单基因条件及来源字段 |
-| [研究设计](docs/RESEARCH_DESIGN.md) / [交接说明](docs/CANDIDATE_HANDOFF.md) | 总课题路径、干实验四模块、团队分工与结果回传 |
+| [研究设计](docs/RESEARCH_DESIGN.md) / [交接说明](docs/CANDIDATE_HANDOFF.md) | 总课题路径、干实验五模块、团队分工与结果回传 |
 | [审计记录](results/integrity_audit.json) | 标签、分割、对称性、排序等检查 |
 
 ## 如何读懂协同信号
@@ -394,7 +425,7 @@ git lfs pull
 
 在仓库根目录运行`python scripts/write_sl_documents.py`，可根据已有精简结果重新生成阅读文档；网页阅读无需运行任何程序。
 
-数据、权重和运行记录随仓库提供，大文件由Git LFS管理；交接直接使用GitHub，不生成交接压缩包。设备自动选择、指定设备以及修改模型后的独立运行目录见[复现说明](docs/REPRODUCIBILITY.md)。安装[项目依赖](requirements.txt)后按该说明运行；参数见[冻结配置](configs/experiment_sl.json)，当前结果位于`results/sl`。
+数据、权重和运行记录随仓库提供，大文件由Git LFS管理；交接直接使用GitHub。设备自动选择、指定设备以及修改模型后的独立运行目录见[复现说明](docs/REPRODUCIBILITY.md)。安装[项目依赖](requirements.txt)后按该说明运行；参数见[冻结配置](configs/experiment_sl.json)，当前结果位于`results/sl`。
 '''
     design = f'''# {PROJECT_TITLE}
 
@@ -422,13 +453,14 @@ git lfs pull
 
 中心化LFC下，`dLFC = LFC_AB − LFC_A − LFC_B`。dLFC<0表示负向协同，关注组合相对于预期的额外抑制。本版训练以dLFC<−1为强协同分类事件，以连续dLFC辅助学习；候选的协同方向按预测dLFC是否小于0解读。
 
-## 干实验四模块
+## 干实验五模块
 
 | 模块 | 工作内容 | 产出 |
 |---|---|---|
 | 对象定义与多源表示 | UniProt催化功能、EpiFactors组蛋白修饰范围；DepMap、TCGA、CRC单细胞、通量模型、组蛋白峰及独立网络 | 基因目录、特征、网络与来源 |
 | 协同信号预测 | 按重复及guide位置重建加性残差；交换对称GNN联合分类、回归与排序学习 | 预测dLFC、事件分数、留出与独立来源评价 |
 | 耐药背景关联 | HT29/HTOXAR3及HCT116/SW480表达、药物筛选、单基因依赖和多组学背景 | 逐基因和逐配对的背景证据 |
+| 蛋白标志物关联筛选 | CPTAC结肠癌组织的PAI-1、ERCC1蛋白丰度与单基因蛋白相关，结合单基因条件筛选 | [标志物短名单](../results/markers/marker_shortlist.csv)与逐基因统计证据 |
 | 主动学习与交接 | {ac['rounds']}轮回顾性查询、同预算随机对照、候选分层与多样化选择 | Top500→Top30→Priority8→3对代表组合、解释卡及回传接口 |
 
 ## 模型与计算实验设计
@@ -461,6 +493,12 @@ git lfs pull
 
 首批讨论使用[Top30](../results/candidates/top30.csv)、[逐对证据卡](../results/candidates/candidate_evidence_cards.md)与[3对代表组合](../results/handoff/first_round_representatives.csv)：{representative_names}。
 
+## 耐药标志物讨论
+
+{marker_note} 见[标志物短名单](../results/markers/marker_shortlist.csv)和[待复核表](../results/markers/marker_review.csv)。标志物筛选与协同排序用途不同。先看SERPINE1编码的PAI-1，再看ERCC1。首要核实蛋白基线与药敏变化，不能按组织相关系数推断干预方向。
+
+在[全部配对标注](../results/markers/pair_annotations.csv)中，`marker_rank`仅对入围组合赋值。`*_arms`列出关联侧，`*_n`为关联侧数，`*_testable`为可检验侧数。`*_evidence`记录ρ、BH q和有效样本量，`direction_caution`提示方向风险。逐基因表中`not_evaluable`表示无法检验，`below_cutoff`表示可检验但未达阈值。配对的`none_passing`包括这两种情况。
+
 ## 字段与选择顺序
 
 | 字段 | 含义 |
@@ -486,18 +524,20 @@ Top500中{tiers[0]}对两臂均未触发强单基因耗竭，{tiers[1]}对需补
 
 [回传模板](../results/handoff/measured_feedback_template.csv)记录配对键、两臂基因、细胞模型、亲本/耐药状态、药物条件、重复、单A/单B/双干预及对照LFC、标尺、质控和数据来源。未中心化LFC按每个重复计算`double − single_A − single_B + control`；已中心化数据的对照项为0。保留生物重复层级，用重复测量评价统计支持。
 
+每个蛋白、干预组和重复单独记录。用 `matched_reference_id` 连接匹配参照，`perturbation` 标记组别，`protein_marker` 记录PAI-1或ERCC1。注明测量方法、样本类型、蛋白数值、单位和归一化方式，用 `response_metric`、`response_value`、`response_unit` 记录药敏终点。缺失值留空。区分未给药基础生长抑制和药物特异性增敏。
+
 新数据首先用于评价本版预测，随后纳入下一轮学习。GitHub统一管理代码、配置、报告、图表、候选结果、数据、模型权重和运行记录；大文件使用Git LFS，交接直接使用仓库。
 '''
     (ROOT/'README.md').write_text(readme)
     (ROOT/'results/MetaGene实验汇报.md').write_text(report)
     (ROOT/'docs/RESEARCH_DESIGN.md').write_text(design)
     (ROOT/'docs/CANDIDATE_HANDOFF.md').write_text(handoff)
-    cards=render_candidate_cards(short)
+    cards=render_candidate_cards(short, marker_map)
     (candidates/'candidate_evidence_cards.md').write_text(cards)
     if (OUT/'candidates').is_dir():
         (OUT/'candidates/candidate_evidence_cards.md').write_text(cards)
         mirrored=report.replace('](sl/','](').replace('](../data/','](../../data/').replace('](../configs/','](../../configs/')
-        mirrored=mirrored.replace('](handoff/','](../handoff/')
+        mirrored=mirrored.replace('](handoff/','](../handoff/').replace('](markers/','](../markers/')
         (OUT/'report.md').write_text(mirrored)
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 

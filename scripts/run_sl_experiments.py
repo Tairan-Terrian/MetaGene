@@ -1,4 +1,4 @@
-"""Run registered SL-v2 benchmarks, final ensembles and retrospective acquisition.
+"""Run registered SL benchmarks, final ensembles and retrospective acquisition.
 
 Independent GPU workers are processes, with fixed partition manifests and seed lists.
 All heavyweight outputs stay under results/sl/runs on the compute server.

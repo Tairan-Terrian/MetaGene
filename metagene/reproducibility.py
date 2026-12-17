@@ -46,14 +46,11 @@ def device_name(device):
 
 
 def candidate_annotations_path(root):
-    """Prefer the published static input; accept the earlier server snapshot."""
+    """Use the fixed static annotations supplied with the project."""
     root = Path(root)
     current = root / 'data/reference/candidate_annotations.csv'
-    legacy = root / 'results/sl/candidate_annotation_snapshot.csv'
     if current.is_file():
         return current
-    if legacy.is_file():
-        return legacy
     raise FileNotFoundError(
         'Missing data/reference/candidate_annotations.csv. Restore the fixed candidate '
         'input distributed with this experiment; prediction outputs are not candidate inputs.')

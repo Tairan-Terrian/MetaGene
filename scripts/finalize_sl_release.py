@@ -40,7 +40,9 @@ def main():
     slots = pd.read_csv(ROOT/'results/handoff/1000_slot_capacity_draft.csv')
     top = pd.read_csv(ROOT/'results/candidates/top500.csv')
     strong_predictions = int(top.pred_dlfc.lt(-1).sum())
+    marker = json.loads((ROOT/'results/markers/summary.json').read_text())
     rows = [
+      ('耐药标志物','PAI-1 与 ERCC1 蛋白丰度关联','已筛选',f"Top500中{marker['top500']['associated']}对有关联，{marker['shortlist']['total']}对入围",'results/markers/marker_shortlist.csv','肿瘤标本共丰度，干预后蛋白及药敏待测'),
       ('对象定义','代谢酶×直接组蛋白修饰酶','已复核',f'{n_metabolic}×{n_histone}；排除{n_metabolic*n_histone-n_candidates}种既有设计后{n_candidates}对','data/evidence/genes_annotation.csv','当前建模基因范围'),
       ('标签','重复和位置匹配的对照校正dLFC','已重建',f"{labels['model_pairs']:,}对，{labels['positive_model_pairs']}个dLFC<-1事件",'data/sl/label_definition.json',f"监督集合至少{cfg.get('minimum_replicates',2)}个有效匹配重复"),
       ('输入','独立多组学特征与图','已计算并复用',f"{features['genes']}基因×{features['features']:,}维；STRING/Reactome/BioPlex",'data/evidence/integrated_input_manifest.json','独立功能网络'),
@@ -57,7 +59,9 @@ def main():
       ('交接','真实结果回传接口','已交付模板','包含单A/单B/双干预/对照及背景、重复、质控','results/handoff/measured_feedback_template.csv','合作方结果回传')]
     pd.DataFrame(rows, columns=['module','item','status','result','artifact','limitation']).to_csv(ROOT/'results/data_requirements_audit.csv', index=False)
     files = sorted([*ROOT.joinpath('metagene').glob('*.py'), *ROOT.joinpath('scripts').glob('*sl*.py'),
-                    ROOT/'configs/experiment_sl.json', ROOT/'README.md', *ROOT.joinpath('docs').glob('*.md')])
+                    ROOT/'configs/experiment_sl.json', ROOT/'configs/resistance_markers.json',
+                    ROOT/'scripts/run_pipeline.py', ROOT/'scripts/reproduce.py', ROOT/'data/reference/input_manifest.json',
+                    *ROOT.joinpath('results/markers').glob('*.*'), ROOT/'results/MetaGene实验汇报.md', ROOT/'README.md', *ROOT.joinpath('docs').glob('*.md')])
     inventory = {'version':review['version'],
                  'scope':'Current release code and reading documents. Input checksums are recorded separately; model fits are counted from this run or its compact result records.',
                  'files':[{'path':str(p.relative_to(ROOT)), 'bytes':p.stat().st_size,

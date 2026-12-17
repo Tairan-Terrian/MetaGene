@@ -22,31 +22,44 @@ python -m pip install -r requirements-reproduce.txt
 python scripts/reproduce.py --check-only
 ```
 
-输入检查对照[九个固定输入的SHA256清单](../data/reference/input_manifest.json)。这些文件包含HT29标签源表、基因顺序、特征、网络、独立测试数据和候选静态注释，合计约16 MB；它们不包含预训练参数。数据角色、公开来源和人工审定记录见[数据溯源说明](DATA_PROVENANCE.md)。
+输入检查对照[16个固定输入的SHA256清单](../data/reference/input_manifest.json)。这些文件包含HT29标签源表、基因顺序、特征、网络、独立测试数据和候选静态注释，以及两种标志物的蛋白组和背景证据，合计约26 MB；它们不包含预训练参数。数据角色、公开来源和人工审定记录见[数据溯源说明](DATA_PROVENANCE.md)。
+
+## 单独复算蛋白关联
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/screen_sl_markers.py
+python scripts/audit_sl.py --device cpu
+python scripts/write_sl_documents.py
+```
+
+以上命令针对完整仓库中已完成的模型结果。筛选只读主排序，刷新 `results/markers/`，不会重拟合模型。审计同时检查模型输入、标志物阈值、所有候选与排序。修改[筛选参数](../configs/resistance_markers.json)后，建议在独立目录运行。自定义分析与文档更新后可运行 `python scripts/finalize_sl_release.py` 重新生成结果清单。
 
 ## 从头训练当前版本
 
 ```bash
-python scripts/reproduce.py --output-dir reproductions/sl_v2_rerun --devices cuda:0 cuda:1
+python scripts/reproduce.py --output-dir reproductions/sl_markers --devices cuda:0 cuda:1
 ```
 
 只有一张GPU时使用`--devices cuda:0`；CPU使用`--devices cpu`。省略设备参数会自动选择最多两张CUDA卡，无CUDA时使用CPU。
 
-该命令把代码、固定输入和配置复制到新目录，重新构建标签，然后依次执行基准训练、模型选择、最终集成训练、主动学习、候选交付、外部评价、完整性检查、图表与报告生成。参考配置对应66次基准拟合、10次最终拟合和156次主动学习拟合。
+该命令把代码、固定输入和配置复制到新目录，重新构建标签，然后依次执行基准训练、模型选择、最终集成训练、主动学习、候选交付、蛋白关联筛选、外部评价、完整性检查、图表与报告生成。参考配置对应66次基准拟合、10次最终拟合和156次主动学习拟合。
 
 新目录从空训练缓存开始，不复制仓库中的模型权重或既有运行记录。产物位于：
 
-- `reproductions/sl_v2_rerun/results/MetaGene实验汇报.md`
-- `reproductions/sl_v2_rerun/results/candidates/`
-- `reproductions/sl_v2_rerun/results/sl/`
-- `reproductions/sl_v2_rerun/reproduction.log`
+- `reproductions/sl_markers/results/MetaGene实验汇报.md`
+- `reproductions/sl_markers/results/candidates/`
+- `reproductions/sl_markers/results/sl/`
+- `reproductions/sl_markers/results/markers/marker_shortlist.csv`
+- `reproductions/sl_markers/results/markers/gene_marker_evidence.csv`
+- `reproductions/sl_markers/reproduction.log`
 
-输入、分割、种子和依赖版本固定；运行结果保留实际设备及环境信息。不同GPU、CPU或数值库可能产生浮点差异，比较时同时检查候选顺序、指标和完整性审计。
+本项目用稠密矩阵乘法计算898个节点上的归一化图聚合，使用PyTorch确定性算法和固定置换种子。输入、分割、种子和依赖版本固定；运行结果保留实际设备及环境信息。不同GPU、CPU或数值库可能产生浮点差异，比较时同时检查候选顺序、指标和完整性审计。
 
 中断后，在相同代码、输入和配置下恢复：
 
 ```bash
-python scripts/reproduce.py --output-dir reproductions/sl_v2_rerun --devices cuda:0 cuda:1 --resume
+python scripts/reproduce.py --output-dir reproductions/sl_markers --devices cuda:0 cuda:1 --resume
 ```
 
 ## 修改模型或配置

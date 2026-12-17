@@ -75,7 +75,7 @@ def main():
     detail.to_csv(out/'orientation_replicate_contrasts.csv',index=False)
     s1.assign(position=1).rename_axis('gene').reset_index().to_csv(out/'single_position1.csv',index=False)
     s2.assign(position=2).rename_axis('gene').reset_index().to_csv(out/'single_position2.csv',index=False)
-    meta = {'version':'sl_v2', 'threshold':-1, 'event':'control-centered dLFC < -1 with at least 2 measured biological replicates',
+    meta = {'version':json.loads((ROOT/'configs/experiment_sl.json').read_text())['version'], 'threshold':-1, 'event':'control-centered dLFC < -1 with at least 2 measured biological replicates',
             'formula':'dLFC_r = LFC_AB,r - median(LFC_A+control,r at position1) - median(LFC_control+B,r at position2) + median(LFC_nonessential+nonessential,r)',
             'baseline_nonessential_by_replicate':baseline.to_dict(), 'baseline_nontarget_sensitivity':nt.to_dict(),
             'baseline_pair_count':int(frame.MyNote.eq('NONESSENTIAL-NONESSENTIAL').sum()),

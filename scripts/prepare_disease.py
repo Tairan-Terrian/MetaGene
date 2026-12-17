@@ -254,7 +254,7 @@ def main():
     parser.add_argument("--source-dir", type=Path, default=ROOT / "data/raw")
     parser.add_argument("--metadata-dir", type=Path, default=ROOT / "data/disease/sources")
     parser.add_argument("--annotation-dir", type=Path, default=ROOT / "data/annotations")
-    parser.add_argument("--out-dir", type=Path, default=ROOT / "results/disease")
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "results/drug_evidence")
     parser.add_argument("--de-method", choices=["pydeseq2", "exploratory"], default="pydeseq2")
     parser.add_argument("--n-cpus", type=int, default=4)
     parser.add_argument("--direction-threshold", type=float, default=0.5)

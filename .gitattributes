@@ -15,7 +15,3 @@ results/disease/parental_oxa_response_gene_effects.csv filter=lfs diff=lfs merge
 results/disease/resistant_oxa_response_gene_effects.csv filter=lfs diff=lfs merge=lfs -text
 results/disease/resistant_vs_parental_untreated_gene_effects.csv filter=lfs diff=lfs merge=lfs -text
 results/disease/state_by_oxa_interaction_gene_effects.csv filter=lfs diff=lfs merge=lfs -text
-results/legacy_v1/candidates/candidate_pair_pathway_evidence.csv filter=lfs diff=lfs merge=lfs -text
-results/legacy_v1/candidates/candidates_all.csv filter=lfs diff=lfs merge=lfs -text
-results/legacy_v1/candidates/epigenetic_extension.csv filter=lfs diff=lfs merge=lfs -text
-results/legacy_v1/candidates/signaling_extension.csv filter=lfs diff=lfs merge=lfs -text

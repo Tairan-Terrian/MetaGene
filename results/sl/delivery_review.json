@@ -1,5 +1,5 @@
 {
-  "version": "sl_v2_2026-11-05",
+  "version": "sl_v3_markers_2026-12-17",
   "candidate_universe": 550,
   "previously_assayed_removed": 1,
   "top500": 500,
@@ -28,23 +28,23 @@
     "validation_scores": {
       "xgb": 0.07404977693419765,
       "linear": 0.033940199919487754,
-      "multigraph": 0.014979967470888325,
-      "string": 0.012362969300064563,
+      "multigraph": 0.015014067803527842,
+      "string": 0.012363042397484907,
       "regression_only": 0.012133058695886274,
       "graphless": 0.009860946927370683
     },
     "test_or_calibration_used": false
   },
   "calibration": {
-    "slope": 0.5713789278150192,
-    "intercept": -2.183055281662228,
+    "slope": 0.6801174679862964,
+    "intercept": -2.400065398241358,
     "status": "platt_positive_slope",
     "n": 1485,
     "positives": 3,
-    "conformal_abs_residual_q90": 0.18663110768921903,
+    "conformal_abs_residual_q90": 0.19082349734895893,
     "coverage_assumption": "Exchangeability with HT29 calibration pairs; not guaranteed for two nonanchors or resistant cells"
   },
-  "max_candidate_probability": 0.018220739981649935,
+  "max_candidate_probability": 0.02234981733978257,
   "top500_is_capacity_not_hit_count": true,
   "absolute_joint_gate": false
 }

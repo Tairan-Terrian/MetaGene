@@ -1,4 +1,5 @@
 module,item,status,result,artifact,limitation
+耐药标志物,PAI-1 与 ERCC1 蛋白丰度关联,已筛选,Top500中62对有关联，28对入围,results/markers/marker_shortlist.csv,肿瘤标本共丰度，干预后蛋白及药敏待测
 对象定义,代谢酶×直接组蛋白修饰酶,已复核,38×15；排除20种既有设计后550对,data/evidence/genes_annotation.csv,当前建模基因范围
 标签,重复和位置匹配的对照校正dLFC,已重建,"14,853对，29个dLFC<-1事件",data/sl/label_definition.json,监督集合至少2个有效匹配重复
 输入,独立多组学特征与图,已计算并复用,"898基因×1,831维；STRING/Reactome/BioPlex",data/evidence/integrated_input_manifest.json,独立功能网络

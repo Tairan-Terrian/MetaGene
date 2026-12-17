@@ -8,9 +8,15 @@
 
 ## 本次交付
 
-版本：sl_v2_2026-11-05。[Top500](../results/candidates/top500.csv)中500/500对预测dLFC<0，范围-0.711至-0.310，即模型预测双干预产生低于单基因加性预期的适应性变化。每对提供分数、单基因条件、背景证据、功能来源及生物学解释。
+版本：sl_v3_markers_2026-12-17。[Top500](../results/candidates/top500.csv)中500/500对预测dLFC<0，范围-0.686至-0.413，即模型预测双干预产生低于单基因加性预期的适应性变化。每对提供分数、单基因条件、背景证据、功能来源及生物学解释。
 
-首批讨论使用[Top30](../results/candidates/top30.csv)、[逐对证据卡](../results/candidates/candidate_evidence_cards.md)与[3对代表组合](../results/handoff/first_round_representatives.csv)：UCK2 × KDM3B、PKM × HDAC2、HK2 × KAT6B。
+首批讨论使用[Top30](../results/candidates/top30.csv)、[逐对证据卡](../results/candidates/candidate_evidence_cards.md)与[3对代表组合](../results/handoff/first_round_representatives.csv)：UCK2 × KAT7、PKM × HDAC1、HK2 × KDM3B。
+
+## 耐药标志物讨论
+
+Top500中有**62对**至少一侧的蛋白丰度与标志物相关。其中49对关联PAI-1，14对关联ERCC1，两者重叠1对。结合单基因条件和协同方向后，**28对**进入标志物短名单（PAI-1关联28对，ERCC1关联0对）。ERCC1相关的14对中，13对单基因测量不完整，1对出现强单基因耗竭。 见[标志物短名单](../results/markers/marker_shortlist.csv)和[待复核表](../results/markers/marker_review.csv)。标志物筛选与协同排序用途不同。先看SERPINE1编码的PAI-1，再看ERCC1。首要核实蛋白基线与药敏变化，不能按组织相关系数推断干预方向。
+
+在[全部配对标注](../results/markers/pair_annotations.csv)中，`marker_rank`仅对入围组合赋值。`*_arms`列出关联侧，`*_n`为关联侧数，`*_testable`为可检验侧数。`*_evidence`记录ρ、BH q和有效样本量，`direction_caution`提示方向风险。逐基因表中`not_evaluable`表示无法检验，`below_cutoff`表示可检验但未达阈值。配对的`none_passing`包括这两种情况。
 
 ## 字段与选择顺序
 
@@ -36,5 +42,7 @@ Top500中190对两臂均未触发强单基因耗竭，272对需补充单基因�
 [500配对靶点表](../results/handoff/500_pair_targets.csv)定义基因级对象；[1,000容量草案](../results/handoff/1000_slot_capacity_draft.csv)安排500个首设计、450个次设计和50个控制占位，guide设计由合作方衔接。
 
 [回传模板](../results/handoff/measured_feedback_template.csv)记录配对键、两臂基因、细胞模型、亲本/耐药状态、药物条件、重复、单A/单B/双干预及对照LFC、标尺、质控和数据来源。未中心化LFC按每个重复计算`double − single_A − single_B + control`；已中心化数据的对照项为0。保留生物重复层级，用重复测量评价统计支持。
+
+每个蛋白、干预组和重复单独记录。用 `matched_reference_id` 连接匹配参照，`perturbation` 标记组别，`protein_marker` 记录PAI-1或ERCC1。注明测量方法、样本类型、蛋白数值、单位和归一化方式，用 `response_metric`、`response_value`、`response_unit` 记录药敏终点。缺失值留空。区分未给药基础生长抑制和药物特异性增敏。
 
 新数据首先用于评价本版预测，随后纳入下一轮学习。GitHub统一管理代码、配置、报告、图表、候选结果、数据、模型权重和运行记录；大文件使用Git LFS，交接直接使用仓库。

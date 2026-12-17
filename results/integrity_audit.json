@@ -1,5 +1,5 @@
 {
-  "version": "sl_v2_2026-11-05",
+  "version": "sl_v3_markers_2026-12-17",
   "passed": true,
   "checks": [
     {
@@ -413,7 +413,67 @@
     {
       "check": "frozen_inputs_unchanged",
       "passed": true
+    },
+    {
+      "check": "marker_input_identity",
+      "passed": true
+    },
+    {
+      "check": "marker_all_pairs_and_predictions_unchanged",
+      "passed": true
+    },
+    {
+      "check": "marker_reference_membership",
+      "passed": true
+    },
+    {
+      "check": "marker_all_gene_tests",
+      "passed": true
+    },
+    {
+      "check": "marker_no_imputed_tests",
+      "passed": true
+    },
+    {
+      "check": "marker_bh_family",
+      "passed": true
+    },
+    {
+      "check": "marker_protein_thresholds",
+      "passed": true
+    },
+    {
+      "check": "marker_rna_context_separate",
+      "passed": true
+    },
+    {
+      "check": "SERPINE1_arm_membership",
+      "passed": true
+    },
+    {
+      "check": "ERCC1_arm_membership",
+      "passed": true
+    },
+    {
+      "check": "marker_strict_shortlist",
+      "passed": true
+    },
+    {
+      "check": "marker_review_separate",
+      "passed": true
+    },
+    {
+      "check": "marker_shortlist_complete_rows",
+      "passed": true
+    },
+    {
+      "check": "marker_summary_consistency",
+      "passed": true
+    },
+    {
+      "check": "marker_no_invented_response",
+      "passed": true
     }
   ],
-  "count": 103
+  "count": 118
 }

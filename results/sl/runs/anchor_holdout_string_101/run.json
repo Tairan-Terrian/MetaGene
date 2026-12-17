@@ -25,14 +25,14 @@
     "recall_at_500": 0.5,
     "enrichment_at_500": 2.445,
     "hits_at_500": 1,
-    "dlfc_rmse": 0.11335891234891324,
-    "dlfc_spearman": 0.3208972439332581,
+    "dlfc_rmse": 0.11335891610766179,
+    "dlfc_spearman": 0.3208975444203451,
     "auprc_dlfc_lt_0.75": 0.07593419385268602,
     "auprc_dlfc_lt_1": 0.005106501351136544,
     "auprc_dlfc_lt_1.25": NaN
   },
   "best_epoch": 7,
-  "elapsed_seconds": 3.343594375066459,
+  "elapsed_seconds": 2.634885812178254,
   "device": "cuda:1",
   "gpu": "NVIDIA GeForce RTX 3090",
   "partition_counts": {
