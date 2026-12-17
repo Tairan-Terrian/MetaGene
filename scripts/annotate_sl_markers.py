@@ -1,6 +1,7 @@
 """Annotate candidate tables with gene-level protein correlations after ranking."""
 from pathlib import Path
 import csv
+from itertools import combinations
 import json
 import numpy as np
 import pandas as pd
@@ -9,11 +10,12 @@ from scipy.stats import false_discovery_control, spearmanr, rankdata
 ROOT = Path(__file__).resolve().parents[1]
 REF = 'data/reference/markers'
 CFG = 'configs/resistance_markers.json'
-FIELDS = ['protein_marker', 'marker_evidence']
+FIELDS = ['protein_marker']
+REPLACED_FIELDS = {'protein_marker', 'marker_evidence'}
 DIRECTION = {'negative_correlation': '负相关', 'positive_correlation': '正相关'}
 LINK_FIELDS = ['top30_rank', 'top500_rank', 'metabolic_gene', 'chromatin_gene',
-               'protein_marker', 'marker_gene', 'associated_target', 'direction',
-               'n', 'rho', 'q']
+               'protein_marker', 'representative_rank']
+REP_PATH = 'candidates/first_round_representatives.csv'
 
 
 def load_matrix(ref, spec, ids):
@@ -81,34 +83,42 @@ def evidence_for(root, config, genes):
 
 
 def annotate(genes, lookup):
-    hits, details, missing = [], [], []
-    for protein, tests in lookup.items():
-        related = False
-        for g in genes:
-            status = tests[g]
-            if status == 'limited_data':
-                missing.append(f'{g}–{protein}')
-            elif status in DIRECTION:
-                related = True
-                details.append(f'{g} 与 {protein} {DIRECTION[status]}')
-            elif status != 'estimated':
-                raise ValueError(f'Unexpected marker status: {status}')
-        if related:
-            hits.append(protein)
-    if missing:
-        details.append('蛋白数据有限（' + '、'.join(missing) + '）')
-    return ' / '.join(hits) or '—', '。'.join(details) or '—'
+    """One distinct marker name per protein in the configured order."""
+    return ' / '.join(protein for protein, tests in lookup.items()
+                      if any(tests[g] in DIRECTION for g in genes)) or '—'
 
 
-def marker_links(short, evidence):
-    """One row per observed target–protein link, ordered by existing Top30 rank."""
-    for r in short:
-        for e in evidence:
-            if e['status'] not in DIRECTION or e['gene'] not in (r['metabolic_gene'], r['chromatin_gene']):
-                continue
-            yield {**{k:r[k] for k in LINK_FIELDS[:4]}, 'protein_marker': e['protein'],
-                   'marker_gene': e['marker'], 'associated_target': e['gene'],
-                   'direction': DIRECTION[e['status']], **{k:e[k] for k in ['n','rho','q']}}
+def select_representatives(short, evidence):
+    """Pick up to three marked, single-compatible Top30 pairs without reranking."""
+    pool = sorted((r for r in short if r['protein_marker'] != '—'
+                   and int(r['single_effect_tier']) == 0 and float(r['pred_dlfc']) < 0),
+                  key=lambda r: int(r['top30_rank']))
+    related = {e['gene'] for e in evidence if e['status'] in DIRECTION}
+
+    def priority(group):
+        genes = {r[k] for r in group for k in ('metabolic_gene', 'chromatin_gene')}
+        return (-len(genes & related), -len(genes),
+                tuple(int(r['top30_rank']) for r in group))
+
+    best = min(combinations(pool, min(3, len(pool))), key=priority)
+    return [dict(representative_rank=str(i), **r) for i, r in enumerate(best, 1)]
+
+
+def marker_links(short, representatives):
+    ranks = {r['pair_key']: r['representative_rank'] for r in representatives}
+    for row in short:
+        if row['protein_marker'] != '—':
+            yield {**{k: row[k] for k in LINK_FIELDS[:-1]},
+                   'representative_rank': ranks.get(row['pair_key'], '')}
+
+
+def write_rows(path, fields, rows):
+    tmp = path.with_suffix('.part')
+    with tmp.open('w', newline='') as f:
+        writer = csv.DictWriter(f, fields, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    tmp.replace(path)
 
 
 def mapping(evidence, core):
@@ -127,25 +137,55 @@ def tables():
     for name in ('core_candidates', 'top500', 'top30', 'priority8', 'single_compatible_candidates',
                  'single_evidence_missing_candidates', 'strong_single_synergy_extension'):
         yield f'candidates/{name}.csv', f'candidates/{name}.csv'
-    yield 'candidates/first_round_representatives.csv', 'handoff/first_round_representatives.csv'
     yield 'handoff/500_pair_targets.csv', 'handoff/500_pair_targets.csv'
+    yield 'handoff/1000_slot_capacity_draft.csv', 'handoff/1000_slot_capacity_draft.csv'
 
 
 def write_annotated(path, labels):
     # Use strings throughout so all published predictions retain their original precision.
     with path.open(newline='') as f:
         reader = csv.DictReader(f)
-        fields = [k for k in reader.fieldnames if k not in FIELDS]
-        i = fields.index('chromatin_gene') + 1
+        fields = [k for k in reader.fieldnames if k not in REPLACED_FIELDS]
+        anchor = 'chromatin_gene' if 'chromatin_gene' in fields else 'pair_key'
+        i = fields.index(anchor) + 1
         data = list(reader)
-    tmp = path.with_suffix('.part')
-    with tmp.open('w', newline='') as f:
-        writer = csv.DictWriter(f, fields[:i] + FIELDS + fields[i:], lineterminator='\n')
-        writer.writeheader()
-        for row in data:
-            row.update(zip(FIELDS, labels[row['pair_key']]))
-            writer.writerow(row)
-    tmp.replace(path)
+    for row in data:
+        row.pop('marker_evidence', None)
+        row['protein_marker'] = labels[row['pair_key']] if row['pair_key'] else ''
+    write_rows(path, fields[:i] + FIELDS + fields[i:], data)
+
+
+def publish_annotations(out, evidence):
+    """Refresh the handoff from the saved ranking and gene-level statistics."""
+    core = read(out/'sl/candidates/core_candidates.csv')
+    labels = mapping(evidence, core)
+    for src, dst in tables():
+        write_annotated(out/'sl'/src, labels)
+        (out/dst).write_bytes((out/'sl'/src).read_bytes())
+
+    short = read(out/'candidates/top30.csv')
+    genes = read(out/'markers/gene_marker_evidence.csv')
+    reps = select_representatives(short, genes)
+    write_rows(out/'sl'/REP_PATH, ['representative_rank', *short[0]], reps)
+    (out/'handoff/first_round_representatives.csv').write_bytes((out/'sl'/REP_PATH).read_bytes())
+    write_rows(out/'markers/top30_marker_links.csv', LINK_FIELDS, marker_links(short, reps))
+    path = out/'sl/delivery_review.json'
+    review = json.loads(path.read_text())
+    review.update(representatives=len(reps), representative_pairs=[r['pair_key'] for r in reps],
+                  representative_source='Top30 with protein association, tier 0 and predicted dLFC < 0',
+                  representative_order='Maximize distinct associated targets, then distinct genes, then prefer earlier Top30 ranks')
+    path.write_text(json.dumps(review, ensure_ascii=False, indent=2)+'\n')
+    path = out/'sl/candidates/data_dictionary.csv'
+    definitions = {
+        'protein_marker': '一对组合只占一行。标志物填 PAI-1、ERCC1 或 PAI-1 / ERCC1。同一标志物只记一次。— 表示当前无标注，数据覆盖和方向见 gene_marker_evidence.csv。容量预留行留空。',
+        'representative_rank': '在 Top30 的带标注组合中选择，优先覆盖不同关联靶点和不同基因，再按 Top30 原序号排列。此序号独立于 Priority8。'}
+    data = [r for r in read(path) if r['field'] not in REPLACED_FIELDS | set(definitions)]
+    data.extend(dict(field=k, definition_zh=v) for k,v in definitions.items())
+    write_rows(path, ['field','definition_zh'], data)
+    (out/'candidates/data_dictionary.csv').write_bytes(path.read_bytes())
+    from write_sl_documents import write_cards
+    write_cards(out.parent, short, genes, reps)
+    return review
 
 
 def audit_markers(root, check):
@@ -163,17 +203,30 @@ def audit_markers(root, check):
           adjusted.status.equals(ev.status))
     labels = mapping(ev, core)
     for src, dst in tables():
+        with (out/dst).open(newline='') as f:
+            header = next(csv.reader(f))
         check('annotations_' + Path(dst).stem, (out/dst).read_bytes() == (out/'sl'/src).read_bytes()
-              and all(tuple(r[k] for k in FIELDS) == labels[r['pair_key']] for r in read(out/dst)))
+              and header.count('protein_marker') == 1 and 'marker_evidence' not in header
+              and all(r['protein_marker'] == (labels[r['pair_key']] if r['pair_key'] else '') for r in read(out/dst)))
     short = read(out/'candidates/top30.csv')
+    reps = read(out/'handoff/first_round_representatives.csv')
+    check('representative_mirror', (out/'sl'/REP_PATH).read_bytes() ==
+          (out/'handoff/first_round_representatives.csv').read_bytes())
+    check('representative_selection', reps == select_representatives(short, ev.to_dict('records')))
+    check('marked_representatives', len(reps) <= 3 and all(
+        r['protein_marker'] == labels[r['pair_key']] != '—' and int(r['single_effect_tier']) == 0
+        and float(r['pred_dlfc']) < 0 for r in reps))
+    review = json.loads((out/'sl/delivery_review.json').read_text())
+    check('representative_review', len(reps) == review['representatives'] and
+          [r['pair_key'] for r in reps] == review['representative_pairs'])
     links = read(out/'markers/top30_marker_links.csv')
-    check('marker_links_match_gene_statistics',
-          links == list(marker_links(short, read(out/'markers/gene_marker_evidence.csv'))))
-    check('marked_top30_pairs_preserve_order',
-          list(dict.fromkeys(r['top30_rank'] for r in links)) ==
-          [r['top30_rank'] for r in short if r['protein_marker'] != '—'])
+    check('top30_marker_summary', links == list(marker_links(short, reps)))
+    check('one_row_per_marked_pair', len(links) == len({r['top30_rank'] for r in links}))
     top = read(out/'candidates/top500.csv')
     handoff = read(out/'handoff/500_pair_targets.csv')
+    check('single_marker_column', all(
+        'marker_evidence' not in r and r['protein_marker'] in {'PAI-1','ERCC1','PAI-1 / ERCC1','—'}
+        for r in [*core, *short, *reps, *links, *top, *handoff]))
     check('annotated_handoff_order', [r['pair_key'] for r in top] == [r['pair_key'] for r in handoff])
 
 
@@ -192,28 +245,10 @@ def main():
     core = read(out/'sl/candidates/core_candidates.csv')
     genes = sorted({g for r in core for g in (r['metabolic_gene'], r['chromatin_gene'])})
     evidence = evidence_for(ROOT, cfg, genes)
-    labels = mapping(evidence, core)
     (out/'markers').mkdir(exist_ok=True)
     evidence.to_csv(out/'markers/gene_marker_evidence.csv', index=False)
-    for src, dst in tables():
-        write_annotated(out/'sl'/src, labels)
-        (out/dst).write_bytes((out/'sl'/src).read_bytes())
-    path = out/'sl/candidates/data_dictionary.csv'
-    links = marker_links(read(out/'candidates/top30.csv'), read(out/'markers/gene_marker_evidence.csv'))
-    with (out/'markers/top30_marker_links.csv').open('w', newline='') as f:
-        writer = csv.DictWriter(f, LINK_FIELDS, lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(links)
-    definitions = ['耐药逆转验证的候选蛋白标志物。至少一个靶蛋白与 PAI-1 或 ERCC1 的丰度相关时标注。横线表示当前无关联标注，不代表阴性。',
-                   '关联靶点及其与标志物在肿瘤样本中的相关方向。蛋白数据有限表示可用样本不足或丰度无变异。相关方向不能预测干预后蛋白或药敏变化。']
-    data = [r for r in read(path) if r['field'] not in FIELDS]
-    with path.open('w', newline='') as f:
-        writer = csv.DictWriter(f, ['field','definition_zh'], lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(data)
-        for key, meaning in zip(FIELDS, definitions):
-            writer.writerow(dict(field=key, definition_zh=meaning))
-    (out/'candidates/data_dictionary.csv').write_bytes(path.read_bytes())
+    review = publish_annotations(out, evidence)
+    print('Representatives', review['representative_pairs'])
     print(evidence[evidence.status.isin(DIRECTION)].to_string(index=False))
     for name in ('top500','top30','priority8'):
         print(name, pd.read_csv(out/f'candidates/{name}.csv').protein_marker.value_counts().to_dict())

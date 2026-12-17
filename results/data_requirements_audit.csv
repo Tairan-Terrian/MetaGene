@@ -11,6 +11,6 @@ module,item,status,result,artifact,limitation
 耐药背景,表达与单基因筛选,已接入并标注,Top500有14对达到目标背景表达关联阈值,results/candidates/top500.csv,候选背景证据
 主动学习,12轮回顾性模拟,已评价,4策略×3种子；记录156次拟合,results/sl/active_learning_summary.csv,已有实测池回顾性查询
 候选,Top500排序与逐对解释,已交付,190单基因兼容、272缺测、38强单基因扩展,results/candidates/top500.csv,预测均值<-1的候选0对
-候选,Top30、Priority8与代表组合,已交付,多样性约束下30/8/3对,results/candidates/top30.csv,计算提名
+候选,Top30、Priority8与代表组合,已交付,Top30 中分别选出 8 对优先组合和 3 对有标志物关联的代表组合,results/handoff/first_round_representatives.csv,按靶蛋白相关性提名，无组合药敏实测
 交接,基因配对与容量草案,已交付,"500配对；1,000占位",results/handoff/1000_slot_capacity_draft.csv,基因级靶点与容量安排
 交接,真实结果回传接口,已交付模板,包含单A/单B/双干预/对照及背景、重复、质控,results/handoff/measured_feedback_template.csv,合作方结果回传

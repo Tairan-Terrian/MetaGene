@@ -57,7 +57,7 @@ def main():
       ('耐药背景','表达与单基因筛选','已接入并标注',f"Top500有{review['top500_target_resistance_association']}对达到目标背景表达关联阈值",'results/candidates/top500.csv','候选背景证据'),
       ('主动学习',f"{ac['rounds']}轮回顾性模拟",'已评价',f"{len(ac['strategies'])}策略×{len(ac['seeds'])}种子；记录{counts['active_learning']}次拟合",'results/sl/active_learning_summary.csv','已有实测池回顾性查询'),
       ('候选','Top500排序与逐对解释','已交付',f"{tiers.get('0',0)}单基因兼容、{tiers.get('1',0)}缺测、{tiers.get('2',0)}强单基因扩展",'results/candidates/top500.csv',f'预测均值<-1的候选{strong_predictions}对'),
-      ('候选','Top30、Priority8与代表组合','已交付',f"多样性约束下{review['top30']}/{review['priority8']}/{review['representatives']}对",'results/candidates/top30.csv','计算提名'),
+      ('候选','Top30、Priority8与代表组合','已交付',f"Top30 中分别选出 {review['priority8']} 对优先组合和 {review['representatives']} 对有标志物关联的代表组合",'results/handoff/first_round_representatives.csv','按靶蛋白相关性提名，无组合药敏实测'),
       ('交接','基因配对与容量草案','已交付',f"{len(top)}配对；{len(slots):,}占位",'results/handoff/1000_slot_capacity_draft.csv','基因级靶点与容量安排'),
       ('交接','真实结果回传接口','已交付模板','包含单A/单B/双干预/对照及背景、重复、质控','results/handoff/measured_feedback_template.csv','合作方结果回传')]
     pd.DataFrame(rows, columns=['module','item','status','result','artifact','limitation']).to_csv(ROOT/'results/data_requirements_audit.csv', index=False)

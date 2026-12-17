@@ -26,19 +26,20 @@ python scripts/reproduce.py --check-only
 
 ## 复现交付表和标志物
 
-本次使用已保存的 232 次拟合记录，沿用原始训练配置与模型权重。标注在候选排序后独立计算。如只需更新两列标注，从以下第二条命令开始。第一条命令用已保存的各随机种子预测重建候选表，不触发训练。建议在新克隆的仓库中运行，以免覆盖自己的结果。
+使用保存的训练记录重建协同排序、标志物列与首轮代表组合，无需重新训练。`deliver_sl.py` 自动调用标志物注释脚本。若已有完整的候选表，只更新标志物与首轮名单，可将第一条命令替换为 `python scripts/annotate_sl_markers.py`。
 
 ```bash
 python scripts/deliver_sl.py
-python scripts/annotate_sl_markers.py
 python scripts/audit_sl.py --device cpu
 python scripts/write_sl_documents.py
 python scripts/finalize_sl_release.py
 ```
 
-交付表为 [500_pair_targets.csv](../results/handoff/500_pair_targets.csv)，[Top30 标志物关联表](../results/markers/top30_marker_links.csv)按原排名列出每对组合的关联靶点、标志物及统计量。若一对组合有多条关联，分别列出各条。统计依据见[靶点与蛋白关联](../results/markers/gene_marker_evidence.csv)。
+[交付表](../results/handoff/500_pair_targets.csv)和候选清单中每对组合只占一行，`protein_marker` 列按 PAI-1、ERCC1 顺序合并关联，两者都关联时写为 `PAI-1 / ERCC1`。[Top30 标志物关联表](../results/markers/top30_marker_links.csv)保留原名次和首轮代表序号。[基因级统计表](../results/markers/gene_marker_evidence.csv)保留每个靶点的独立检验结果。
 
-基因级统计表中，`n` 为同时检出的样本数，`rho` 为 Spearman 相关系数，`p` 为双侧置换检验结果，`q` 为多重检验校正结果。`status` 中的 `negative_correlation` 和 `positive_correlation` 表示组合表引用的负相关和正相关，`estimated` 表示仅保留统计估计，`limited_data` 表示可用样本有限或丰度无变异。组合表中的横线（—）表示没有标注，证据栏单独说明数据覆盖情况。
+[首轮代表组合](../results/handoff/first_round_representatives.csv)直接取自 Top30。只考虑有标志物注释、两侧单基因测量齐全且无强耗竭（`single_effect_tier = 0`）、预测 dLFC < 0 的组合。枚举其中 3 对的所有选法，依次最大化关联靶点数和不同基因数。若仍并列，选择升序排列的 Top30 序号在字典序上最靠前的一组。可选组合少于 3 对时全部保留。Priority8 独立生成。注释和代表组合选择不改动协同评分与原始排名。
+
+基因级统计表中，`n` 为同时检出的样本数，`rho` 为 Spearman 相关系数，`p` 为双侧置换检验结果，`q` 为多重检验校正结果。`status` 中的 `negative_correlation` 和 `positive_correlation` 表示组合表引用的负相关和正相关，`estimated` 表示仅保留统计估计，`limited_data` 表示可用样本有限或丰度无变异。组合表中的横线（—）表示没有标注，数据覆盖情况见上述基因级统计表。
 
 可用 `python -m unittest discover -s tests -v` 检查标注逻辑。发布清单记录仓库提交时的内容，修改代码后请在新的输出目录运行。
 

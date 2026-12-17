@@ -128,7 +128,6 @@ def main():
     core=frame.copy();top=frame.head(500).copy();top['top500_rank']=np.arange(1,len(top)+1)
     top30=diversify(top,30,3);top30['top30_rank']=np.arange(1,len(top30)+1)
     priority=diversify(top30,8,2);priority['priority8_rank']=np.arange(1,len(priority)+1)
-    representatives=diversify(priority,3,1)
     compact=['delivery_rank','synergy_rank','gene_a','gene_b','pair_key','metabolic_gene','chromatin_gene','synergy_probability','model_score','pred_dlfc','dlfc_pi90_lower','dlfc_pi90_upper','seed_score_sd','seed_dlfc_sd','single_effect_tier','single_effect_status','strong_single_count','single_effect_missing_count','gene_a_colo1_single_control_scaled','gene_b_colo1_single_control_scaled','evidence_level','high_support_sl_candidate','strong_synergy_point_prediction','strong_synergy_interval_support','target_resistance_association_count','HCT116_resistance_expression_association','SW480_resistance_expression_association','external_pair_state','external_measurement_count','external_hit_count','anchor_gene_count','design_scope','model','calibration_scope','prediction_context','pair_specific_fdr','pair_specific_fdr_status','metabolic_function_source','histone_function_source','biological_rationale','hypothesis_status']
     compact += [c for c in frame if c.startswith('baseline_')]
     for arm in ['a','b']:
@@ -137,7 +136,7 @@ def main():
     core.to_csv(cand/'core_candidates.csv',index=False)
     for tier,name in [(0,'single_compatible_candidates'),(1,'single_evidence_missing_candidates'),(2,'strong_single_synergy_extension')]:
         core[core.single_effect_tier.eq(tier)][compact].to_csv(cand/f'{name}.csv',index=False)
-    for name,f in [('top500',top),('top30',top30),('priority8',priority),('first_round_representatives',representatives)]:
+    for name,f in [('top500',top),('top30',top30),('priority8',priority)]:
         cols=[c for c in ['top500_rank','top30_rank','priority8_rank'] if c in f]+compact
         f[cols].to_csv(cand/f'{name}.csv',index=False)
     (out/'final_calibration.json').write_text(json.dumps(cal,ensure_ascii=False,indent=2)+'\n')
@@ -156,14 +155,12 @@ def main():
       'seed_score_sd/seed_dlfc_sd':'优化随机性，不是实验标准误、FDR或完整预测不确定性',
       'top30_rank':'按交付顺序选择，单基因最多出现3次；多样性选择不改变Top500排序'}
     pd.DataFrame([{'field':k,'definition_zh':v} for k,v in fields.items()]).to_csv(cand/'data_dictionary.csv',index=False)
-    review={'version':cfg['version'],'candidate_universe':len(core),'previously_assayed_removed':len(excluded),'top500':len(top),'top30':len(top30),'priority8':len(priority),'representatives':len(representatives),
+    review={'version':cfg['version'],'candidate_universe':len(core),'previously_assayed_removed':len(excluded),'top500':len(top),'top30':len(top30),'priority8':len(priority),
        'top500_single_effect_tiers':{str(k):int(v) for k,v in top.single_effect_tier.value_counts().items()},'top500_evidence_levels':top.evidence_level.value_counts().to_dict(),
        'top500_high_support_count':int(top.high_support_sl_candidate.sum()),'top500_predicted_dlfc_lt_minus1':int(top.strong_synergy_point_prediction.sum()),'top500_interval_upper_lt_minus1':int(top.strong_synergy_interval_support.sum()),
        'top500_target_resistance_association':int(top.target_resistance_association_count.gt(0).sum()),'top500_external_measured':int(top.external_measurement_count.gt(0).sum()),
        'model_selection':selection,'calibration':cal,'max_candidate_probability':float(top.synergy_probability.max()),'top500_is_capacity_not_hit_count':True,'absolute_joint_gate':False}
     (out/'delivery_review.json').write_text(json.dumps(review,ensure_ascii=False,indent=2)+'\n')
-    from write_sl_documents import render_candidate_cards
-    (cand/'candidate_evidence_cards.md').write_text(render_candidate_cards(top30.to_dict('records')))
     handoff=out/'handoff';handoff.mkdir(exist_ok=True)
     feedback=['record_id','pair_key','gene_a','gene_b','cell_model','parental_or_resistant','drug_condition_label','replicate_id','lfc_single_a','lfc_single_b','lfc_double','lfc_control','effect_scale','control_normalization','quality_pass','source_file','measured_at']
     pd.DataFrame(columns=feedback).to_csv(handoff/'measured_feedback_template.csv',index=False)
@@ -177,11 +174,12 @@ def main():
     pd.DataFrame(slots).to_csv(handoff/'1000_slot_capacity_draft.csv',index=False)
     for name in ['candidates','handoff']:
         (ROOT/'results'/name).mkdir(exist_ok=True)
-    for name in ['core_candidates.csv','top500.csv','top30.csv','priority8.csv','candidate_evidence_cards.md','data_dictionary.csv','single_compatible_candidates.csv','single_evidence_missing_candidates.csv','strong_single_synergy_extension.csv','excluded_previously_assayed.csv']:
+    for name in ['core_candidates.csv','top500.csv','top30.csv','priority8.csv','data_dictionary.csv','single_compatible_candidates.csv','single_evidence_missing_candidates.csv','strong_single_synergy_extension.csv','excluded_previously_assayed.csv']:
         shutil.copyfile(cand/name,ROOT/'results/candidates'/name)
-    shutil.copyfile(cand/'first_round_representatives.csv',ROOT/'results/handoff/first_round_representatives.csv')
     for p in handoff.iterdir():shutil.copyfile(p,ROOT/'results/handoff'/p.name)
-    print(json.dumps(review,ensure_ascii=False,indent=2))
+    from annotate_sl_markers import main as annotate_markers
+    annotate_markers()
+    print((out/'delivery_review.json').read_text())
 
 
 if __name__=='__main__':main()

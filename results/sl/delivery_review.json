@@ -5,7 +5,6 @@
   "top500": 500,
   "top30": 30,
   "priority8": 8,
-  "representatives": 3,
   "top500_single_effect_tiers": {
     "1": 272,
     "0": 190,
@@ -46,5 +45,13 @@
   },
   "max_candidate_probability": 0.018220739981649935,
   "top500_is_capacity_not_hit_count": true,
-  "absolute_joint_gate": false
+  "absolute_joint_gate": false,
+  "representatives": 3,
+  "representative_pairs": [
+    "HDAC1|PKM",
+    "KAT6A|UMPS",
+    "HDAC1|NAMPT"
+  ],
+  "representative_source": "Top30 with protein association, tier 0 and predicted dLFC < 0",
+  "representative_order": "Maximize distinct associated targets, then distinct genes, then prefer earlier Top30 ranks"
 }

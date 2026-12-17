@@ -13,34 +13,36 @@
 - 对38个代谢酶与15个直接组蛋白修饰酶形成的550对未测候选排序，输出Top500、Top30、Priority8及3对代表组合。
 - 每对Top500提供预测dLFC、排序分数、单基因状态、背景证据、来源链接和一段生物学解释。
 - 12轮回顾性主动学习中，上界策略在2,582条测量记录下平均发现14个强协同信号，同预算随机策略约4.67个，是随机策略的约3倍。
-- 已有运行记录汇总232次模型拟合及118项完整性检查。
+- 已有运行记录汇总232次模型拟合及123项完整性检查。
 
-## 奥沙利铂耐药逆转验证的候选标志物
+## 奥沙利铂耐药相关蛋白标志物关联分析
 
-优先关注 **PAI-1（SERPINE1 编码）**，以 **ERCC1** 为辅助指标。Top30 中有 **5 对组合带标注，均关联 PAI-1**。其中 3 对的关联靶点是 HDAC1，2 对的关联靶点是 UMPS。
+优先关注 **PAI-1（SERPINE1 编码）**，以 **ERCC1** 为辅助指标。Top30 中有 **5 对组合带标注，均关联 PAI-1**。
 
-| Top30 序号 | 候选组合 | 关联靶点 | 候选标志物 | 方向 | 样本数 | Spearman ρ | 校正后 q |
-|---|---|---|---|---|---|---|---|
-| 5 | PKM × HDAC1 | HDAC1 | PAI-1 | 负相关 | 70 | -0.400 | 0.016 |
-| 15 | UMPS × KAT6A | UMPS | PAI-1 | 负相关 | 70 | -0.461 | 0.00576 |
-| 17 | NAMPT × HDAC1 | HDAC1 | PAI-1 | 负相关 | 70 | -0.400 | 0.016 |
-| 19 | ADK × HDAC1 | HDAC1 | PAI-1 | 负相关 | 70 | -0.400 | 0.016 |
-| 21 | UMPS × PHF8 | UMPS | PAI-1 | 负相关 | 70 | -0.461 | 0.00576 |
+### 首轮代表组合
 
-[查看 Top30 中的标志物关联](results/markers/top30_marker_links.csv) · [查看带标注的 500 对组合](results/handoff/500_pair_targets.csv)
+| 首轮序号 | 代表组合 | 耐药相关标志物 | 关联靶点 | Top30 序号 | 预测 dLFC |
+|---|---|---|---|---|---|
+| 1 | PKM × HDAC1 | PAI-1 | HDAC1 | 5 | -0.639 |
+| 2 | UMPS × KAT6A | PAI-1 | UMPS | 15 | -0.579 |
+| 3 | NAMPT × HDAC1 | PAI-1 | HDAC1 | 17 | -0.642 |
 
-Top500 中 **63 对**至少有一个靶点与耐药相关蛋白的丰度相关。其中 50 对关联 PAI-1，14 对关联 ERCC1，1 对两者兼有。这些标注来自 3 条靶点与标志物的关联，同一靶点可以出现在多对组合中。
+从 Top30 中选取有蛋白标志物关联、两侧单基因测量完整且均无强耗竭、预测 dLFC < 0 的组合。最多选 3 对，优先覆盖更多不同的关联靶点，再覆盖更多不同的基因。条件相同时按 Top30 原序号择优。Priority8 按协同排序与多样性单独选取。
 
-**如何读表？** 组合中任一靶蛋白与标志物有统计关联，就给该组合加注。横线（—）表示当前没有关联标注。数据覆盖有限的靶点另列在证据栏，不能据此判定组合无效。
+PKM × HDAC1 和 NAMPT × HDAC1 共用 HDAC1 的关联证据。UMPS × KAT6A 的 PAI-1 关联来自 UMPS，KAT6A 的蛋白数据有限。
 
-负相关表示在不同肿瘤样本中，靶蛋白丰度越高，标志物丰度往往越低。这不能推断敲低靶点会降低标志物，也不能证明组合能逆转耐药。
+[查看首轮代表组合](results/handoff/first_round_representatives.csv) · [Top30 中带标注的组合](results/markers/top30_marker_links.csv) · [全部 500 对组合](results/handoff/500_pair_targets.csv)
 
-**后续看什么？** 研究者可以在联合干预后观察标志物变化，同时检测奥沙利铂药敏。若耐药细胞中的 PAI-1 起初高于亲本，干预后回落到更接近亲本的水平，可以作为机制线索。判断耐药是否逆转，关键是耐药细胞对奥沙利铂的敏感性是否恢复，且需排除无药时的生长抑制。标志物选择依据和统计方法见[实验报告第 6 节](results/MetaGene实验汇报.md)。
+Top500 中 **63 对**至少有一个靶点与耐药相关蛋白的丰度相关。其中 50 对关联 PAI-1，14 对关联 ERCC1，1 对两者兼有。这些标注来自 3 条靶点与标志物的关联，同一靶点可以出现在多对组合中。以 Top500 第 364 位的 PGK1 × HDAC1 为例，同一个单元格显示 `PAI-1 / ERCC1`。这对组合缺少部分单基因测量，保留在总表中。
+
+**如何读表？** 候选表中每对组合只占一行。`protein_marker` 列汇总两个靶点关联的标志物，同名只记一次。横线（—）表示当前没有标注，不能据此判定组合无效。具体的相关方向、样本数和数据覆盖情况见靶点统计表。
+
+负相关表示在不同肿瘤样本中，靶蛋白丰度越高，标志物丰度往往越低。这不能推断敲低靶点会降低标志物，也不能证明组合能逆转耐药。关联分析用于选择候选组合与观察指标。统计方法见[实验报告第 6 节](results/MetaGene实验汇报.md)。
 
 ## 阅读与交接
 
 - [实验报告](results/MetaGene实验汇报.md)第 6 节说明候选分层、蛋白关联及证据边界。另附[靶点与蛋白的相关统计](results/markers/gene_marker_evidence.csv)。
-- [Top500](results/candidates/top500.csv) · [Top30](results/candidates/top30.csv) · [Priority8](results/candidates/priority8.csv) · [逐对证据卡](results/candidates/candidate_evidence_cards.md) · [3 对代表组合](results/handoff/first_round_representatives.csv)
+- [Top500](results/candidates/top500.csv) · [Top30](results/candidates/top30.csv) · [Priority8](results/candidates/priority8.csv) · [逐对证据卡](results/candidates/candidate_evidence_cards.md) · [首轮代表组合](results/handoff/first_round_representatives.csv)
 - [研究设计](docs/RESEARCH_DESIGN.md) · [字段字典](results/candidates/data_dictionary.csv) · [交接说明](docs/CANDIDATE_HANDOFF.md) · [测量回传模板](results/handoff/measured_feedback_template.csv)
 
 ## 如何读懂协同信号

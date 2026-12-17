@@ -455,19 +455,39 @@
       "passed": true
     },
     {
-      "check": "annotations_first_round_representatives",
-      "passed": true
-    },
-    {
       "check": "annotations_500_pair_targets",
       "passed": true
     },
     {
-      "check": "marker_links_match_gene_statistics",
+      "check": "annotations_1000_slot_capacity_draft",
       "passed": true
     },
     {
-      "check": "marked_top30_pairs_preserve_order",
+      "check": "representative_mirror",
+      "passed": true
+    },
+    {
+      "check": "representative_selection",
+      "passed": true
+    },
+    {
+      "check": "marked_representatives",
+      "passed": true
+    },
+    {
+      "check": "representative_review",
+      "passed": true
+    },
+    {
+      "check": "top30_marker_summary",
+      "passed": true
+    },
+    {
+      "check": "one_row_per_marked_pair",
+      "passed": true
+    },
+    {
+      "check": "single_marker_column",
       "passed": true
     },
     {
@@ -475,5 +495,5 @@
       "passed": true
     }
   ],
-  "count": 118
+  "count": 123
 }

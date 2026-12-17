@@ -59,17 +59,25 @@ def table(headers, values):
             + '\n'.join('| ' + ' | '.join(str(v).replace('|',' / ') for v in row) + ' |' for row in values))
 
 
-def marker_card(row):
-    marker = row.get('protein_marker')
-    if not marker:
-        return []
-    evidence = row['marker_evidence']
-    if marker == '—':
-        return [f"- {evidence}。"] if evidence != '—' else []
-    return [f"- **耐药逆转验证的候选标志物为 {marker}**。{evidence}。"]
+def marker_card(row, evidence, rep_ranks):
+    lines = []
+    if row['pair_key'] in rep_ranks:
+        lines.append(f"- **首轮代表组合 {rep_ranks[row['pair_key']]}**")
+    if row.get('protein_marker', '—') != '—':
+        lines.append(f"- 耐药相关标志物为 **{row['protein_marker']}**。")
+    for e in evidence:
+        if e['gene'] not in (row['metabolic_gene'], row['chromatin_gene']):
+            continue
+        if e['status'] == 'limited_data':
+            lines.append(f"- {e['gene']} 与 {e['protein']} 的共同检测数据有限（n = {e['n']}）。")
+        if e['status'] in ('negative_correlation','positive_correlation'):
+            direction = '负相关' if e['status'] == 'negative_correlation' else '正相关'
+            lines.append(f"- {e['gene']} 与 {e['protein']} 的样本间蛋白丰度呈{direction}（n = {e['n']}，"
+                         f"ρ = {float(e['rho']):+.3f}，q = {float(e['q']):.5g}）。")
+    return lines
 
 
-def render_candidate_cards(records):
+def render_candidate_cards(records, evidence, rep_ranks):
     def number(value):
         try:
             x=float(value)
@@ -80,7 +88,7 @@ def render_candidate_cards(records):
           f'交付入口：[MetaGene GitHub仓库]({REPOSITORY_URL})。可直接在网页阅读候选及解释，无需运行模型。\n',
           '以下为HT29筛选背景下的模型预测候选。预测dLFC<0表示双干预低于单基因加性预期；强协同事件分数对应dLFC<−1。合作方回传测量用于评价实际配对效应。\n']
     if any('protein_marker' in r for r in records):
-        text.append('标志物一栏说明靶蛋白在结肠癌样本中与 PAI-1 或 ERCC1 的相关方向。'
+        text.append('证据卡列出靶蛋白在结肠癌样本中与 PAI-1 或 ERCC1 的相关方向。'
                     '同一靶点可能出现在多对组合中。负相关不能预测敲低后标志物会降低。'
                     '组合能否恢复奥沙利铂敏感性，需要药敏实测。'
                     '详见[标志物关联表](../markers/top30_marker_links.csv)。\n')
@@ -92,9 +100,17 @@ def render_candidate_cards(records):
                  f"- 预测dLFC：{number(row['pred_dlfc'])}；名义90%区间 [{number(row['dlfc_pi90_lower'])}, {number(row['dlfc_pi90_upper'])}]；强协同事件分数：{float(row['synergy_probability']):.5f}。",
                  f"- 作者control-scaled单基因：{row['gene_a']}={number(row['gene_a_colo1_single_control_scaled'])}；{row['gene_b']}={number(row['gene_b_colo1_single_control_scaled'])}。",
                  f"- 耐药表达关联背景数：{int(row['target_resistance_association_count'])}；外部组合数据：{coverage}。",
-                 *marker_card(row),
+                 *marker_card(row, evidence, rep_ranks),
                  f"- 功能来源：[代谢酶]({row['metabolic_function_source']})；[组蛋白修饰酶]({row['histone_function_source']})。\n"]
     return '\n'.join(text)+'\n'
+
+
+def write_cards(root, short, evidence, representatives):
+    ranks = {r['pair_key']: r['representative_rank'] for r in representatives}
+    cards = render_candidate_cards(short, evidence, ranks)
+    (root/'results/candidates/candidate_evidence_cards.md').write_text(cards)
+    (root/'results/sl/candidates/candidate_evidence_cards.md').write_text(
+        cards.replace('](../markers/','](../../markers/'))
 
 
 def main():
@@ -189,13 +205,14 @@ def main():
         [[r['protocol'],r['n'],r['positives'],f"{float(r['auprc']):.4f}",f"{float(r['auroc']):.4f}"] for r in metrics if r['model']==selected])
     active_table = table(['采集策略','累计测量数','dLFC<−1命中均值 ± 种子SD','dLFC<−0.75命中均值'],
         [[r['strategy'],int(float(r['n_measured'])),f"{float(r['strong_hits_mean']):.2f} ± {float(r['strong_hits_sd']):.2f}",f"{float(r['tail_hits_mean']):.2f}"] for r in active])
-    short_table = table(['Top30序号','代谢酶','组蛋白修饰酶','预测dLFC','强协同事件分数'],
-        [[r['top30_rank'],r['metabolic_gene'],r['chromatin_gene'],f"{float(r['pred_dlfc']):.3f}",f"{float(r['synergy_probability']):.4f}"] for r in short[:10]])
+    short_table = table(['Top30序号','代谢酶','组蛋白修饰酶','耐药相关标志物','预测dLFC','强协同事件分数'],
+        [[r['top30_rank'],r['metabolic_gene'],r['chromatin_gene'],r['protein_marker'],f"{float(r['pred_dlfc']):.3f}",f"{float(r['synergy_probability']):.4f}"] for r in short[:10]])
     external_table = table(['独立数据集','未在HT29出现的配对数','源定义阳性','AUPRC','AUROC'],
         [[r['dataset'],r['n'],r['positives'],f"{float(r['auprc']):.4f}",f"{float(r['auroc']):.4f}"] for r in external if r['scope']=='pair_not_in_ht29'])
     representative_names = '、'.join(f"{r['metabolic_gene']} × {r['chromatin_gene']}" for r in representatives)
-    reference_representatives = {('UCK2','KDM3B'),('PKM','HDAC2'),('HK2','KAT6B')}
-    representative_rationale = 'UCK2参与嘧啶核苷补救，KDM3B参与组蛋白去甲基化，组合假说连接核苷酸稳态与染色质适应；PKM与HK2参与糖酵解，分别与HDAC2的去乙酰化和KAT6B的乙酰化调控配对，形成代谢供给与染色质调节的双重干预方向。' if {(r['metabolic_gene'],r['chromatin_gene']) for r in representatives} == reference_representatives else '；'.join(r.get('biological_rationale','').split('当前单基因审查为')[0] for r in representatives)
+    selection_rule = ("从 Top30 中选取有蛋白标志物关联、两侧单基因测量完整且均无强耗竭、预测 dLFC < 0 的组合。"
+                      "最多选 3 对，优先覆盖更多不同的关联靶点，再覆盖更多不同的基因。条件相同时按 Top30 原序号择优。"
+                      "Priority8 按协同排序与多样性单独选取。")
     protein_cfg = json.loads((ROOT/'configs/resistance_markers.json').read_text())
     version = protein_cfg['release']
     evidence = rows(ROOT/'results/markers/gene_marker_evidence.csv')
@@ -208,20 +225,37 @@ def main():
     pai = sum('PAI-1' in r['protein_marker'] for r in top)
     ercc = sum('ERCC1' in r['protein_marker'] for r in top)
     overlap = pai + ercc - len(marked_top)
-    link_table = table(['Top30 序号','候选组合','关联靶点','候选标志物','方向','样本数','Spearman ρ','校正后 q'],
-        [[r['top30_rank'],r['metabolic_gene']+' × '+r['chromatin_gene'],r['associated_target'],
-          r['protein_marker'],r['direction'],r['n'],f"{float(r['rho']):+.3f}",f"{float(r['q']):.5g}"]
-         for r in links])
-    short_proteins = list(dict.fromkeys(r['protein_marker'] for r in links))
-    short_hits = {(r['associated_target'], r['protein_marker']) for r in links}
-    marker_readout = f"Top30 中有 **{len(marked_short)} 对**带标志物注释。"
-    if short_proteins == ['PAI-1']:
-        groups = dict.fromkeys(r['associated_target'] for r in links)
-        breakdown = '，'.join(f"{sum(r['associated_target']==g for r in links)} 对的关联靶点是 {g}" for g in groups)
-        marker_readout = (f"Top30 中有 **{len(marked_short)} 对组合带标注，均关联 PAI-1**。其中 {breakdown}。")
-    elif short_proteins:
-        marker_readout += (f"涉及的蛋白标志物为 **{'、'.join(short_proteins)}**。"
-                           f"这些组合共用 {len(short_hits)} 条靶蛋白与标志物的关联证据。")
+    def target_names(row):
+        genes = (row['metabolic_gene'], row['chromatin_gene'])
+        return '、'.join(dict.fromkeys(e['gene'] for e in hits if e['gene'] in genes))
+    link_table = table(['Top30 序号','候选组合','耐药相关标志物','关联靶点','首轮代表序号'],
+        [[r['top30_rank'],r['metabolic_gene']+' × '+r['chromatin_gene'],r['protein_marker'],
+          target_names(r),r['representative_rank'] or '—'] for r in links])
+    short_proteins = list(dict.fromkeys(m for r in links for m in r['protein_marker'].split(' / ')))
+    marker_readout = f"Top30 中有 **{len(marked_short)} 对组合带标注**。"
+    if len(short_proteins) == 1:
+        marker_readout = f"Top30 中有 **{len(marked_short)} 对组合带标注，均关联 {short_proteins[0]}**。"
+    rep_table = table(['首轮序号','代表组合','耐药相关标志物','关联靶点','Top30 序号','预测 dLFC'],
+        [[r['representative_rank'],r['metabolic_gene']+' × '+r['chromatin_gene'],r['protein_marker'],
+          target_names(r), r['top30_rank'],f"{float(r['pred_dlfc']):.3f}"] for r in representatives])
+    repeated = sorted({e['gene'] for e in hits if sum(e['gene'] in (r['metabolic_gene'], r['chromatin_gene'])
+                                                       for r in representatives)>1})
+    rep_note = ''
+    for gene in repeated:
+        names = ' 和 '.join(r['metabolic_gene']+' × '+r['chromatin_gene'] for r in representatives
+                           if gene in (r['metabolic_gene'], r['chromatin_gene']))
+        rep_note += f"{names} 共用 {gene} 的关联证据。"
+    if any(r['pair_key']=='KAT6A|UMPS' for r in representatives) and any(
+            e['gene']=='KAT6A' and e['protein']=='PAI-1' and e['status']=='limited_data' for e in evidence):
+        rep_note += 'UMPS × KAT6A 的 PAI-1 关联来自 UMPS，KAT6A 的蛋白数据有限。'
+    dual_examples = [r for r in top if ' / ' in r['protein_marker']]
+    dual_note = ''
+    if dual_examples:
+        ex = dual_examples[0]
+        dual_note = (f"以 Top500 第 {ex['top500_rank']} 位的 {ex['metabolic_gene']} × {ex['chromatin_gene']} 为例，"
+                     f"同一个单元格显示 `{ex['protein_marker']}`。")
+        if int(ex['single_effect_tier']) == 1:
+            dual_note += '这对组合缺少部分单基因测量，保留在总表中。'
     marker_reference = ("[Wong 等的研究](https://www.nature.com/articles/s41419-025-07855-y)在耐药 HCT116 细胞中"
         "直接沉默 SERPINE1 后观察到奥沙利铂敏感性提高。因此优先关注 SERPINE1 编码的 **PAI-1**。"
         "[Wei 等的研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC7851510/)提示 **ERCC1** 也与奥沙利铂耐药有关，列为辅助指标。"
@@ -229,8 +263,9 @@ def main():
     marker_explanation = ("研究者可以在联合干预后观察标志物变化，同时检测奥沙利铂药敏。"
         "若耐药细胞中的 PAI-1 起初高于亲本，干预后回落到更接近亲本的水平，可以作为机制线索。"
         "判断耐药是否逆转，关键是耐药细胞对奥沙利铂的敏感性是否恢复，且需排除无药时的生长抑制。")
-    marker_legend = ("组合中任一靶蛋白与标志物有统计关联，就给该组合加注。"
-        "横线（—）表示当前没有关联标注。数据覆盖有限的靶点另列在证据栏，不能据此判定组合无效。")
+    marker_legend = ("候选表中每对组合只占一行。`protein_marker` 列汇总两个靶点关联的标志物，同名只记一次。"
+                     "横线（—）表示当前没有标注，不能据此判定组合无效。"
+                     "具体的相关方向、样本数和数据覆盖情况见靶点统计表。")
     marker_summary = (f"Top500 中 **{len(marked_top)} 对**至少有一个靶点与耐药相关蛋白的丰度相关。"
         f"其中 {pai} 对关联 PAI-1，{ercc} 对关联 ERCC1，{overlap} 对两者兼有。"
         f"这些标注来自 {len(hits)} 条靶点与标志物的关联，同一靶点可以出现在多对组合中。")
@@ -265,7 +300,7 @@ def main():
 | 研究对象 | {n_metabolic}个代谢酶 × {n_histone}个直接组蛋白修饰酶 |
 | 候选空间 | {candidate_space}种配对，排除{previously_assayed}种既有设计后进入排序{candidate_universe}对 |
 | Top500预测方向 | {negative_count}/{n_top}对预测dLFC<0 |
-| 交接层级 | Top500（{n_top}对）→ Top30（{n_short}对）→ Priority8（{n_priority}对）→ {n_representatives}对首轮代表组合 |
+| 交付清单 | Top500 和 Top30。由 Top30 分别选出 Priority8 和 {n_representatives} 对首轮代表组合 |
 | 首轮代表组合 | {representative_names} |
 | 耐药蛋白标注 | Top500 中 {len(marked_top)} 对，Top30 中 {len(marked_short)} 对。仅提供靶点关联线索 |
 | 主动学习 | {ac['rounds']}轮；{active_brief} |
@@ -351,7 +386,7 @@ HT29原始LFC以质粒为参照。本次按生物重复和guide位置匹配单�
 
 ## 6. 候选排序与生物学解释
 
-候选先按单基因效应条件分层，再按强协同事件分数降序、预测dLFC升序和配对键排序；另保留纯模型分数顺序`synergy_rank`。Top30限制每个基因最多出现3次，Priority8最多2次，首轮3对互不共享基因。
+候选先按单基因效应条件分层，再按强协同事件分数降序、预测dLFC升序和配对键排序；另保留纯模型分数顺序`synergy_rank`。Top30 限制每个基因最多出现 3 次，Priority8 最多 2 次。
 
 | 单基因分层 | Top500数量 | 交接用途 |
 |---|---:|---|
@@ -363,13 +398,19 @@ HT29原始LFC以质粒为参照。本次按生物重复和guide位置匹配单�
 
 {short_table}
 
-首轮代表组合为 **{representative_names}**。{representative_rationale}逐对说明将已知催化功能、预测效应和机制假说分别写明，并链接功能来源。
+### 首轮代表组合
+
+{selection_rule}
+
+{rep_table}
+
+{rep_note}详见[首轮代表组合表](handoff/first_round_representatives.csv)和[逐对证据卡](candidates/candidate_evidence_cards.md)。
 
 Top500中{background_count}对具有HCT116/SW480耐药表达关联。DepMap、肿瘤/单细胞表达、模型通量与组蛋白峰提供对应背景信息。耐药关联及单基因数据作为候选讨论依据，配对效应通过合作方的结果回传继续评价。
 
 ![候选分层](sl/figures/05_candidates.png)
 
-### 奥沙利铂耐药逆转验证的候选蛋白标志物
+### 奥沙利铂耐药相关蛋白标志物关联分析
 
 **为什么关注这两个蛋白？** {marker_reference}
 
@@ -381,7 +422,7 @@ Top500中{background_count}对具有HCT116/SW480耐药表达关联。DepMap、�
 
 **怎样判断关联？** {marker_method}这些注释在协同排序后添加，不影响模型分数和名次。
 
-{marker_summary}
+{marker_summary}{dual_note}
 
 {protein_table}
 
@@ -389,7 +430,7 @@ Top500中{background_count}对具有HCT116/SW480耐药表达关联。DepMap、�
 
 **怎样解释负相关？** {marker_limit}
 
-**怎样验证耐药逆转？** {marker_explanation}比较亲本与耐药细胞时，需同时查看对照、单基因干预与双基因干预的药物反应，才能区分组合效应与单基因效应。
+**后续湿实验验证方向** {marker_explanation}比较亲本与耐药细胞时，需同时查看对照、单基因干预与双基因干预的药物反应，才能区分组合效应与单基因效应。
 
 ## 7. 计算结果与课题衔接
 
@@ -431,26 +472,30 @@ GitHub网页可直接阅读结果，也可运行`python scripts/write_sl_documen
 - {ac['rounds']}轮回顾性主动学习中，{active_result}
 - 已有运行记录汇总{total_fits}次模型拟合及{audit['count']}项完整性检查。
 
-## 奥沙利铂耐药逆转验证的候选标志物
+## 奥沙利铂耐药相关蛋白标志物关联分析
 
 优先关注 **PAI-1（SERPINE1 编码）**，以 **ERCC1** 为辅助指标。{marker_readout}
 
-{link_table}
+### 首轮代表组合
 
-[查看 Top30 中的标志物关联](results/markers/top30_marker_links.csv) · [查看带标注的 500 对组合](results/handoff/500_pair_targets.csv)
+{rep_table}
 
-{marker_summary}
+{selection_rule}
+
+{rep_note}
+
+[查看首轮代表组合](results/handoff/first_round_representatives.csv) · [Top30 中带标注的组合](results/markers/top30_marker_links.csv) · [全部 500 对组合](results/handoff/500_pair_targets.csv)
+
+{marker_summary}{dual_note}
 
 **如何读表？** {marker_legend}
 
-{marker_limit}
-
-**后续看什么？** {marker_explanation}标志物选择依据和统计方法见[实验报告第 6 节](results/MetaGene实验汇报.md)。
+{marker_limit}关联分析用于选择候选组合与观察指标。统计方法见[实验报告第 6 节](results/MetaGene实验汇报.md)。
 
 ## 阅读与交接
 
 - [实验报告](results/MetaGene实验汇报.md)第 6 节说明候选分层、蛋白关联及证据边界。另附[靶点与蛋白的相关统计](results/markers/gene_marker_evidence.csv)。
-- [Top500](results/candidates/top500.csv) · [Top30](results/candidates/top30.csv) · [Priority8](results/candidates/priority8.csv) · [逐对证据卡](results/candidates/candidate_evidence_cards.md) · [3 对代表组合](results/handoff/first_round_representatives.csv)
+- [Top500](results/candidates/top500.csv) · [Top30](results/candidates/top30.csv) · [Priority8](results/candidates/priority8.csv) · [逐对证据卡](results/candidates/candidate_evidence_cards.md) · [首轮代表组合](results/handoff/first_round_representatives.csv)
 - [研究设计](docs/RESEARCH_DESIGN.md) · [字段字典](results/candidates/data_dictionary.csv) · [交接说明](docs/CANDIDATE_HANDOFF.md) · [测量回传模板](results/handoff/measured_feedback_template.csv)
 
 ## 如何读懂协同信号
@@ -513,7 +558,7 @@ git lfs pull
 | 对象定义与多源表示 | UniProt催化功能、EpiFactors组蛋白修饰范围；DepMap、TCGA、CRC单细胞、通量模型、组蛋白峰及独立网络 | 基因目录、特征、网络与来源 |
 | 协同信号预测 | 按重复及guide位置重建加性残差；交换对称GNN联合分类、回归与排序学习 | 预测dLFC、事件分数、留出与独立来源评价 |
 | 耐药背景关联 | HT29/HTOXAR3及HCT116/SW480表达、药物筛选、单基因依赖和多组学背景 | 逐基因和逐配对的背景证据 |
-| 主动学习与交接 | {ac['rounds']}轮回顾性查询、同预算随机对照、候选分层与多样化选择 | Top500→Top30→Priority8→3对代表组合、解释卡及回传接口 |
+| 主动学习与交接 | {ac['rounds']}轮回顾性查询、同预算随机对照、候选分层与多样化选择 | Top500、Top30、Priority8、首轮代表组合、解释卡及回传接口 |
 
 ## 模型与计算实验设计
 
@@ -523,7 +568,7 @@ git lfs pull
 
 强协同事件分数由{len(cfg['seeds'])}个模型集成并校准；dLFC区间基于校准残差，种子SD记录优化随机性。训练、分割和评价定义保存在[冻结配置](../configs/experiment_sl.json)。
 
-## 耐药逆转验证的候选标志物
+## 耐药相关蛋白标志物关联分析
 
 {marker_reference}
 
@@ -532,6 +577,12 @@ git lfs pull
 {marker_explanation}
 
 ## 干实验候选交付
+
+{selection_rule}
+
+{rep_table}
+
+{rep_note}
 
 {n_metabolic}个代谢酶与{n_histone}个直接组蛋白修饰酶组成{candidate_space}种配对，排除{previously_assayed}种既有设计后排序{candidate_universe}对。当前Top500的{direction_text}。候选先按单基因条件分层，再按协同事件分数、预测dLFC及配对键排序；Top30限制每个基因最多3次。
 
@@ -551,24 +602,30 @@ git lfs pull
 
 版本：{version}。[Top500](../results/candidates/top500.csv)中{negative_count}/{n_top}对预测dLFC<0，范围{min(delta):.3f}至{max(delta):.3f}，即模型预测双干预产生低于单基因加性预期的适应性变化。每对提供分数、单基因条件、背景证据、功能来源及生物学解释。
 
-首批讨论使用[Top30](../results/candidates/top30.csv)、[逐对证据卡](../results/candidates/candidate_evidence_cards.md)与[3对代表组合](../results/handoff/first_round_representatives.csv)：{representative_names}。
+首批讨论使用[Top30](../results/candidates/top30.csv)、[逐对证据卡](../results/candidates/candidate_evidence_cards.md)与[首轮代表组合](../results/handoff/first_round_representatives.csv)。
 
-## 耐药逆转验证的候选蛋白标志物
+## 耐药相关蛋白标志物与首轮代表组合
 
 {marker_readout}
 
 {link_table}
 
-[逐对关联表](../results/markers/top30_marker_links.csv)按 Top30 原序号列出靶蛋白和统计值。同一靶点可对应多个组合。按协同排序和多样性选出的 {len(representatives)} 对代表组合中，{len(marked(representatives))} 对带有标志物注释。
+{selection_rule}
 
-[带标注的组合表](../results/handoff/500_pair_targets.csv)保留 Top500 原顺序。按 `protein_marker` 筛选 PAI-1、ERCC1 或 PAI-1 / ERCC1，再看 `marker_evidence` 记录的靶点和方向。{marker_legend}
+{rep_note}
 
-{marker_limit}{marker_explanation}
+[逐对关联表](../results/markers/top30_marker_links.csv)按 Top30 原序号列出有标注的组合。首轮代表序号对应[代表组合表](../results/handoff/first_round_representatives.csv)。
+
+[带标注的组合表](../results/handoff/500_pair_targets.csv)保留 Top500 原顺序。{marker_legend}{dual_note}详见[靶点统计表](../results/markers/gene_marker_evidence.csv)。
+
+{marker_limit}
 
 ## 字段与选择顺序
 
 | 字段 | 含义 |
 |---|---|
+| protein_marker | PAI-1、ERCC1、PAI-1 / ERCC1 或 — |
+| representative_rank | 代表组合在首轮清单中的序号 |
 | pred_dlfc | 预测的加性残差；负值为协同抑制，越负额外效应越强 |
 | synergy_probability | HT29 dLFC<−1强协同事件的校准分数 |
 | delivery_rank | 综合单基因条件与协同分数的交付顺序 |
@@ -596,10 +653,8 @@ Top500中{tiers[0]}对两臂均未触发强单基因耗竭，{tiers[1]}对需补
     (ROOT/'results/MetaGene实验汇报.md').write_text(report)
     (ROOT/'docs/RESEARCH_DESIGN.md').write_text(design)
     (ROOT/'docs/CANDIDATE_HANDOFF.md').write_text(handoff)
-    cards=render_candidate_cards(short)
-    (candidates/'candidate_evidence_cards.md').write_text(cards)
+    write_cards(ROOT, short, evidence, representatives)
     if (OUT/'candidates').is_dir():
-        (OUT/'candidates/candidate_evidence_cards.md').write_text(cards.replace('](../markers/','](../../markers/'))
         mirrored=report.replace('](sl/','](').replace('](../data/','](../../data/').replace('](../configs/','](../../configs/')
         mirrored=mirrored.replace('](handoff/','](../handoff/').replace('](markers/','](../markers/')
         (OUT/'report.md').write_text(mirrored)

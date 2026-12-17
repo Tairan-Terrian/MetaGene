@@ -22,7 +22,7 @@ MetaGene将数据分为三层：**公开研究与数据库来源 → 固定的�
 
 ### 排序后的蛋白标注
 
-另有四份固定输入，只用于注释候选。PAI-1 使用 [CPTAC-COAD 肿瘤蛋白组](../data/reference/markers/cptac_coad_tumor.cct)，ERCC1 使用 [CPTAC 泛癌项目 COAD 肿瘤蛋白组](../data/reference/markers/cptac_pancan_coad.tsv.gz)。各标志物均在自己的矩阵内计算，两个来源的样本可能重叠，不作为独立重复。另附[基因标识映射](../data/reference/markers/identifiers.csv)与[来源校验值](../data/reference/markers/sources.json)。矩阵网址、相关阈值与文献见[标注配置](../configs/resistance_markers.json)。
+另有四份固定输入，只用于注释候选和选择首轮代表组合，不参与协同模型训练。PAI-1 使用 [CPTAC-COAD 肿瘤蛋白组](../data/reference/markers/cptac_coad_tumor.cct)，ERCC1 使用 [CPTAC 泛癌项目 COAD 肿瘤蛋白组](../data/reference/markers/cptac_pancan_coad.tsv.gz)。各标志物均在自己的矩阵内计算，两个来源的样本可能重叠，不作为独立重复。另附[基因标识映射](../data/reference/markers/identifiers.csv)与[来源校验值](../data/reference/markers/sources.json)。矩阵网址、相关阈值与文献见[标注配置](../configs/resistance_markers.json)。
 
 [准备脚本](../scripts/prepare_sl_marker_inputs.py)在完整仓库中从候选基因与基因注释提取映射，验证原始蛋白矩阵并更新固定输入清单。默认复现直接读取已核验的输入。蛋白数据没有配对的候选干预后药物反应，不能据此判定逆转。
 

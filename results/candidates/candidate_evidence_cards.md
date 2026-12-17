@@ -6,7 +6,7 @@
 
 以下为HT29筛选背景下的模型预测候选。预测dLFC<0表示双干预低于单基因加性预期；强协同事件分数对应dLFC<−1。合作方回传测量用于评价实际配对效应。
 
-标志物一栏说明靶蛋白在结肠癌样本中与 PAI-1 或 ERCC1 的相关方向。同一靶点可能出现在多对组合中。负相关不能预测敲低后标志物会降低。组合能否恢复奥沙利铂敏感性，需要药敏实测。详见[标志物关联表](../markers/top30_marker_links.csv)。
+证据卡列出靶蛋白在结肠癌样本中与 PAI-1 或 ERCC1 的相关方向。同一靶点可能出现在多对组合中。负相关不能预测敲低后标志物会降低。组合能否恢复奥沙利铂敏感性，需要药敏实测。详见[标志物关联表](../markers/top30_marker_links.csv)。
 
 ## 1. UCK2 × KDM3B
 
@@ -17,7 +17,7 @@ UCK2催化尿苷/胞苷磷酸化，参与嘧啶补救；KDM3B是Fe(II)/α-酮戊
 - 预测dLFC：-0.586；名义90%区间 [-0.773, -0.400]；强协同事件分数：0.00842。
 - 作者control-scaled单基因：KDM3B=0.054；UCK2=0.211。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KDM3B–ERCC1）。
+- KDM3B 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q9BZX2/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q7LBC6/entry)。
 
 ## 2. UCK2 × KAT7
@@ -40,7 +40,8 @@ UCK2催化尿苷/胞苷磷酸化，参与嘧啶补救；KAT6B是组蛋白乙酰�
 - 预测dLFC：-0.634；名义90%区间 [-0.821, -0.447]；强协同事件分数：0.00606。
 - 作者control-scaled单基因：KAT6B=0.053；UCK2=0.211。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KAT6B–PAI-1、KAT6B–ERCC1）。
+- KAT6B 与 PAI-1 的共同检测数据有限（n = 0）。
+- KAT6B 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q9BZX2/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q8WYB5/entry)。
 
 ## 4. PKM × HDAC2
@@ -63,7 +64,9 @@ PKM催化糖酵解末端丙酮酸生成；HDAC1是Zn依赖组蛋白去乙酰化�
 - 预测dLFC：-0.639；名义90%区间 [-0.826, -0.453]；强协同事件分数：0.00451。
 - 作者control-scaled单基因：HDAC1=0.088；PKM=0.218。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- **耐药逆转验证的候选标志物为 PAI-1**。HDAC1 与 PAI-1 负相关。
+- **首轮代表组合 1**
+- 耐药相关标志物为 **PAI-1**。
+- HDAC1 与 PAI-1 的样本间蛋白丰度呈负相关（n = 70，ρ = -0.400，q = 0.016）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P14618/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q13547/entry)。
 
 ## 6. HK2 × KAT6B
@@ -75,7 +78,8 @@ HK2催化葡萄糖磷酸化，连接糖酵解与生物合成；KAT6B是组蛋白
 - 预测dLFC：-0.602；名义90%区间 [-0.789, -0.415]；强协同事件分数：0.00446。
 - 作者control-scaled单基因：HK2=0.140；KAT6B=0.053。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KAT6B–PAI-1、KAT6B–ERCC1）。
+- KAT6B 与 PAI-1 的共同检测数据有限（n = 0）。
+- KAT6B 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P52789/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q8WYB5/entry)。
 
 ## 7. HK2 × KAT7
@@ -98,7 +102,7 @@ HK2催化葡萄糖磷酸化，连接糖酵解与生物合成；KDM3B是Fe(II)/α
 - 预测dLFC：-0.547；名义90%区间 [-0.734, -0.361]；强协同事件分数：0.00406。
 - 作者control-scaled单基因：HK2=0.140；KDM3B=0.054。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KDM3B–ERCC1）。
+- KDM3B 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P52789/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q7LBC6/entry)。
 
 ## 9. DHODH × KAT7
@@ -121,7 +125,8 @@ DHODH连接线粒体醌代谢与嘧啶从头合成；KAT6B是组蛋白乙酰转�
 - 预测dLFC：-0.594；名义90%区间 [-0.781, -0.408]；强协同事件分数：0.00385。
 - 作者control-scaled单基因：DHODH=0.258；KAT6B=0.053。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KAT6B–PAI-1、KAT6B–ERCC1）。
+- KAT6B 与 PAI-1 的共同检测数据有限（n = 0）。
+- KAT6B 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q02127/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q8WYB5/entry)。
 
 ## 11. DGUOK × KDM3B
@@ -133,7 +138,7 @@ DGUOK参与线粒体脱氧嘌呤核苷补救；KDM3B是Fe(II)/α-酮戊二酸依
 - 预测dLFC：-0.530；名义90%区间 [-0.716, -0.343]；强协同事件分数：0.00351。
 - 作者control-scaled单基因：DGUOK=0.210；KDM3B=0.054。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KDM3B–ERCC1）。
+- KDM3B 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q16854/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q7LBC6/entry)。
 
 ## 12. DHODH × KAT6A
@@ -145,7 +150,8 @@ DHODH连接线粒体醌代谢与嘧啶从头合成；KAT6A是组蛋白乙酰转�
 - 预测dLFC：-0.588；名义90%区间 [-0.774, -0.401]；强协同事件分数：0.00286。
 - 作者control-scaled单基因：DHODH=0.258；KAT6A=-0.092。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KAT6A–PAI-1、KAT6A–ERCC1）。
+- KAT6A 与 PAI-1 的共同检测数据有限（n = 0）。
+- KAT6A 与 ERCC1 的共同检测数据有限（n = 7）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q02127/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q92794/entry)。
 
 ## 13. NAMPT × HDAC2
@@ -168,7 +174,8 @@ DGUOK参与线粒体脱氧嘌呤核苷补救；KAT6A是组蛋白乙酰转移酶�
 - 预测dLFC：-0.571；名义90%区间 [-0.758, -0.385]；强协同事件分数：0.00251。
 - 作者control-scaled单基因：DGUOK=0.210；KAT6A=-0.092。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KAT6A–PAI-1、KAT6A–ERCC1）。
+- KAT6A 与 PAI-1 的共同检测数据有限（n = 0）。
+- KAT6A 与 ERCC1 的共同检测数据有限（n = 7）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q16854/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q92794/entry)。
 
 ## 15. UMPS × KAT6A
@@ -180,7 +187,11 @@ UMPS参与UMP从头合成；KAT6A是组蛋白乙酰转移酶。可检验的假�
 - 预测dLFC：-0.579；名义90%区间 [-0.766, -0.393]；强协同事件分数：0.00249。
 - 作者control-scaled单基因：KAT6A=-0.092；UMPS=0.106。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- **耐药逆转验证的候选标志物为 PAI-1**。UMPS 与 PAI-1 负相关。蛋白数据有限（KAT6A–PAI-1、KAT6A–ERCC1）。
+- **首轮代表组合 2**
+- 耐药相关标志物为 **PAI-1**。
+- KAT6A 与 PAI-1 的共同检测数据有限（n = 0）。
+- UMPS 与 PAI-1 的样本间蛋白丰度呈负相关（n = 70，ρ = -0.461，q = 0.00576）。
+- KAT6A 与 ERCC1 的共同检测数据有限（n = 7）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P11172/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q92794/entry)。
 
 ## 16. DGUOK × HDAC2
@@ -203,7 +214,9 @@ NAMPT参与NAD补救合成；HDAC1是Zn依赖组蛋白去乙酰化酶。可检�
 - 预测dLFC：-0.642；名义90%区间 [-0.829, -0.455]；强协同事件分数：0.00231。
 - 作者control-scaled单基因：HDAC1=0.088；NAMPT=0.190。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- **耐药逆转验证的候选标志物为 PAI-1**。HDAC1 与 PAI-1 负相关。
+- **首轮代表组合 3**
+- 耐药相关标志物为 **PAI-1**。
+- HDAC1 与 PAI-1 的样本间蛋白丰度呈负相关（n = 70，ρ = -0.400，q = 0.016）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P43490/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q13547/entry)。
 
 ## 18. TXNRD1 × HDAC3
@@ -226,7 +239,8 @@ ADK催化腺苷磷酸化，参与嘌呤补救；HDAC1是Zn依赖组蛋白去乙�
 - 预测dLFC：-0.649；名义90%区间 [-0.836, -0.462]；强协同事件分数：0.00185。
 - 作者control-scaled单基因：ADK=0.076；HDAC1=0.088。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- **耐药逆转验证的候选标志物为 PAI-1**。HDAC1 与 PAI-1 负相关。
+- 耐药相关标志物为 **PAI-1**。
+- HDAC1 与 PAI-1 的样本间蛋白丰度呈负相关（n = 70，ρ = -0.400，q = 0.016）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P55263/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q13547/entry)。
 
 ## 20. TYMS × KDM3A
@@ -238,7 +252,10 @@ TYMS催化dTMP合成；KDM3A是Fe(II)/α-酮戊二酸依赖的组蛋白去甲基
 - 预测dLFC：-0.397；名义90%区间 [-0.584, -0.211]；强协同事件分数：0.00177。
 - 作者control-scaled单基因：KDM3A=0.002；TYMS=0.154。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（TYMS–PAI-1、KDM3A–PAI-1、TYMS–ERCC1、KDM3A–ERCC1）。
+- KDM3A 与 PAI-1 的共同检测数据有限（n = 0）。
+- TYMS 与 PAI-1 的共同检测数据有限（n = 12）。
+- KDM3A 与 ERCC1 的共同检测数据有限（n = 13）。
+- TYMS 与 ERCC1 的共同检测数据有限（n = 12）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P04818/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q9Y4C1/entry)。
 
 ## 21. UMPS × PHF8
@@ -250,7 +267,8 @@ UMPS参与UMP从头合成；PHF8是Fe(II)/α-酮戊二酸依赖的组蛋白去�
 - 预测dLFC：-0.516；名义90%区间 [-0.702, -0.329]；强协同事件分数：0.00154。
 - 作者control-scaled单基因：PHF8=-0.104；UMPS=0.106。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- **耐药逆转验证的候选标志物为 PAI-1**。UMPS 与 PAI-1 负相关。
+- 耐药相关标志物为 **PAI-1**。
+- UMPS 与 PAI-1 的样本间蛋白丰度呈负相关（n = 70，ρ = -0.461，q = 0.00576）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P11172/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q9UPP1/entry)。
 
 ## 22. ADK × KDM3A
@@ -262,7 +280,8 @@ ADK催化腺苷磷酸化，参与嘌呤补救；KDM3A是Fe(II)/α-酮戊二酸�
 - 预测dLFC：-0.449；名义90%区间 [-0.635, -0.262]；强协同事件分数：0.00142。
 - 作者control-scaled单基因：ADK=0.076；KDM3A=0.002。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KDM3A–PAI-1、KDM3A–ERCC1）。
+- KDM3A 与 PAI-1 的共同检测数据有限（n = 0）。
+- KDM3A 与 ERCC1 的共同检测数据有限（n = 13）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P55263/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q9Y4C1/entry)。
 
 ## 23. TXNRD1 × KDM3A
@@ -274,7 +293,8 @@ TXNRD1维持硫氧还蛋白还原状态；KDM3A是Fe(II)/α-酮戊二酸依赖�
 - 预测dLFC：-0.369；名义90%区间 [-0.555, -0.182]；强协同事件分数：0.00136。
 - 作者control-scaled单基因：KDM3A=0.002；TXNRD1=0.085。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（KDM3A–PAI-1、KDM3A–ERCC1）。
+- KDM3A 与 PAI-1 的共同检测数据有限（n = 0）。
+- KDM3A 与 ERCC1 的共同检测数据有限（n = 13）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q16881/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q9Y4C1/entry)。
 
 ## 24. ADK × PHF8
@@ -297,7 +317,8 @@ TYMS催化dTMP合成；PHF8是Fe(II)/α-酮戊二酸依赖的组蛋白去甲基�
 - 预测dLFC：-0.461；名义90%区间 [-0.647, -0.274]；强协同事件分数：0.00125。
 - 作者control-scaled单基因：PHF8=-0.104；TYMS=0.154。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（TYMS–PAI-1、TYMS–ERCC1）。
+- TYMS 与 PAI-1 的共同检测数据有限（n = 12）。
+- TYMS 与 ERCC1 的共同检测数据有限（n = 12）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P04818/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/Q9UPP1/entry)。
 
 ## 26. PKM × HDAC3
@@ -320,7 +341,8 @@ GALK1催化半乳糖磷酸化；TAF1是具有组蛋白乙酰转移酶活性的�
 - 预测dLFC：-0.569；名义90%区间 [-0.755, -0.382]；强协同事件分数：0.00091。
 - 作者control-scaled单基因：GALK1=0.138；TAF1=-0.454。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（TAF1–PAI-1、TAF1–ERCC1）。
+- TAF1 与 PAI-1 的共同检测数据有限（n = 0）。
+- TAF1 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P51570/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/P21675/entry)。
 
 ## 28. PANK1 × HDAC3
@@ -332,7 +354,8 @@ PANK1催化泛酸磷酸化，参与辅酶A合成；HDAC3是Zn依赖组蛋白去�
 - 预测dLFC：-0.480；名义90%区间 [-0.666, -0.293]；强协同事件分数：0.00075。
 - 作者control-scaled单基因：HDAC3=-0.376；PANK1=0.274。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（PANK1–PAI-1、PANK1–ERCC1）。
+- PANK1 与 PAI-1 的共同检测数据有限（n = 0）。
+- PANK1 与 ERCC1 的共同检测数据有限（n = 4）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q8TE04/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/O15379/entry)。
 
 ## 29. TXNRD1 × TAF1
@@ -344,7 +367,8 @@ TXNRD1维持硫氧还蛋白还原状态；TAF1是具有组蛋白乙酰转移酶�
 - 预测dLFC：-0.393；名义90%区间 [-0.580, -0.207]；强协同事件分数：0.00069。
 - 作者control-scaled单基因：TAF1=-0.454；TXNRD1=0.085。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（TAF1–PAI-1、TAF1–ERCC1）。
+- TAF1 与 PAI-1 的共同检测数据有限（n = 0）。
+- TAF1 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/Q16881/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/P21675/entry)。
 
 ## 30. PNP × TAF1
@@ -356,6 +380,7 @@ PNP参与嘌呤核苷分解和补救；TAF1是具有组蛋白乙酰转移酶活�
 - 预测dLFC：-0.443；名义90%区间 [-0.629, -0.256]；强协同事件分数：0.00066。
 - 作者control-scaled单基因：PNP=0.066；TAF1=-0.454。
 - 耐药表达关联背景数：0；外部组合数据：现有独立组合表未覆盖。
-- 蛋白数据有限（TAF1–PAI-1、TAF1–ERCC1）。
+- TAF1 与 PAI-1 的共同检测数据有限（n = 0）。
+- TAF1 与 ERCC1 的共同检测数据有限（n = 0）。
 - 功能来源：[代谢酶](https://www.uniprot.org/uniprotkb/P00491/entry)；[组蛋白修饰酶](https://www.uniprot.org/uniprotkb/P21675/entry)。
 

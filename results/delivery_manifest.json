@@ -3,7 +3,7 @@
   "repository": "https://github.com/Tairan-Terrian/MetaGene",
   "version": "sl_markers_basic_2026-12-17",
   "file_count": 956,
-  "total_uncompressed_bytes": 1334847999,
+  "total_uncompressed_bytes": 1334716667,
   "scope": "Implementation code, configuration, original data snapshots, processed inputs, model weights, per-run outputs, reports, figures, candidate tables and provenance. Environments, caches, and new local reproduction runs are excluded by .gitignore.",
   "hash_basis": "SHA256 of original working-tree bytes, including expanded Git LFS content. The manifest itself is excluded from its own hashes. The enclosing Git commit identifies this delivery snapshot.",
   "files": [
@@ -19,8 +19,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6655,
-      "sha256": "9312e0615a100470d31dfaf249d7ed5faa82c1e88bf8181505e8bcbbb89031ed"
+      "bytes": 6774,
+      "sha256": "9376904a2c61068bba278faf01b0f5bc6adf24cb11610214e5509506b07930e0"
     },
     {
       "path": "configs/R_Makevars",
@@ -1084,23 +1084,23 @@
     },
     {
       "path": "docs/CANDIDATE_HANDOFF.md",
-      "bytes": 5737,
-      "sha256": "ed099b5d2d3b03a845146e15d19252c22af6f91282fc5286366dccc46d6d17dd"
+      "bytes": 5823,
+      "sha256": "b3eebc126e59ca293059e1f2c7642deb6057ee95eed9b724476e2e40f484e1ad"
     },
     {
       "path": "docs/DATA_PROVENANCE.md",
-      "bytes": 11810,
-      "sha256": "fd8369862e94286d61f410383d00be6ae61c1b5c2700b909ac44960e7b339536"
+      "bytes": 11867,
+      "sha256": "bc38139b1ceddd9a8a7218d289b9c280ea1a6832c495a90fd3cfa090cd1ae619"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 5049,
-      "sha256": "e05ae4c3a72c6cdfc1d221fa8625a25b4e92c51db19541d199d1ac0d023ea21b"
+      "bytes": 5553,
+      "sha256": "0311547e94b53d2ac2f19b8df062c3358a7a1890b0734240eaaf878d84aa2dbb"
     },
     {
       "path": "docs/RESEARCH_DESIGN.md",
-      "bytes": 5509,
-      "sha256": "01e23a894d635c69bd28cea0a70186c00745b5b16486f670b2f5d8f2049f93fd"
+      "bytes": 6246,
+      "sha256": "c882e66b636be5f19438740dd382ecd8e52f7822c01f7c9ed8db59a6163622ca"
     },
     {
       "path": "docs/课题原始截图.png",
@@ -1149,23 +1149,23 @@
     },
     {
       "path": "results/MetaGene实验汇报.md",
-      "bytes": 17683,
-      "sha256": "4b1d6ce469b170edb52bd7f017c47edad37f9773fa61622f814e5b9a48755700"
+      "bytes": 18082,
+      "sha256": "be787927351f0f275fc0bfb597b98f06c7d8b95d966e88b38fbb9d1add6fcfcd"
     },
     {
       "path": "results/candidates/candidate_evidence_cards.md",
-      "bytes": 25194,
-      "sha256": "fed5c704b82704c7cbd20c3ea8056ab0575369b0771a5ee19e9c8ef0e0f20160"
+      "bytes": 26541,
+      "sha256": "3f67220e618da0eff2146d7e8c4635bcf3db8a0d3a2081a4bbe39ac60c8e4b88"
     },
     {
       "path": "results/candidates/core_candidates.csv",
-      "bytes": 3494584,
-      "sha256": "c43fcdd9fb8e5e5410acab4a90e700db8cf51e9a5109fefdfaf17f6316c7702d"
+      "bytes": 3474569,
+      "sha256": "1aaa9e7059adfef3e2af0dea825fbba0b844dfb70219d3528c0d19177e5f92cf"
     },
     {
       "path": "results/candidates/data_dictionary.csv",
-      "bytes": 1842,
-      "sha256": "1c83db659e3c0299982a38981e3e64b499f9746213cc63b7e542028828cb32dc"
+      "bytes": 1851,
+      "sha256": "83c2757e133c661efcd42d8e19e89099a0de173d45ccfb18fc3c062aee7eabc6"
     },
     {
       "path": "results/candidates/excluded_previously_assayed.csv",
@@ -1174,38 +1174,38 @@
     },
     {
       "path": "results/candidates/priority8.csv",
-      "bytes": 17555,
-      "sha256": "58aff9b195f5bfa36e3d630e6aef909e2fcb9e3cd3cfdd7ffd8fdbd3cd25b02e"
+      "bytes": 17317,
+      "sha256": "15497cab5b7ffbfa05d13a4cc6616407b80e825038d48756f3d38f799bcf4909"
     },
     {
       "path": "results/candidates/single_compatible_candidates.csv",
-      "bytes": 374170,
-      "sha256": "f590967e7edc5b34ad7f381e42015fbfc7516c55d95f25354babc17bc2210a0c"
+      "bytes": 366878,
+      "sha256": "f9969b6a3d795f02a168483f9421aa352b1b63fd297f8a2cc976036d9944b817"
     },
     {
       "path": "results/candidates/single_evidence_missing_candidates.csv",
-      "bytes": 511974,
-      "sha256": "70eb3e55955cc959cf54a1123709c91d943f98eada82b59dd46704455b0104e0"
+      "bytes": 504485,
+      "sha256": "d9c4f7a1509bfaa079d0a34fa630e1b203b3042a0634e6490b35d956d7f6d613"
     },
     {
       "path": "results/candidates/strong_single_synergy_extension.csv",
-      "bytes": 172987,
-      "sha256": "451bcc67058a0761ed05bfe210334807ece87cda64388b97391057ab6f72b7f5"
+      "bytes": 167721,
+      "sha256": "7f35708b58b768e93f3b63b03702a17365ad83a09aaef4fa585f7bc0857d15e0"
     },
     {
       "path": "results/candidates/top30.csv",
-      "bytes": 60816,
-      "sha256": "fe749d4f121dfd76aa04f82a0c7041759f7916bea9e31115298bfb86898a4b16"
+      "bytes": 59742,
+      "sha256": "f23d1159d9a47db1474505ad06b5f5d4d329f5533f0df56e093c99e8d83e6a33"
     },
     {
       "path": "results/candidates/top500.csv",
-      "bytes": 959656,
-      "sha256": "72d16a784de4ded3bc7c2fb8c3d8e3eb6a59b5be8d4378cac297efeafbbdc0cb"
+      "bytes": 942680,
+      "sha256": "5662e135b329d955fd046c77211aceeb310d9f1608d74973f7253e4429360475"
     },
     {
       "path": "results/data_requirements_audit.csv",
-      "bytes": 2380,
-      "sha256": "61c679bbd47ba2ca0630c4f9a5bdcda1872b876a5164b78fd46461178ad1fc6d"
+      "bytes": 2492,
+      "sha256": "22e7d290ef0d7dd708c94005133bc93817e6d29cb4b19da4015aabd8f7f5102d"
     },
     {
       "path": "results/disease/GSE76092_gene_effects.csv",
@@ -1324,18 +1324,18 @@
     },
     {
       "path": "results/handoff/1000_slot_capacity_draft.csv",
-      "bytes": 93015,
-      "sha256": "0c7c0fcfae36d343be1c50bc9ea8a38fc2ca17baae92b2f6c7d5fa633f63289d"
+      "bytes": 97142,
+      "sha256": "85962eb1629964bd9e340d295ca77c1cdfedd07e39e169f5449dd4af7356d962"
     },
     {
       "path": "results/handoff/500_pair_targets.csv",
-      "bytes": 67279,
-      "sha256": "f9d91dcfe5f8b0f65ee0e51e5c93cb3f2519882689c461cddf1b692f6b184582"
+      "bytes": 50303,
+      "sha256": "30a707287a458d75f268d0f2f50fc71b66ee24bc5d35109c7ae10bfcc5e0fd08"
     },
     {
       "path": "results/handoff/first_round_representatives.csv",
-      "bytes": 7809,
-      "sha256": "b13ad66cbf78017143222bbf792bd02d06c9bbad9702f48ecd204b7004fdca9e"
+      "bytes": 7658,
+      "sha256": "8da2a94103158a4ffec63e70e835306e2b9a059c5f1fba533607fb7f6e604e27"
     },
     {
       "path": "results/handoff/measured_feedback_template.csv",
@@ -1344,8 +1344,8 @@
     },
     {
       "path": "results/integrity_audit.json",
-      "bytes": 11000,
-      "sha256": "bda63c75ec8505b77444e83d65e50d98c7e408caa9e2ca0da69af923360328e2"
+      "bytes": 11346,
+      "sha256": "617522f274beed8178ccecb1c8a039f28bb198a904887bb75ddf4bc58552d356"
     },
     {
       "path": "results/markers/gene_marker_evidence.csv",
@@ -1354,8 +1354,8 @@
     },
     {
       "path": "results/markers/top30_marker_links.csv",
-      "bytes": 502,
-      "sha256": "6a8ebda7bbf4951d1d1223d2d03de7f75af802ef034bc975862c654d6e6a30c4"
+      "bytes": 207,
+      "sha256": "3ddee26abf444018a58f5d3e16fceb8a1d882b00601b08dba871165c3db83a70"
     },
     {
       "path": "results/runtime.json",
@@ -1494,18 +1494,18 @@
     },
     {
       "path": "results/sl/candidates/candidate_evidence_cards.md",
-      "bytes": 25197,
-      "sha256": "714848cbfd4f2a9a98e8b82078ea46ff2e3a6ad75c9be9e03bd8ae49c5424857"
+      "bytes": 26544,
+      "sha256": "604efabc5e23dd1d86a42a43152e48ce3bf3840d238c83c910afb10d82039de5"
     },
     {
       "path": "results/sl/candidates/core_candidates.csv",
-      "bytes": 3494584,
-      "sha256": "c43fcdd9fb8e5e5410acab4a90e700db8cf51e9a5109fefdfaf17f6316c7702d"
+      "bytes": 3474569,
+      "sha256": "1aaa9e7059adfef3e2af0dea825fbba0b844dfb70219d3528c0d19177e5f92cf"
     },
     {
       "path": "results/sl/candidates/data_dictionary.csv",
-      "bytes": 1842,
-      "sha256": "1c83db659e3c0299982a38981e3e64b499f9746213cc63b7e542028828cb32dc"
+      "bytes": 1851,
+      "sha256": "83c2757e133c661efcd42d8e19e89099a0de173d45ccfb18fc3c062aee7eabc6"
     },
     {
       "path": "results/sl/candidates/excluded_previously_assayed.csv",
@@ -1514,38 +1514,38 @@
     },
     {
       "path": "results/sl/candidates/first_round_representatives.csv",
-      "bytes": 7809,
-      "sha256": "b13ad66cbf78017143222bbf792bd02d06c9bbad9702f48ecd204b7004fdca9e"
+      "bytes": 7658,
+      "sha256": "8da2a94103158a4ffec63e70e835306e2b9a059c5f1fba533607fb7f6e604e27"
     },
     {
       "path": "results/sl/candidates/priority8.csv",
-      "bytes": 17555,
-      "sha256": "58aff9b195f5bfa36e3d630e6aef909e2fcb9e3cd3cfdd7ffd8fdbd3cd25b02e"
+      "bytes": 17317,
+      "sha256": "15497cab5b7ffbfa05d13a4cc6616407b80e825038d48756f3d38f799bcf4909"
     },
     {
       "path": "results/sl/candidates/single_compatible_candidates.csv",
-      "bytes": 374170,
-      "sha256": "f590967e7edc5b34ad7f381e42015fbfc7516c55d95f25354babc17bc2210a0c"
+      "bytes": 366878,
+      "sha256": "f9969b6a3d795f02a168483f9421aa352b1b63fd297f8a2cc976036d9944b817"
     },
     {
       "path": "results/sl/candidates/single_evidence_missing_candidates.csv",
-      "bytes": 511974,
-      "sha256": "70eb3e55955cc959cf54a1123709c91d943f98eada82b59dd46704455b0104e0"
+      "bytes": 504485,
+      "sha256": "d9c4f7a1509bfaa079d0a34fa630e1b203b3042a0634e6490b35d956d7f6d613"
     },
     {
       "path": "results/sl/candidates/strong_single_synergy_extension.csv",
-      "bytes": 172987,
-      "sha256": "451bcc67058a0761ed05bfe210334807ece87cda64388b97391057ab6f72b7f5"
+      "bytes": 167721,
+      "sha256": "7f35708b58b768e93f3b63b03702a17365ad83a09aaef4fa585f7bc0857d15e0"
     },
     {
       "path": "results/sl/candidates/top30.csv",
-      "bytes": 60816,
-      "sha256": "fe749d4f121dfd76aa04f82a0c7041759f7916bea9e31115298bfb86898a4b16"
+      "bytes": 59742,
+      "sha256": "f23d1159d9a47db1474505ad06b5f5d4d329f5533f0df56e093c99e8d83e6a33"
     },
     {
       "path": "results/sl/candidates/top500.csv",
-      "bytes": 959656,
-      "sha256": "72d16a784de4ded3bc7c2fb8c3d8e3eb6a59b5be8d4378cac297efeafbbdc0cb"
+      "bytes": 942680,
+      "sha256": "5662e135b329d955fd046c77211aceeb310d9f1608d74973f7253e4429360475"
     },
     {
       "path": "results/sl/completed.json",
@@ -1559,8 +1559,8 @@
     },
     {
       "path": "results/sl/delivery_review.json",
-      "bytes": 1567,
-      "sha256": "a734aeb809b4a423608ee859b26b2915f53e6b68c56305c138c0dcbb0a8ef160"
+      "bytes": 1865,
+      "sha256": "13ba186d9fca104485059d69171e2ea03e24db12e4e13a888f4f24c92f458f9c"
     },
     {
       "path": "results/sl/ensemble_anchor_holdout_graphless_test.csv",
@@ -1774,13 +1774,13 @@
     },
     {
       "path": "results/sl/handoff/1000_slot_capacity_draft.csv",
-      "bytes": 93015,
-      "sha256": "0c7c0fcfae36d343be1c50bc9ea8a38fc2ca17baae92b2f6c7d5fa633f63289d"
+      "bytes": 97142,
+      "sha256": "85962eb1629964bd9e340d295ca77c1cdfedd07e39e169f5449dd4af7356d962"
     },
     {
       "path": "results/sl/handoff/500_pair_targets.csv",
-      "bytes": 67279,
-      "sha256": "f9d91dcfe5f8b0f65ee0e51e5c93cb3f2519882689c461cddf1b692f6b184582"
+      "bytes": 50303,
+      "sha256": "30a707287a458d75f268d0f2f50fc71b66ee24bc5d35109c7ae10bfcc5e0fd08"
     },
     {
       "path": "results/sl/handoff/measured_feedback_template.csv",
@@ -1794,8 +1794,8 @@
     },
     {
       "path": "results/sl/integrity_audit.json",
-      "bytes": 11000,
-      "sha256": "bda63c75ec8505b77444e83d65e50d98c7e408caa9e2ca0da69af923360328e2"
+      "bytes": 11346,
+      "sha256": "617522f274beed8178ccecb1c8a039f28bb198a904887bb75ddf4bc58552d356"
     },
     {
       "path": "results/sl/label_threshold_sensitivity.csv",
@@ -1819,13 +1819,13 @@
     },
     {
       "path": "results/sl/release_manifest.json",
-      "bytes": 5048,
-      "sha256": "249b088a583742033bee62821a40007fb41d834c95b2aa283bffecc14183d87d"
+      "bytes": 5047,
+      "sha256": "0e79f28af82c5169dc1805c01dd617d6c995949c4a12e4fad2becc2981315151"
     },
     {
       "path": "results/sl/report.md",
-      "bytes": 17671,
-      "sha256": "ec7651f7f709e3a3e68eb6c74bccd5c55870a99c01309692526c4fe5d55f7135"
+      "bytes": 18073,
+      "sha256": "89132630d8d2234543316604858ddb0933d26ad1d6d6109d5841ebbec68025e2"
     },
     {
       "path": "results/sl/runs/active_probability_101/curves.csv",
@@ -4654,8 +4654,8 @@
     },
     {
       "path": "scripts/annotate_sl_markers.py",
-      "bytes": 10481,
-      "sha256": "6ba46bbd772ecc638209ac086ca79cd554834eae9b8e1778debec74dd8f8ee1f"
+      "bytes": 12675,
+      "sha256": "3745ce8dc93df2fdd4f304dd93b2c95a6066b85f3c19538bba44042372ceb959"
     },
     {
       "path": "scripts/annotate_strict.py",
@@ -4679,13 +4679,13 @@
     },
     {
       "path": "scripts/deliver_sl.py",
-      "bytes": 18628,
-      "sha256": "a562e8635dad24964bc46c8d1babb7282fd70fbdd13ce46a6638e3b352c03c69"
+      "bytes": 18270,
+      "sha256": "b8fdb90c16f184afaed53c59c26bd51d18e1f437e003a61d521fa3636f1af78b"
     },
     {
       "path": "scripts/finalize_sl_release.py",
-      "bytes": 7017,
-      "sha256": "0810c0628e9fb5bd6ac21a6a742dd23c1ebc455a98ad60eb6eae9b1eaa7c475f"
+      "bytes": 7114,
+      "sha256": "bd9708dd9f21772799d90c44926635b8b12aac6e441726d142ac2aed9be88d59"
     },
     {
       "path": "scripts/fit_resistance.R",
@@ -4769,8 +4769,8 @@
     },
     {
       "path": "scripts/run_pipeline.py",
-      "bytes": 1007,
-      "sha256": "5c8244d73ca14f6c66e8f216d4869979368162425127a3fd39b147b4d289a45f"
+      "bytes": 981,
+      "sha256": "7ad147b8caee2464c1d46bb2d5edbcf9a70eca8d8efe3e63451fc1b1befbb5c2"
     },
     {
       "path": "scripts/run_sl_experiments.py",
@@ -4779,13 +4779,13 @@
     },
     {
       "path": "scripts/write_sl_documents.py",
-      "bytes": 48108,
-      "sha256": "1dfb13a7126512c8cf45ba55e38986f82e1a0e6107dd0b1fe9560366af01f228"
+      "bytes": 50295,
+      "sha256": "745fe019887e4e688df2dede907b0ce56dc1c8f5adf5d4b3582a09ddbf5b345d"
     },
     {
       "path": "tests/test_sl_markers.py",
-      "bytes": 3671,
-      "sha256": "55e3bf335a1fa6a2f2b5a6f57a3f3040203410df1fa582739fd1cbb24ae9f94e"
+      "bytes": 5123,
+      "sha256": "9611b8a2bc59c850ea55fe042e1571a0c2d4707a69ab77eb3b203813c931f27a"
     }
   ]
 }
