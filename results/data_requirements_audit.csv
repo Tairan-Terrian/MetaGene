@@ -1,4 +1,6 @@
 module,item,status,result,artifact,limitation
+耐药表型逆转,HT29 两项耐药研究和单基因敲低,探索性预测,171 对可评价，0 对达标,results/response/pair_proxies.csv,无耐药株双基因干预后转录读数
+奥沙利铂增敏,单敲给药相对同期对照及 HCT8-OR 复核,探索性预测,96 对可评价，1 对两侧均耗竭,results/response/gene_evidence.csv,未测双敲效应或剂量反应
 耐药标志物,PAI-1 与 ERCC1 蛋白丰度关联,已筛选,Top500中62对有关联，28对入围,results/markers/marker_shortlist.csv,肿瘤标本共丰度，干预后蛋白及药敏待测
 对象定义,代谢酶×直接组蛋白修饰酶,已复核,38×15；排除20种既有设计后550对,data/evidence/genes_annotation.csv,当前建模基因范围
 标签,重复和位置匹配的对照校正dLFC,已重建,"14,853对，29个dLFC<-1事件",data/sl/label_definition.json,监督集合至少2个有效匹配重复

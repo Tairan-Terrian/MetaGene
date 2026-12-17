@@ -53,7 +53,7 @@ def main():
     path = ROOT / 'data/reference/input_manifest.json'
     manifest = json.loads(path.read_text())
     manifest['version'] = json.loads((ROOT / 'configs/experiment_sl.json').read_text())['version']
-    manifest['scope'] = 'Fixed training inputs and downstream marker evidence. No pretrained parameters.'
+    manifest['scope'] = 'Fixed training inputs, protein markers and downstream response evidence. No fitted parameters.'
     files = [r for r in manifest['files'] if not r['path'].startswith('data/reference/markers/')]
     for name in ['identifiers.csv','reactome.csv','gse299428.csv','bioplex.csv','sources.json',
                  *[s['matrix'] for s in cfg['markers'].values()]]:

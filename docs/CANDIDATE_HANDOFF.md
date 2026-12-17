@@ -8,7 +8,7 @@
 
 ## 本次交付
 
-版本：sl_v3_markers_2026-12-17。[Top500](../results/candidates/top500.csv)中500/500对预测dLFC<0，范围-0.686至-0.413，即模型预测双干预产生低于单基因加性预期的适应性变化。每对提供分数、单基因条件、背景证据、功能来源及生物学解释。
+版本：sl_response_2026-12-17。[Top500](../results/candidates/top500.csv)中500/500对预测dLFC<0，范围-0.686至-0.413，即模型预测双干预产生低于单基因加性预期的适应性变化。每对提供分数、单基因条件、背景证据、功能来源及生物学解释。
 
 首批讨论使用[Top30](../results/candidates/top30.csv)、[逐对证据卡](../results/candidates/candidate_evidence_cards.md)与[3对代表组合](../results/handoff/first_round_representatives.csv)：UCK2 × KAT7、PKM × HDAC1、HK2 × KDM3B。
 
@@ -17,6 +17,14 @@
 Top500中有**62对**至少一侧的蛋白丰度与标志物相关。其中49对关联PAI-1，14对关联ERCC1，两者重叠1对。结合单基因条件和协同方向后，**28对**进入标志物短名单（PAI-1关联28对，ERCC1关联0对）。ERCC1相关的14对中，13对单基因测量不完整，1对出现强单基因耗竭。 见[标志物短名单](../results/markers/marker_shortlist.csv)和[待复核表](../results/markers/marker_review.csv)。标志物筛选与协同排序用途不同。先看SERPINE1编码的PAI-1，再看ERCC1。首要核实蛋白基线与药敏变化，不能按组织相关系数推断干预方向。
 
 在[全部配对标注](../results/markers/pair_annotations.csv)中，`marker_rank`仅对入围组合赋值。`*_arms`列出关联侧，`*_n`为关联侧数，`*_testable`为可检验侧数。`*_evidence`记录ρ、BH q和有效样本量，`direction_caution`提示方向风险。逐基因表中`not_evaluable`表示无法检验，`below_cutoff`表示可检验但未达阈值。配对的`none_passing`包括这两种情况。
+
+## 如何判断组合是否值得进一步验证
+
+在 550 对候选中，171 对有两侧单基因敲低表达谱，20 对的两个单敲表达谱与两份耐药特征均呈负相关，0 对达到逆转强度门槛。排查无药生长效应后，96 对可评估奥沙利铂增敏线索，1 对的两个基因分别敲除时均呈一致耗竭（DGUOK × HDAC2）。标志物短名单 28 对中，3 对能同时计算两项代理分数，0 对通过全部条件。**没有候选的双基因干预后药敏实测，无法据此确认耐药逆转。**
+
+[短名单复核](../results/response/marker_review.csv)保留标志物顺序。[全部配对](../results/response/pair_proxies.csv)按原交付顺序列出。inverse_proxy 取两侧在两项 HT29 研究中四个负相关值的最小值。oxa_proxy 取两侧在三个给药条件下校正 log₂ 比值取负后的最小值。hct8_or_proxy 单列耐药背景负向筛选证据，缺项留空。三列均是单基因证据的保守汇总。
+
+oxa_status 为 baseline_review 时，至少一个单敲在无药条件已明显耗竭。incomplete 表示覆盖不足，discordant 表示条件间方向冲突，both_depleted 表示两侧单独给药筛选均符合耗竭标准。joint_priority 仅标注符合全部条件的配对。未通过时先查原因，缺测不代表无效。pair_outcome 标为 unmeasured 表示尚无双基因药敏结果。详见[实验汇报](../results/MetaGene实验汇报.md)。
 
 ## 字段与选择顺序
 

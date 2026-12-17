@@ -1,16 +1,16 @@
 {
-  "version": "sl_v3_markers_2026-12-17",
+  "version": "sl_response_2026-12-17",
   "scope": "Current release code and reading documents. Input checksums are recorded separately; model fits are counted from this run or its compact result records.",
   "files": [
     {
       "path": "README.md",
-      "bytes": 6870,
-      "sha256": "f91a8dc6926b5b0b8a8cc4ccd6eb457315c8b55a7dc96e1b9497b302ae920b5a"
+      "bytes": 8071,
+      "sha256": "cb9eb493c1a41b617bdf6025455aac7dd2413cf64f5b01e3752a9d3e6a1329c4"
     },
     {
       "path": "configs/experiment_sl.json",
-      "bytes": 2559,
-      "sha256": "06309417391d1217ff0c8a83ce7548b9e21a7b0e0f831c280c4149df303b24c5"
+      "bytes": 2557,
+      "sha256": "fed4bd28fa28596e36ac8e61748c59f5f6ea07319a9b22ddc3bb9648f1a3748e"
     },
     {
       "path": "configs/resistance_markers.json",
@@ -18,29 +18,34 @@
       "sha256": "e1a6aec90d90e09cff76bd6985e4b477ed3cae9a6dab683f67f90127d137c06a"
     },
     {
+      "path": "configs/response.json",
+      "bytes": 246,
+      "sha256": "011802529daca9bba975d381a3c21c05322ca02853db51968b675b822dfd6252"
+    },
+    {
       "path": "data/reference/input_manifest.json",
-      "bytes": 4098,
-      "sha256": "d28b8a0825b5b6bff51a1255f327f88f38d443ee9781bacbc98bd73b0049f00a"
+      "bytes": 5997,
+      "sha256": "af68ad2150bdac7f06f9537c33387f21651047403a5db9faff651ef6671f1de4"
     },
     {
       "path": "docs/CANDIDATE_HANDOFF.md",
-      "bytes": 5368,
-      "sha256": "77f2aeacbf884a5684d59ee9f7ae7652449354077e2497a6a12d6755c2c9151f"
+      "bytes": 6819,
+      "sha256": "d50b21c77874572112425b90e04b215501da5947fcbfaef748e7f2a02e1d6320"
     },
     {
       "path": "docs/DATA_PROVENANCE.md",
-      "bytes": 12913,
-      "sha256": "984be6d3ebb431ad867ace6acad9e9817fb20085f6b63070f64ffea509fd8e76"
+      "bytes": 16777,
+      "sha256": "08d6e91b0e43836f62608c702ca8eb8a998e620fb56af97bb24678a0294ac267"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 4336,
-      "sha256": "e70eecc0e74570b5dce3a04624901df448c7574aab46d0fedf3c6a9e73b55743"
+      "bytes": 4705,
+      "sha256": "a925841a17f410eab0900513fa6cda3681751c8e92348a40ba724cf6b1396b67"
     },
     {
       "path": "docs/RESEARCH_DESIGN.md",
-      "bytes": 4625,
-      "sha256": "26953f51bc96edef4c86ab22c874dff8fb47208e0d043a2506ae118c3aa60396"
+      "bytes": 5471,
+      "sha256": "8c43ea077580372489a1e2c0a3de7c0aca3efc40503f8d591b6bed3bd584e58f"
     },
     {
       "path": "metagene/__init__.py",
@@ -74,8 +79,8 @@
     },
     {
       "path": "results/MetaGene实验汇报.md",
-      "bytes": 20256,
-      "sha256": "90fa3655242183ffa528d72be35e16e4cbdbed49fe392ea5736fa4a8e942f03a"
+      "bytes": 28429,
+      "sha256": "e2e5de21e7d7c8e963c48254af9241de0c0dc820bda3f49b6a6f2b720010dcc2"
     },
     {
       "path": "results/markers/gene_marker_evidence.csv",
@@ -108,14 +113,44 @@
       "sha256": "b54dff8475dbd3fa92a6c5f15449cf200dce8b01be4541601785663c0a85c0d8"
     },
     {
+      "path": "results/response/gene_evidence.csv",
+      "bytes": 20045,
+      "sha256": "ab76234de6d85c1a2f69e3679cac32977f1b40191d782c99471cc67cda0cb6f5"
+    },
+    {
+      "path": "results/response/landmarks.csv",
+      "bytes": 59660,
+      "sha256": "e6b7921b0bce0528327eafbc00cf94361f5041db69bc50f0ec27c439508591eb"
+    },
+    {
+      "path": "results/response/marker_review.csv",
+      "bytes": 7840,
+      "sha256": "f2acef578724eab643e3cbf09cf9d2ef00d83dae5b81b44c788e4660862c8018"
+    },
+    {
+      "path": "results/response/pair_proxies.csv",
+      "bytes": 139621,
+      "sha256": "a5732a39e77577de1cb7a788422de5042e0a48afede728a15c54918bb9224489"
+    },
+    {
+      "path": "results/response/summary.json",
+      "bytes": 3821,
+      "sha256": "7dd39a3d902b25ba57a9bfb6bbc50ab7ae05e52b7450d80a4178a4001ab5acf4"
+    },
+    {
+      "path": "results/response/threshold_sensitivity.csv",
+      "bytes": 382,
+      "sha256": "61838c988c726c8d4924eec693a19544f4bd92eca611744506fcdd02f4d58413"
+    },
+    {
       "path": "scripts/analyze_sl.py",
       "bytes": 5050,
       "sha256": "c8e1b1f69a9bb326c2cff71b8295182872a1aae045df53275af7ef7d62a1a30e"
     },
     {
       "path": "scripts/audit_sl.py",
-      "bytes": 6173,
-      "sha256": "9b572d1f1c28fe6a10e877008ba51dc8fb3c2fce7cdee23b05ba5e4c3fb7b196"
+      "bytes": 6255,
+      "sha256": "2e8b83673e1b0357667089c1ed1d18bc274fa0288239bb94ccdaee6b0ab27704"
     },
     {
       "path": "scripts/deliver_sl.py",
@@ -123,9 +158,14 @@
       "sha256": "a91af5543ae48a7ae83ab4da06342bd2a6bc7b1485f4beae7030ff8206956dfe"
     },
     {
+      "path": "scripts/fetch_sl_signatures.py",
+      "bytes": 2743,
+      "sha256": "729fc2741961e85de6f849093b7d4414de2f873f645b406b7927e97de9e48190"
+    },
+    {
       "path": "scripts/finalize_sl_release.py",
-      "bytes": 6804,
-      "sha256": "b790d42192b8c4f685211c4fe254d59afbc3bbbb29cb375a39a5d0153006e5ce"
+      "bytes": 7559,
+      "sha256": "9f65b20c271626aa21339e4cf696077505c187df537e28d70b107e10fad457f2"
     },
     {
       "path": "scripts/make_sl_report.py",
@@ -138,14 +178,24 @@
       "sha256": "c789668c2b445f41a7c0fa0bcf49d8ab9aac5379beecc143cf954a0eb919a5a5"
     },
     {
+      "path": "scripts/oxa_sl_evidence.py",
+      "bytes": 4234,
+      "sha256": "f209ebd3918969b605144c9d3e4b786799880a69aeaa82ef2fdc02a13e9b22f2"
+    },
+    {
       "path": "scripts/prepare_sl_labels.py",
       "bytes": 6489,
       "sha256": "807439281e54b4a8504c29dee7c8fff39113b2cadcfd0191c7fb059882ed6884"
     },
     {
       "path": "scripts/prepare_sl_marker_inputs.py",
-      "bytes": 3682,
-      "sha256": "e2e9762e11d876bab04688b448b0f8519e558bde0e00a230791c1af321a48ce9"
+      "bytes": 3697,
+      "sha256": "1fc6272c556e6a2a1e610c21ac89a7c4d25db235c8ab1b799b8ac014ffcd2507"
+    },
+    {
+      "path": "scripts/prepare_sl_response_inputs.py",
+      "bytes": 6205,
+      "sha256": "c98f2a68e616848ed388a57d2206212b03c49f872d26af285dafe8642d768843"
     },
     {
       "path": "scripts/reproduce.py",
@@ -153,9 +203,14 @@
       "sha256": "49529a1a215637163aad142299c201b71d76b30553cbdd5eed3ae9f22999c3e3"
     },
     {
+      "path": "scripts/response_sl_report.py",
+      "bytes": 10438,
+      "sha256": "6679169c9e33297b834461bf1b82472595e567884233e6bd6ce81d8339242045"
+    },
+    {
       "path": "scripts/run_pipeline.py",
-      "bytes": 996,
-      "sha256": "3bda54949339aa3d2d0dd1635792a24d91a9dca248eeaa8eff3d8a0b4ca5730b"
+      "bytes": 1053,
+      "sha256": "f616b56a875423b947f1fb65491e95a1486387cdc1f27389d0bab8b657a3a6fb"
     },
     {
       "path": "scripts/run_sl_experiments.py",
@@ -168,9 +223,29 @@
       "sha256": "eb600ba3a1548961cbea74da3794f86f585b6e84d505ddba69ef06d021848310"
     },
     {
+      "path": "scripts/screen_sl_response.py",
+      "bytes": 10779,
+      "sha256": "82a1eabc64864fc5e3ee83663abb696720ccca69953adea3df2ce8cac78cce09"
+    },
+    {
       "path": "scripts/write_sl_documents.py",
-      "bytes": 44388,
-      "sha256": "12f907291019560a074b35d31d8eadbddcee1cabf245a41d7711f510c1f87859"
+      "bytes": 46986,
+      "sha256": "e6de36d06513ead8e2a19f1a9c67d082c40bca69da4b87ab02d4d9720eadbbd4"
+    },
+    {
+      "path": "tests/test_sl_markers.py",
+      "bytes": 2632,
+      "sha256": "21440d54a96dc9cf558bc579674d48ccb0d3443659adb6035e9616a75b64e68f"
+    },
+    {
+      "path": "tests/test_sl_oxa.py",
+      "bytes": 3613,
+      "sha256": "fb4467329f2a3be57baf44edb2b379beb38f865ac15d8238b82c686a03867383"
+    },
+    {
+      "path": "tests/test_sl_response.py",
+      "bytes": 2882,
+      "sha256": "5450a75eb0c3cdfab424bb6c5ebe725adf7e9edbdff4bba2e4a0e33ecbb5b38d"
     }
   ]
 }

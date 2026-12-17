@@ -41,7 +41,10 @@ def main():
     top = pd.read_csv(ROOT/'results/candidates/top500.csv')
     strong_predictions = int(top.pred_dlfc.lt(-1).sum())
     marker = json.loads((ROOT/'results/markers/summary.json').read_text())
+    response = json.loads((ROOT/'results/response/summary.json').read_text())['all']
     rows = [
+      ('耐药表型逆转','HT29 两项耐药研究和单基因敲低','探索性预测',f"{response['inverse_evaluable']} 对可评价，{response['inverse_supported']} 对达标",'results/response/pair_proxies.csv','无耐药株双基因干预后转录读数'),
+      ('奥沙利铂增敏','单敲给药相对同期对照及 HCT8-OR 复核','探索性预测',f"{response['oxa_evaluable']} 对可评价，{response['oxa_supported']} 对两侧均耗竭",'results/response/gene_evidence.csv','未测双敲效应或剂量反应'),
       ('耐药标志物','PAI-1 与 ERCC1 蛋白丰度关联','已筛选',f"Top500中{marker['top500']['associated']}对有关联，{marker['shortlist']['total']}对入围",'results/markers/marker_shortlist.csv','肿瘤标本共丰度，干预后蛋白及药敏待测'),
       ('对象定义','代谢酶×直接组蛋白修饰酶','已复核',f'{n_metabolic}×{n_histone}；排除{n_metabolic*n_histone-n_candidates}种既有设计后{n_candidates}对','data/evidence/genes_annotation.csv','当前建模基因范围'),
       ('标签','重复和位置匹配的对照校正dLFC','已重建',f"{labels['model_pairs']:,}对，{labels['positive_model_pairs']}个dLFC<-1事件",'data/sl/label_definition.json',f"监督集合至少{cfg.get('minimum_replicates',2)}个有效匹配重复"),
@@ -59,7 +62,8 @@ def main():
       ('交接','真实结果回传接口','已交付模板','包含单A/单B/双干预/对照及背景、重复、质控','results/handoff/measured_feedback_template.csv','合作方结果回传')]
     pd.DataFrame(rows, columns=['module','item','status','result','artifact','limitation']).to_csv(ROOT/'results/data_requirements_audit.csv', index=False)
     files = sorted([*ROOT.joinpath('metagene').glob('*.py'), *ROOT.joinpath('scripts').glob('*sl*.py'),
-                    ROOT/'configs/experiment_sl.json', ROOT/'configs/resistance_markers.json',
+                    ROOT/'configs/experiment_sl.json', ROOT/'configs/resistance_markers.json', ROOT/'configs/response.json',
+                    *ROOT.joinpath('results/response').glob('*.*'), *ROOT.joinpath('tests').glob('test*.py'),
                     ROOT/'scripts/run_pipeline.py', ROOT/'scripts/reproduce.py', ROOT/'data/reference/input_manifest.json',
                     *ROOT.joinpath('results/markers').glob('*.*'), ROOT/'results/MetaGene实验汇报.md', ROOT/'README.md', *ROOT.joinpath('docs').glob('*.md')])
     inventory = {'version':review['version'],

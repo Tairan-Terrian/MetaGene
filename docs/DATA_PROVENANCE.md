@@ -1,10 +1,10 @@
 # 数据来源与固定输入
 
-MetaGene将数据分为三层：**公开研究与数据库来源 → 固定的处理后输入 → 从头训练与结果生成**。当前`sl_v3_markers_2026-12-17`的默认复现从第二层开始：仓库提供本版所用的小型输入快照，重新构建标签、划分数据、训练模型并生成评价、候选和标志物关联结果。无需预训练权重、原计算服务器或重新下载大型公共数据库。运行步骤见[复现说明](REPRODUCIBILITY.md)。
+MetaGene将数据分为三层：**公开研究与数据库来源 → 固定的处理后输入 → 从头训练与结果生成**。当前`sl_response_2026-12-17`的默认复现从第二层开始：仓库提供本版所用的小型输入快照，重新构建标签、划分数据、训练模型并生成评价、候选、蛋白关联、转录逆转和给药筛选结果。无需预训练权重、原计算服务器或重新下载大型公共数据库。运行步骤见[复现说明](REPRODUCIBILITY.md)。
 
-## 1. 随仓库提供的16个固定输入
+## 1. 随仓库提供的24个固定输入
 
-以下文件共同固定基因范围、特征行顺序、网络、标签来源及候选证据。前9项用于建模及候选交付，后7项仅供标志物模块使用。文件大小和SHA256见[输入清单](../data/reference/input_manifest.json)，实验参数另见[冻结配置](../configs/experiment_sl.json)。
+以下文件共同固定基因范围、特征行顺序、网络、标签来源及候选证据。前9项用于建模及候选交付，随后7项用于标志物分析，最后8项用于转录逆转与给药筛选。文件大小和SHA256见[输入清单](../data/reference/input_manifest.json)，实验参数另见[冻结配置](../configs/experiment_sl.json)。
 
 | 文件 | 数据角色与用途 |
 |---|---|
@@ -24,8 +24,16 @@ MetaGene将数据分为三层：**公开研究与数据库来源 → 固定的�
 | [reactome.csv](../data/reference/markers/reactome.csv) | 全基因 Reactome 98 通路表中标志物及候选基因成员关系，保留全通路大小 |
 | [bioplex.csv](../data/reference/markers/bioplex.csv) | HCT116、293T 两张原始网络中涉及标志物的全部共复合体记录 |
 | [sources.json](../data/reference/markers/sources.json) | 标志物原始来源文件及未压缩蛋白矩阵 SHA256 |
+| [ht29_kd.csv](../data/reference/response/ht29_kd.csv) | [iLINCS LIB_6](https://www.ilincs.org/help/signatureLibraries/LINCS-consensus-%28CGS%29-gene-knockdown-signatures) 的 HT29 96 h 单基因 shRNA 共识谱，保留 978 个实测 landmark 的 Value_LogDiffExp，数值为标准化差异。靶点及读出均按 Entrez 对齐，PKM2 对应 PKM（5315） |
+| [ht29_resistance.csv](../data/reference/response/ht29_resistance.csv) | [GSE76092](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76092) 未给药耐药株相对亲本的 limma 结果和 [GSE42387](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42387) 奥沙利铂耐药 HT29 相对亲本的芯片差异，不选 SN-38 组 |
+| [RKO KO](../data/reference/response/GSE294894_RKO_oxaliplatin_KO.count.txt.gz) | [GSE294894](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE294894) 原始计数 T0、T20、OXAL |
+| [SW620 KO](../data/reference/response/GSE294894_SW620_oxaliplatin_KO.count.txt.gz) | 同研究 T0、T20、OXAL038、OXAL050，两个剂量分别计算 |
+| [hct8_or_vitro.csv](../data/reference/response/hct8_or_vitro.csv) | [CDK1 与结直肠癌奥沙利铂耐药研究](https://doi.org/10.1002/advs.202301088) 表 S1，HCT8-OR 体外负向筛选，保留作者给出的排名、基因、CRISPR 分数 |
+| [hct8_or_vivo.csv](../data/reference/response/hct8_or_vivo.csv) | [同文表 S2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10477855/)，HCT8-OR 体内负向筛选。两表均不把未列基因当作零分，不引入临床样本表 |
+| [hct116.csv](../data/reference/response/hct116.csv) | [GSE254136](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254136) 中目标基因的单敲给药效果，仅作描述 |
+| [response/sources.json](../data/reference/response/sources.json) | 来源文件校验值、iLINCS 共识谱编号和 [GSE92742](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742) 签名编号 |
 
-两张蛋白组表的样本重叠，逐标志物分析，不合并为独立队列。采用第一张表的PAI-1数据是因为其定量覆盖更高，ERCC1仅在第二张表中有记录。来源URL、原始SHA256和分析阈值见[配置](../configs/resistance_markers.json)。完整仓库可用 `python scripts/prepare_sl_marker_inputs.py` 从这两张矩阵和上游注释重新提取上下文并更新固定输入清单，默认训练直接读取已校验的16项输入。
+两张蛋白组表的样本重叠，逐标志物分析，不合并为独立队列。采用第一张表的PAI-1数据是因为其定量覆盖更高，ERCC1仅在第二张表中有记录。来源URL、原始SHA256和分析阈值见[配置](../configs/resistance_markers.json)。完整仓库可用 `python scripts/prepare_sl_marker_inputs.py` 从这两张矩阵和上游注释重新提取上下文并更新固定输入清单，默认训练直接读取已校验的24项输入。
 
 `data/sl/ht29_labels.csv`由前两份HT29来源表结合符号映射重新生成；它是本次运行的产物。`integrated_features.npz`和`graphs.npz`是数据表示，模型参数则在每次训练中重新拟合。
 
@@ -50,7 +58,7 @@ HT29来源为[COLO1组合筛选研究（DOI：10.1038/s41467-025-67256-9）](htt
 | 耐药表达及单基因药物筛选 | 候选背景证据与功能讨论 | GSE76092、GSE299428、GSE289766、GSE42387、GSE254136；[耐药分析来源](../results/disease/source_manifest.json)与[表达效应整理记录](../results/drug_evidence/source_manifest.json) |
 | In4mer与Dede | 独立配对评价 | 论文DOI：[10.1038/s41467-024-47795-3](https://doi.org/10.1038/s41467-024-47795-3)、[10.1186/s13059-020-02173-2](https://doi.org/10.1186/s13059-020-02173-2)；[外部来源清单](../data/evidence/external/source_manifest.json)记录Figshare文件44435639、44435633及各来源的命中定义 |
 
-DepMap、TCGA、单细胞、通量、组蛋白峰、hg19参考注释及STRING的25份获取记录集中在[公共输入获取清单](../data/evidence/requested_sources/acquisition_manifest.json)，包含文件名、URL、字节数、SHA256和获取时间。该清单用于追溯特征来源；默认训练直接使用16个固定输入。
+DepMap、TCGA、单细胞、通量、组蛋白峰、hg19参考注释及STRING的25份获取记录集中在[公共输入获取清单](../data/evidence/requested_sources/acquisition_manifest.json)，包含文件名、URL、字节数、SHA256和获取时间。该清单用于追溯特征来源；默认复现读取24个固定输入。
 
 ## 4. 人工审定与版本选择
 
@@ -77,7 +85,33 @@ DepMap、TCGA、单细胞、通量、组蛋白峰、hg19参考注释及STRING的
 | `prepare_flux_epigenome.py`、`prepare_integrated_inputs.py` | 生成多组学基因摘要、整合特征和网络 |
 | `prepare_disease.py`、`prepare_resistance.py` | 耐药背景表达与药物筛选证据 |
 | `prepare_external.py` | 独立In4mer／Dede组合评价数据 |
+| `fetch_sl_signatures.py`、`prepare_sl_response_inputs.py` | 可选的来源提取和校验。默认复现直接使用固定表 |
+| `screen_sl_response.py`、`oxa_sl_evidence.py` | 单靶点转录逆转、用药效应及组合证据完整性分析 |
 | `prepare_sl_marker_inputs.py`、`screen_sl_markers.py` | 提取两种标志物的来源证据，计算蛋白丰度关联及分层短名单 |
 | `prepare_sl_labels.py` | 从固定HT29来源表重建本版dLFC标签 |
 
 这些脚本保留了各环节的处理方法。完整上游更新需要按来源准备文件、衔接处理顺序并选择注释版本；当前默认复现入口直接从固定输入开始，从头训练模型并重新生成本版结果。
+
+## 重建转录和给药分析的固定输入
+
+默认复现不需要联网查询 iLINCS 或读取原始补充工作簿。更新上游数据时，先在完整仓库安装可选依赖 `xlrd==2.0.2`。以下命令仅需两张 GEO 计数表、两份元数据、研究补充表和 iLINCS 单基因共识谱，不下载整个 LINCS 表达矩阵。重建会替换派生输入和清单，应在独立副本中执行。
+
+```bash
+set -euo pipefail
+src=reproductions/response_sources
+mkdir -p "$src"
+for cell in RKO SW620; do
+  f="GSE294894_${cell}_oxaliplatin_KO.count.txt.gz"
+  curl -fsSL "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294894/suppl/$f" -o "$src/$f"
+done
+for kind in gene sig; do
+  f="GSE92742_Broad_LINCS_${kind}_info.txt.gz"
+  curl -fsSL "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE92nnn/GSE92742/suppl/$f" -o "$src/$f"
+done
+curl -fsSL https://pmc-oa-opendata.s3.amazonaws.com/PMC10477855.1/ADVS-10-2301088-s002.xls -o "$src/ADVS-10-2301088-s002.xls"
+tail -n +2 data/reference/markers/identifiers.csv | cut -d, -f1 | grep -vE '^(ERCC1|SERPINE1)$' | python scripts/fetch_sl_signatures.py | tar -xf - -C "$src"
+python scripts/prepare_sl_response_inputs.py "$src"
+python scripts/reproduce.py --check-only
+```
+
+iLINCS 的动态查询可能随数据库版本改变，保留固定快照及校验值可避免这种变动影响同版复现。GSE76092 和 GSE42387 采用仓库中的上游结果，给药与无药的直接对照取自 GSE294894。GSE76092 两细胞状态的给药剂量不同，未用于估计增敏。详见[阈值配置](../configs/response.json)与[实验报告](../results/MetaGene实验汇报.md)。

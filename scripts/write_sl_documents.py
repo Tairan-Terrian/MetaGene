@@ -4,6 +4,7 @@ import csv
 import json
 import statistics
 from marker_sl_report import marker_text
+from response_sl_report import describe, response_text
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'results/sl'
@@ -60,7 +61,7 @@ def table(headers, values):
             + '\n'.join('| ' + ' | '.join(str(v).replace('|',' / ') for v in row) + ' |' for row in values))
 
 
-def render_candidate_cards(records, markers=None):
+def render_candidate_cards(records, markers=None, response=None):
     def number(value):
         try:
             x=float(value)
@@ -89,11 +90,14 @@ def render_candidate_cards(records, markers=None):
             if marker['direction_caution']:
                 annotation += '。'+marker['direction_caution']
             text.append(f"- 蛋白关联 · {annotation}。未测量该组合对耐药的影响。\n")
+        if response:
+            text.append("- " + describe(response[row['pair_key']]) + "\n")
     return '\n'.join(text)+'\n'
 
 
 def main():
     marker_note, marker_examples, marker_section, marker_map = marker_text(ROOT, table)
+    response_note, response_section, response_map = response_text(ROOT, table)
     candidates = ROOT/'results/candidates'
     top = rows(candidates/'top500.csv')
     short = rows(candidates/'top30.csv')
@@ -119,6 +123,7 @@ def main():
         'training_definition':'The frozen main classifier and reported classification benchmarks retain dLFC < -1.',
         'result_type':'Model predictions; pair effects are to be measured by the collaborating laboratory.',
         'marker_screen_modifies_synergy_rank':False,
+        'response_analysis_modifies_synergy_rank':False,
     }
     (OUT/'prediction_direction_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     selection = json.loads((OUT/'model_selection.json').read_text())
@@ -209,9 +214,11 @@ def main():
 
 整体研究路径为：**多源数据整合 → AI预测与主动学习 → Top500基因组合交付 → 医学院聚焦筛选与耐药逆转验证 → 实测结果回传与模型更新**。计算团队负责模型、候选排序、解释和更新；医学院团队负责后续湿实验及功能验证。
 
-计算团队以HT29组合筛选为基础，优选可能产生额外生长抑制的代谢酶与组蛋白修饰酶配对，交付Top500排序、Top30短名单、逐对解释和标志物关联筛选结果。
+计算团队以HT29组合筛选为基础，优选可能产生额外生长抑制的代谢酶与组蛋白修饰酶配对，交付Top500排序、Top30短名单、逐对解释、标志物关联结果，以及转录逆转与给药效应的逐对证据。
 
 {marker_note} 见[标志物短名单](markers/marker_shortlist.csv)和第6.1节。
+
+{response_note} 详见第6.2、6.3节。
 
 **Top500的{direction_text}，范围为{min(delta):.3f}至{max(delta):.3f}，中位数为{statistics.median(delta):.3f}。** {direction_interpretation}：双干预后的适应性低于两单基因效应的加性预期。这里评价的是相对预期的协同恶化，无须设定绝对致死水平。
 
@@ -325,6 +332,8 @@ Top500中{background_count}对具有HCT116/SW480耐药表达关联。DepMap、�
 
 {marker_section}
 
+{response_section}
+
 ## 7. 计算结果与课题衔接
 
 本版交付的是**模型预测的潜在合成致死／协同抑制基因组合**，用于总课题的聚焦筛选阶段。训练来自HT29基础生长筛选；{len(coverage)}种既有核心设计中，{one_replicate}种只有1个有效匹配重复，{no_replicate}种缺少有效残差，核心配对因此属于模型外推应用（[覆盖表](sl/core_measured_label_coverage.csv)）。主测试和校准分别有{primary['positives']}个、{calibration['positives']}个强协同阳性，{external_coverage_text}。医学院后续在耐药及匹配亲本模型中评价组合效应与奥沙利铂敏感性变化，并将实测结果回传计算团队，推进主动学习闭环。
@@ -337,13 +346,14 @@ Top500中{background_count}对具有HCT116/SW480耐药表达关联。DepMap、�
 
 回传内容包括细胞模型、亲本/耐药状态、药物条件、重复、单A/单B/双干预及对照LFC、标尺、质控和来源。后续先评价当前预测在新测量上的表现，再将新标签纳入下一轮学习。
 
-{audit['count']}项完整性检查覆盖标签代数、分割隔离、配对交换对称性、候选唯一性、类别、排序、多样性、标志物分层及冻结输入，详见[审计记录](integrity_audit.json)。GitHub提供代码、配置、报告、数据、模型权重和运行结果，大文件使用Git LFS，获取方式见[仓库README]({REPOSITORY_URL}#复现与存储)。以下为计算阶段顺序；设备选择与独立运行目录请按[复现说明]({REPOSITORY_URL}/blob/main/docs/REPRODUCIBILITY.md)执行：
+{audit['count']}项完整性检查覆盖标签代数、分割隔离、配对交换对称性、候选唯一性、类别、排序、多样性、标志物分层、逆转与增敏代理分数、缺失处理及冻结输入，详见[审计记录](integrity_audit.json)。GitHub提供代码、配置、报告、数据、模型权重和运行结果，大文件使用Git LFS，获取方式见[仓库README]({REPOSITORY_URL}#复现与存储)。以下为计算阶段顺序；设备选择与独立运行目录请按[复现说明]({REPOSITORY_URL}/blob/main/docs/REPRODUCIBILITY.md)执行：
 
 ```bash
 python scripts/prepare_sl_labels.py
 python -u scripts/run_sl_experiments.py --phase all
 python scripts/deliver_sl.py
 python scripts/screen_sl_markers.py
+python scripts/screen_sl_response.py
 python scripts/analyze_sl.py
 python scripts/audit_sl.py
 python scripts/make_sl_report.py
@@ -384,6 +394,14 @@ GitHub网页可直接阅读结果，也可运行`python scripts/write_sl_documen
 
 蛋白关联来自CPTAC结肠癌组织，耐药背景差异来自GSE299428的RNA数据。两者都不能推断组合会降低PAI-1或恢复药敏。请先确认实际模型中的蛋白基线，再结合奥沙利铂反应评价耐药逆转。方法、方向风险和结果详见[实验汇报第6.1节](results/MetaGene实验汇报.md)。
 
+## 耐药表型逆转与奥沙利铂增敏的探索性预测
+
+{response_note}
+
+转录分析检查单基因敲低后表达变化与两份 HT29 耐药特征是否相反。给药分析先排查基础生长影响，再比较奥沙利铂与同期无药条件，另查 HCT8-OR 耐药细胞筛选。组合取两侧中较弱的证据。各项分数独立于主排序，不能解释为双敲的逆转概率。详见[实验汇报第 6.2、6.3 节](results/MetaGene实验汇报.md)。
+
+[标志物短名单逐对复核](results/response/marker_review.csv) · [全部配对](results/response/pair_proxies.csv) · [单基因证据](results/response/gene_evidence.csv) · [阈值敏感性](results/response/threshold_sensitivity.csv)
+
 ## 阅读与交接入口
 
 医学院直接访问[MetaGene GitHub仓库]({REPOSITORY_URL})即可阅读交付内容，无需运行模型。建议顺序：**本README → [实验汇报](results/MetaGene实验汇报.md) → [Top500](results/candidates/top500.csv)／[Top30](results/candidates/top30.csv)／[证据卡](results/candidates/candidate_evidence_cards.md) → [交接说明](docs/CANDIDATE_HANDOFF.md)／[回传模板](results/handoff/measured_feedback_template.csv)**。
@@ -397,7 +415,7 @@ GitHub网页可直接阅读结果，也可运行`python scripts/write_sl_documen
 | [Top30](results/candidates/top30.csv) / [证据卡](results/candidates/candidate_evidence_cards.md) | 用于首批候选讨论的多样化短名单 |
 | [协同筛选3对代表组合](results/handoff/first_round_representatives.csv) | {representative_names} |
 | [字段字典](results/candidates/data_dictionary.csv) | 分数、区间、单基因条件及来源字段 |
-| [研究设计](docs/RESEARCH_DESIGN.md) / [交接说明](docs/CANDIDATE_HANDOFF.md) | 总课题路径、干实验五模块、团队分工与结果回传 |
+| [研究设计](docs/RESEARCH_DESIGN.md) / [交接说明](docs/CANDIDATE_HANDOFF.md) | 总课题路径、干实验七模块、团队分工与结果回传 |
 | [审计记录](results/integrity_audit.json) | 标签、分割、对称性、排序等检查 |
 
 ## 如何读懂协同信号
@@ -453,7 +471,7 @@ git lfs pull
 
 中心化LFC下，`dLFC = LFC_AB − LFC_A − LFC_B`。dLFC<0表示负向协同，关注组合相对于预期的额外抑制。本版训练以dLFC<−1为强协同分类事件，以连续dLFC辅助学习；候选的协同方向按预测dLFC是否小于0解读。
 
-## 干实验五模块
+## 干实验七模块
 
 | 模块 | 工作内容 | 产出 |
 |---|---|---|
@@ -461,7 +479,11 @@ git lfs pull
 | 协同信号预测 | 按重复及guide位置重建加性残差；交换对称GNN联合分类、回归与排序学习 | 预测dLFC、事件分数、留出与独立来源评价 |
 | 耐药背景关联 | HT29/HTOXAR3及HCT116/SW480表达、药物筛选、单基因依赖和多组学背景 | 逐基因和逐配对的背景证据 |
 | 蛋白标志物关联筛选 | CPTAC结肠癌组织的PAI-1、ERCC1蛋白丰度与单基因蛋白相关，结合单基因条件筛选 | [标志物短名单](../results/markers/marker_shortlist.csv)与逐基因统计证据 |
+| 耐药表型逆转预测 | 在 HT29 中对照两份耐药表达特征和单基因敲低方向 | [转录逆转代理分数](../results/response/pair_proxies.csv) |
+| 奥沙利铂增敏预测 | 按未给药生长和给药选择方向逐基因审查，并核对 HCT8-OR 负向表 | [单基因药物筛选](../results/response/gene_evidence.csv) |
 | 主动学习与交接 | {ac['rounds']}轮回顾性查询、同预算随机对照、候选分层与多样化选择 | Top500→Top30→Priority8→3对代表组合、解释卡及回传接口 |
+
+{response_note}
 
 ## 模型与计算实验设计
 
@@ -499,6 +521,14 @@ git lfs pull
 
 在[全部配对标注](../results/markers/pair_annotations.csv)中，`marker_rank`仅对入围组合赋值。`*_arms`列出关联侧，`*_n`为关联侧数，`*_testable`为可检验侧数。`*_evidence`记录ρ、BH q和有效样本量，`direction_caution`提示方向风险。逐基因表中`not_evaluable`表示无法检验，`below_cutoff`表示可检验但未达阈值。配对的`none_passing`包括这两种情况。
 
+## 如何判断组合是否值得进一步验证
+
+{response_note}
+
+[短名单复核](../results/response/marker_review.csv)保留标志物顺序。[全部配对](../results/response/pair_proxies.csv)按原交付顺序列出。inverse_proxy 取两侧在两项 HT29 研究中四个负相关值的最小值。oxa_proxy 取两侧在三个给药条件下校正 log₂ 比值取负后的最小值。hct8_or_proxy 单列耐药背景负向筛选证据，缺项留空。三列均是单基因证据的保守汇总。
+
+oxa_status 为 baseline_review 时，至少一个单敲在无药条件已明显耗竭。incomplete 表示覆盖不足，discordant 表示条件间方向冲突，both_depleted 表示两侧单独给药筛选均符合耗竭标准。joint_priority 仅标注符合全部条件的配对。未通过时先查原因，缺测不代表无效。pair_outcome 标为 unmeasured 表示尚无双基因药敏结果。详见[实验汇报](../results/MetaGene实验汇报.md)。
+
 ## 字段与选择顺序
 
 | 字段 | 含义 |
@@ -532,12 +562,12 @@ Top500中{tiers[0]}对两臂均未触发强单基因耗竭，{tiers[1]}对需补
     (ROOT/'results/MetaGene实验汇报.md').write_text(report)
     (ROOT/'docs/RESEARCH_DESIGN.md').write_text(design)
     (ROOT/'docs/CANDIDATE_HANDOFF.md').write_text(handoff)
-    cards=render_candidate_cards(short, marker_map)
+    cards=render_candidate_cards(short, marker_map, response_map)
     (candidates/'candidate_evidence_cards.md').write_text(cards)
     if (OUT/'candidates').is_dir():
         (OUT/'candidates/candidate_evidence_cards.md').write_text(cards)
         mirrored=report.replace('](sl/','](').replace('](../data/','](../../data/').replace('](../configs/','](../../configs/')
-        mirrored=mirrored.replace('](handoff/','](../handoff/').replace('](markers/','](../markers/')
+        mirrored=mirrored.replace('](response/','](../response/').replace('](handoff/','](../handoff/').replace('](markers/','](../markers/')
         (OUT/'report.md').write_text(mirrored)
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 

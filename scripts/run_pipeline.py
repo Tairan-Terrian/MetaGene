@@ -1,4 +1,4 @@
-"""Run the full HT29 synergy and protein marker experiment."""
+"""Run the full HT29 synergy with protein markers, response proxies and cross-study checks."""
 import argparse
 import os
 from pathlib import Path
@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     environment = dict(os.environ, METAGENE_DEVICES=' '.join(resolve_devices(args.devices)))
     scripts = ['prepare_sl_labels.py', 'run_sl_experiments.py', 'deliver_sl.py',
-               'screen_sl_markers.py', 'analyze_sl.py', 'audit_sl.py',
+               'screen_sl_markers.py', 'screen_sl_response.py', 'analyze_sl.py', 'audit_sl.py',
                'make_sl_report.py', 'finalize_sl_release.py']
     for script in scripts:
         subprocess.run([sys.executable, '-u', str(ROOT/'scripts'/script)],

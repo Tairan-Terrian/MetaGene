@@ -1,0 +1,302 @@
+{
+  "signatures": [
+    {
+      "compound": "ADK",
+      "lincsSigID": "CGS001_HT29_96H:ADK:1",
+      "signatureid": "LINCSKD_17930"
+    },
+    {
+      "compound": "CHKA",
+      "lincsSigID": "CGS001_HT29_96H:CHKA:1",
+      "signatureid": "LINCSKD_18399"
+    },
+    {
+      "compound": "DUT",
+      "lincsSigID": "CGS001_HT29_96H:DUT:1",
+      "signatureid": "LINCSKD_18631"
+    },
+    {
+      "compound": "FDPS",
+      "lincsSigID": "CGS001_HT29_96H:FDPS:1",
+      "signatureid": "LINCSKD_18799"
+    },
+    {
+      "compound": "GART",
+      "lincsSigID": "CGS001_HT29_96H:GART:1",
+      "signatureid": "LINCSKD_18897"
+    },
+    {
+      "compound": "HDAC1",
+      "lincsSigID": "CGS001_HT29_96H:HDAC1:1",
+      "signatureid": "LINCSKD_19066"
+    },
+    {
+      "compound": "HDAC2",
+      "lincsSigID": "CGS001_HT29_96H:HDAC2:1",
+      "signatureid": "LINCSKD_19068"
+    },
+    {
+      "compound": "HDAC3",
+      "lincsSigID": "CGS001_HT29_96H:HDAC3:1",
+      "signatureid": "LINCSKD_19069"
+    },
+    {
+      "compound": "IMPDH2",
+      "lincsSigID": "CGS001_HT29_96H:IMPDH2:1",
+      "signatureid": "LINCSKD_19263"
+    },
+    {
+      "compound": "KAT5",
+      "lincsSigID": "CGS001_HT29_96H:KAT5:1",
+      "signatureid": "LINCSKD_19326"
+    },
+    {
+      "compound": "KAT6A",
+      "lincsSigID": "CGS001_HT29_96H:KAT6A:1",
+      "signatureid": "LINCSKD_19327"
+    },
+    {
+      "compound": "KAT6B",
+      "lincsSigID": "CGS001_HT29_96H:KAT6B:1",
+      "signatureid": "LINCSKD_19328"
+    },
+    {
+      "compound": "KAT7",
+      "lincsSigID": "CGS001_HT29_96H:KAT7:1",
+      "signatureid": "LINCSKD_19329"
+    },
+    {
+      "compound": "KDM1A",
+      "lincsSigID": "CGS001_HT29_96H:KDM1A:1",
+      "signatureid": "LINCSKD_19339"
+    },
+    {
+      "compound": "KDM3A",
+      "lincsSigID": "CGS001_HT29_96H:KDM3A:1",
+      "signatureid": "LINCSKD_19340"
+    },
+    {
+      "compound": "MAT2A",
+      "lincsSigID": "CGS001_HT29_96H:MAT2A:1",
+      "signatureid": "LINCSKD_19509"
+    },
+    {
+      "compound": "MTHFD2",
+      "lincsSigID": "CGS001_HT29_96H:MTHFD2:1",
+      "signatureid": "LINCSKD_19621"
+    },
+    {
+      "compound": "NAMPT",
+      "lincsSigID": "CGS001_HT29_96H:NAMPT:1",
+      "signatureid": "LINCSKD_19655"
+    },
+    {
+      "compound": "PFAS",
+      "lincsSigID": "CGS001_HT29_96H:PFAS:1",
+      "signatureid": "LINCSKD_19922"
+    },
+    {
+      "compound": "PGD",
+      "lincsSigID": "CGS001_HT29_96H:PGD:1",
+      "signatureid": "LINCSKD_19928"
+    },
+    {
+      "compound": "PGK1",
+      "lincsSigID": "CGS001_HT29_96H:PGK1:1",
+      "signatureid": "LINCSKD_19929"
+    },
+    {
+      "compound": "PKM",
+      "lincsSigID": "CGS001_HT29_96H:PKM2:1",
+      "signatureid": "LINCSKD_19984"
+    },
+    {
+      "compound": "PNP",
+      "lincsSigID": "CGS001_HT29_96H:PNP:1",
+      "signatureid": "LINCSKD_20023"
+    },
+    {
+      "compound": "PPAT",
+      "lincsSigID": "CGS001_HT29_96H:PPAT:1",
+      "signatureid": "LINCSKD_20065"
+    },
+    {
+      "compound": "PSPH",
+      "lincsSigID": "CGS001_HT29_96H:PSPH:1",
+      "signatureid": "LINCSKD_20173"
+    },
+    {
+      "compound": "RRM1",
+      "lincsSigID": "CGS001_HT29_96H:RRM1:1",
+      "signatureid": "LINCSKD_20363"
+    },
+    {
+      "compound": "TXNRD1",
+      "lincsSigID": "CGS001_HT29_96H:TXNRD1:1",
+      "signatureid": "LINCSKD_20888"
+    },
+    {
+      "compound": "TYMS",
+      "lincsSigID": "CGS001_HT29_96H:TYMS:1",
+      "signatureid": "LINCSKD_20891"
+    }
+  ],
+  "sources": {
+    "ADVS-10-2301088-s002.xls": {
+      "sha256": "2f0e8ad1d037970c5d0813c5a8f04baaadd3cf708d1cc6d9087b302d743c8e69",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10477855.1/ADVS-10-2301088-s002.xls"
+    },
+    "GSE294894_RKO_oxaliplatin_KO.count.txt.gz": {
+      "sha256": "b28f4bbb9ff280a0f88e8f9149e102fe153caa34b50c9cb7252d26d03942c9a7",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294894/suppl/GSE294894_RKO_oxaliplatin_KO.count.txt.gz"
+    },
+    "GSE294894_SW620_oxaliplatin_KO.count.txt.gz": {
+      "sha256": "8e32ee7b6acf5fb17363da5bbd0a0e58189af6e850b4bda98a3877f060a157d4",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE294nnn/GSE294894/suppl/GSE294894_SW620_oxaliplatin_KO.count.txt.gz"
+    },
+    "GSE92742_Broad_LINCS_gene_info.txt.gz": {
+      "sha256": "741216ccc53320119b47ab006de3bcad48963c57087c9e07f50f0d6cd088711a",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE92nnn/GSE92742/suppl/GSE92742_Broad_LINCS_gene_info.txt.gz"
+    },
+    "GSE92742_Broad_LINCS_sig_info.txt.gz": {
+      "sha256": "19da29c0ee12ddf27f9698cd0da40beaff58657dcde9d382aae068737e831299",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE92nnn/GSE92742/suppl/GSE92742_Broad_LINCS_sig_info.txt.gz"
+    },
+    "LINCSKD_17930.tsv": {
+      "sha256": "d5b8767c66a874d83ce33d697e9ed7a55682714e4bfc2d59fe8f8f48731a8e20",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_17930"
+    },
+    "LINCSKD_18399.tsv": {
+      "sha256": "786c9ecfd9c3c192ee484044917d13089b2df473b49515e81567d73787afea10",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_18399"
+    },
+    "LINCSKD_18631.tsv": {
+      "sha256": "bfdddf97116b161b46cc8ae79fc38ecb2cdc5e93430b8da2c7cc2d99241ec770",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_18631"
+    },
+    "LINCSKD_18799.tsv": {
+      "sha256": "433336c6e10cc0afba8d78f4d44ad8d8386203d90d999567bdea75a2c8feb86b",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_18799"
+    },
+    "LINCSKD_18897.tsv": {
+      "sha256": "40319b7f9b10c1f0a710802868050103d4ac3dd3298aa875bf278dbfee128d4e",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_18897"
+    },
+    "LINCSKD_19066.tsv": {
+      "sha256": "2bb9413a82ec0d6ab1fc1f6489061d6cfdab83af71868d2394c8a1e6b559864c",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19066"
+    },
+    "LINCSKD_19068.tsv": {
+      "sha256": "3e63026f6874ec3931af1fffd9daef0d286d8589a54e4734faad3a39ac79bb67",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19068"
+    },
+    "LINCSKD_19069.tsv": {
+      "sha256": "6186df49a148aafb16e0e510b14cf0132ead057939d4f8d352ad326d00911398",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19069"
+    },
+    "LINCSKD_19263.tsv": {
+      "sha256": "8fd55388219b2a869a56078e9103fc898480ac1eb93ff62b677f7232fe60dca2",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19263"
+    },
+    "LINCSKD_19326.tsv": {
+      "sha256": "0fd4cadeb948bc0fc46749b1247ab72ba01fa7519612753af91c9d05e6dcb81e",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19326"
+    },
+    "LINCSKD_19327.tsv": {
+      "sha256": "c64c2542d9f41ce89f6f3405597ed76abd768ccc090a77a1f2f2dc558e883d15",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19327"
+    },
+    "LINCSKD_19328.tsv": {
+      "sha256": "c321cb5c9aeea847e98b2dad65bab5d5094533798490d62df19f0836db49ee95",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19328"
+    },
+    "LINCSKD_19329.tsv": {
+      "sha256": "773f6cef29566b097eb6d17957bd1c7b1f0a2bfc8199a76779a119dbded2335c",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19329"
+    },
+    "LINCSKD_19339.tsv": {
+      "sha256": "ec09983765c51e3f452d3986d01de750bc415bfb1c3b74eadb3c8afe27aa1ae9",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19339"
+    },
+    "LINCSKD_19340.tsv": {
+      "sha256": "d534747ee706447f3897a919fec6178d1844ba03d922f3dc808dd7d803f10d7d",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19340"
+    },
+    "LINCSKD_19509.tsv": {
+      "sha256": "e7ffab723e6354c1da19483b0a7d38cdc1047cd2cd17e28ef1761fd18111de07",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19509"
+    },
+    "LINCSKD_19621.tsv": {
+      "sha256": "e811f67a6cd6dc96b02c8d8ea8e7b522c655bdc5d671a14f803aa1e7715debbf",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19621"
+    },
+    "LINCSKD_19655.tsv": {
+      "sha256": "2e8149b7da66158244e8442e35eaebe5ad07099b3da919a05ad53eb7d8368594",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19655"
+    },
+    "LINCSKD_19922.tsv": {
+      "sha256": "e76fc8b269807d4cc8c9f8746c234f66fabac7151f0f8f042716b42a7b23ca7d",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19922"
+    },
+    "LINCSKD_19928.tsv": {
+      "sha256": "37f71e2f83ae40ef9b71ecf4b8b45556a1f09b13bccd687187dd130bea182e14",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19928"
+    },
+    "LINCSKD_19929.tsv": {
+      "sha256": "ef434ec176c41455e94f25f5aa3f8697694e2aec0188661d135f00acc62aa4c7",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19929"
+    },
+    "LINCSKD_19984.tsv": {
+      "sha256": "16bbcc04758bd23d5fa7e01f5465079503c67890254efa6447fc560c2cb883bf",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_19984"
+    },
+    "LINCSKD_20023.tsv": {
+      "sha256": "9989321020644069d8d5a997df813e68aca3df1add3bca1ce12b8a047ded079a",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_20023"
+    },
+    "LINCSKD_20065.tsv": {
+      "sha256": "da244348cb81f5ff533afe340cdbd84a7d33d6f07cc06e0971c4684e5d9744a0",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_20065"
+    },
+    "LINCSKD_20173.tsv": {
+      "sha256": "1eaaaec44c60a27a3d2f1111a5fa4be666134bcc0062b6d0f214ce41cb26406a",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_20173"
+    },
+    "LINCSKD_20363.tsv": {
+      "sha256": "1aa2473191a05bb310296c8b98003b16e98eb1aba30d771d79df9b084108eeb7",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_20363"
+    },
+    "LINCSKD_20888.tsv": {
+      "sha256": "671b7fb999de3a59cda2b8d157bc289bd571bf78460e299323d1ccb0d820bdb1",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_20888"
+    },
+    "LINCSKD_20891.tsv": {
+      "sha256": "1eaae8d8cbd7de0b944cb438f3a1d979a2ba5b019f43ea60fa4e4f8af06944cf",
+      "source": "https://www.ilincs.org/api/SignatureMeta/LINCSKD_20891"
+    },
+    "data/annotations/gene_annotations.csv": {
+      "sha256": "a7584a51d14a1adb91f5af17ad6f6d308fc89b7ca9fb08438797be2f9eed763e",
+      "source": "data/annotations/gene_annotations.csv"
+    },
+    "data/reference/markers/identifiers.csv": {
+      "sha256": "5493932155565cbc6a7392bb4923921ef17a5477a2cd6a0085921708eab0b556",
+      "source": "data/reference/markers/identifiers.csv"
+    },
+    "ilincs.json": {
+      "sha256": "f00c09d77ec6aae070d33be2f6f3f04cf22cf624621a2c0eb5cc11c8a1cfbec5",
+      "source": "https://www.ilincs.org/api/SignatureMeta"
+    },
+    "results/disease/resistant_vs_parental_untreated_gene_effects.csv": {
+      "sha256": "668c5322da4d9e67617eb946092d18035a0017bbd1f4d92bbd7aa8d0f41bc539",
+      "source": "results/disease/resistant_vs_parental_untreated_gene_effects.csv"
+    },
+    "results/drug_evidence/GSE254136_gene_effects.csv": {
+      "sha256": "4ac6d7d52fb3d73651bb91a93a9f06260f786cba153c6d292e7efd6d33e5bfc1",
+      "source": "results/drug_evidence/GSE254136_gene_effects.csv"
+    },
+    "results/drug_evidence/disease_evidence.csv": {
+      "sha256": "400348f1bad69eabd47b5fb4126a5f922a42b02dfff4c977b59ba97a30a1e7e5",
+      "source": "results/drug_evidence/disease_evidence.csv"
+    }
+  }
+}

@@ -32,7 +32,7 @@
     "auprc_dlfc_lt_1.25": 0.3333333333333333
   },
   "best_epoch": 32,
-  "elapsed_seconds": 31.20542590599507,
+  "elapsed_seconds": 29.75789358559996,
   "device": "cuda:1",
   "gpu": "NVIDIA GeForce RTX 3090",
   "partition_counts": {
