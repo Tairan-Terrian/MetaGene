@@ -1,6 +1,6 @@
 {
-  "version": "sl_joint_2026-12-17",
-  "scope": "Frozen SL, marker, response and joint-transcription inputs. No trained weights.",
+  "version": "sl_markers_basic_2026-12-17",
+  "scope": "Fixed SL inputs and post-ranking protein annotations. No fitted parameters.",
   "files": [
     {
       "path": "data/pairs_sources/HT29_gene_lfc.csv",
@@ -63,27 +63,9 @@
       "role": "Post-training resistance marker evidence only"
     },
     {
-      "path": "data/reference/markers/reactome.csv",
-      "bytes": 7104,
-      "sha256": "81d73213452394d5495f32c095f6c9263609f86b935d9136d6da542be1c15b10",
-      "role": "Post-training resistance marker evidence only"
-    },
-    {
-      "path": "data/reference/markers/gse299428.csv",
-      "bytes": 592,
-      "sha256": "61d63f2f87d8fb865dc1c209045a3055fb198922b0e1d68d6f24e048418b3382",
-      "role": "Post-training resistance marker evidence only"
-    },
-    {
-      "path": "data/reference/markers/bioplex.csv",
-      "bytes": 314,
-      "sha256": "e627d263b772e690e8c01d5b102d794d33035c0be8b8ebf763a7897cdd3ecda7",
-      "role": "Post-training resistance marker evidence only"
-    },
-    {
       "path": "data/reference/markers/sources.json",
-      "bytes": 1277,
-      "sha256": "ba163ea9371d1a311a7a8a46e57dd9eecba4a610ef07cc678e090f690972d4e9",
+      "bytes": 676,
+      "sha256": "fbaaf0dcd799956f33669b6630dc1e5cf030b941fa27d6ed9dadb045084aa8d4",
       "role": "Post-training resistance marker evidence only"
     },
     {
@@ -97,87 +79,9 @@
       "bytes": 5363317,
       "sha256": "30ab649038aca56fb1d308794645847672921a25bdd2c4373b95f6f9210ca0b6",
       "role": "Post-training resistance marker evidence only"
-    },
-    {
-      "path": "data/reference/response/GSE294894_RKO_oxaliplatin_KO.count.txt.gz",
-      "bytes": 954100,
-      "sha256": "b28f4bbb9ff280a0f88e8f9149e102fe153caa34b50c9cb7252d26d03942c9a7",
-      "role": "Post-training response analyses only"
-    },
-    {
-      "path": "data/reference/response/GSE294894_SW620_oxaliplatin_KO.count.txt.gz",
-      "bytes": 1136033,
-      "sha256": "8e32ee7b6acf5fb17363da5bbd0a0e58189af6e850b4bda98a3877f060a157d4",
-      "role": "Post-training response analyses only"
-    },
-    {
-      "path": "data/reference/response/hct8_or_vitro.csv",
-      "bytes": 232390,
-      "sha256": "2139944c38c0e0c0c26db72dded4733f1ef5521bf6c07b201055572854f58cc7",
-      "role": "Post-training response analyses only"
-    },
-    {
-      "path": "data/reference/response/hct8_or_vivo.csv",
-      "bytes": 304740,
-      "sha256": "e50967665db40d75eaa09c2f704a24759e5f2c3b72741e7abd017bf5a5b60534",
-      "role": "Post-training response analyses only"
-    },
-    {
-      "path": "data/reference/response/ht29_kd.csv",
-      "bytes": 265225,
-      "sha256": "c0e2fc64b0cc53a7b647bf786049e55a802d264f9d6e9babcccfe8b9c7c8d146",
-      "role": "Post-training response analyses only"
-    },
-    {
-      "path": "data/reference/response/ht29_resistance.csv",
-      "bytes": 60298,
-      "sha256": "2a28b90b1272865e1f2dc660153f678c233b05589c8d93783aedf40dd112f355",
-      "role": "Post-training response analyses only"
-    },
-    {
-      "path": "data/reference/response/hct116.csv",
-      "bytes": 1246,
-      "sha256": "6c4bdefe1eb5bef61b1288d8f23b36c5b865b2a61e7ba0d90fc0e86319820701",
-      "role": "Post-training response analyses only"
-    },
-    {
-      "path": "data/reference/response/sources.json",
-      "bytes": 11335,
-      "sha256": "7091409706f68d6a072c16cec6d4316cf170e79bb4a987ecc37bd2ca0a887432",
-      "role": "Post-training response analyses only"
-    },
-    {
-      "path": "data/reference/joint/control_detection.csv",
-      "bytes": 25970,
-      "sha256": "cfd5074be2875e4789899162d59818fe188b425d0d0473c06de7b680404c27b7",
-      "role": "Joint transcription benchmark and transfer only"
-    },
-    {
-      "path": "data/reference/joint/norman.csv",
-      "bytes": 2535338,
-      "sha256": "8b1d7ef91d8f05775deb5fed64702ba765d7d4aa126f7a95fc5367966bf862f8",
-      "role": "Joint transcription benchmark and transfer only"
-    },
-    {
-      "path": "data/reference/joint/priors.csv",
-      "bytes": 544803,
-      "sha256": "d69d89d5a19b8cbe13f4d38ea3ce675de97aec456b0d34286cf0c7719348e658",
-      "role": "Joint transcription benchmark and transfer only"
-    },
-    {
-      "path": "data/reference/joint/sources.json",
-      "bytes": 1451,
-      "sha256": "68ffd63565005af4c75c5814f10e45e5862ed6a994959fefa7730674279d641c",
-      "role": "Joint transcription benchmark and transfer only"
-    },
-    {
-      "path": "data/reference/joint/wessels.csv",
-      "bytes": 1974846,
-      "sha256": "e93fa42c0b3848da0adfd26106f384cbe4a7659329fa2b49813ed3adfc76e403",
-      "role": "Joint transcription benchmark and transfer only"
     }
   ],
   "candidate_rows": 551,
   "candidate_columns": 306,
-  "total_bytes": 34189245
+  "total_bytes": 26132859
 }

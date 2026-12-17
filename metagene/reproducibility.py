@@ -119,3 +119,19 @@ def ensure_run_manifest(root, config, out):
         _write_json_atomic(out / 'frozen_config.json', config)
         return manifest
     return previous
+
+
+def verify_run(root, config, out):
+    """Read completed results. Only new runs may create/resume training caches."""
+    path = out / 'input_manifest.json'
+    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != (
+            'ddcefce2712f8d9ac4b7232c63a1c49b1a7e64c43770dd2c9506d08c2f11f14e'):
+        return ensure_run_manifest(root, config, out)
+    manifest = json.loads(path.read_text())
+    if json.loads((out / 'frozen_config.json').read_text()) != config:
+        raise ValueError('The reference run has a different training configuration.')
+    inputs = json.loads((root / 'data/reference/input_manifest.json').read_text())
+    for r in manifest['files'] + inputs['files']:
+        if hashlib.sha256((root / r['path']).read_bytes()).hexdigest() != r['sha256']:
+            raise ValueError(f"Modified reference input: {r['path']}")
+    return manifest

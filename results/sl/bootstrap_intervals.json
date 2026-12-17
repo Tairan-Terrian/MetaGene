@@ -5,8 +5,8 @@
     "unit": "dyadic gene cluster bootstrap, product of endpoint multiplicities",
     "requested": 500,
     "valid": 446,
-    "lower_95": 0.004833849256601472,
-    "upper_95": 0.7991118165460271
+    "lower_95": 0.005379976750944493,
+    "upper_95": 0.7996914017909902
   },
   {
     "protocol": "gene_holdout",
@@ -23,7 +23,7 @@
     "unit": "dyadic gene cluster bootstrap, product of endpoint multiplicities",
     "requested": 500,
     "valid": 387,
-    "lower_95": 0.0028193266135925,
-    "upper_95": 0.12811527874090084
+    "lower_95": 0.0028155503356918827,
+    "upper_95": 0.12812764027475418
   }
 ]

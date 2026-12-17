@@ -1,4 +1,5 @@
 {
+  "release": "sl_markers_basic_2026-12-17",
   "primary": "SERPINE1",
   "secondary": "ERCC1",
   "markers": {
@@ -24,13 +25,6 @@
   "permutations": 499999,
   "permutation_seed": 101,
   "min_complete_samples": 20,
-  "min_abs_spearman": 0.30,
-  "max_bh_q_exclusive": 0.05,
-  "max_pathway_size": 50,
-  "rna_min_up_log2fc": 1.0,
-  "rna_max_padj_exclusive": 0.05,
-  "direction_cautions": {
-    "HDAC1": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5363768/",
-    "HDAC2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5363768/"
-  }
+  "min_abs_spearman": 0.3,
+  "max_bh_q_exclusive": 0.05
 }

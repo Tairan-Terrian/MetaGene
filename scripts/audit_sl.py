@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from metagene import sl
-from metagene.reproducibility import ensure_run_manifest, resolve_devices
+from metagene.reproducibility import verify_run, resolve_devices
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
         if not condition:raise AssertionError(name)
     table,genes,pairs,features,graphs,anchors=sl.load_inputs(ROOT)
     cfg=json.loads((ROOT/'configs/experiment_sl.json').read_text());meta=json.loads((ROOT/'data/sl/label_definition.json').read_text())
-    ensure_run_manifest(ROOT,cfg,out)
+    verify_run(ROOT,cfg,out)
     detail=pd.read_csv(ROOT/'data/sl/orientation_replicate_contrasts.csv');baseline=list(meta['baseline_nonessential_by_replicate'].values())
     for i,c in enumerate(baseline,1):
         check(f'replicate_{i}_control_centered_contrast',np.allclose(detail[f'dlfc_r{i}'],detail[f'raw_dlfc_r{i}']+c,equal_nan=True))
@@ -73,13 +73,10 @@ def main():
             check(f'active_{strategy}_{seed}_queries_only_training_pool',not q.row_id.duplicated().any() and set(q.row_id)<=set(part['train']))
     manifest=json.loads((out/'input_manifest.json').read_text())
     check('frozen_inputs_unchanged',all(hashlib.sha256((ROOT/r['path']).read_bytes()).hexdigest()==r['sha256'] for r in manifest['files']))
-    from screen_sl_markers import audit_markers
+    from annotate_sl_markers import audit_markers
     audit_markers(ROOT, check)
-    from screen_sl_response import audit_response
-    audit_response(ROOT, check)
-    from benchmark_sl_joint import audit_joint
-    audit_joint(ROOT, check)
-    result={'version':cfg['version'],'passed':all(x['passed'] for x in checks),'checks':checks,'count':len(checks)}
+    release=json.loads((ROOT/'configs/resistance_markers.json').read_text())['release']
+    result={'version':release,'passed':all(x['passed'] for x in checks),'checks':checks,'count':len(checks)}
     for path in [out/'integrity_audit.json',ROOT/'results/integrity_audit.json']:path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'passed':result['passed'],'checks':len(checks)}))
 

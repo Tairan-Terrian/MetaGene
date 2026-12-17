@@ -1,11 +1,6 @@
 {
   "data/reference/candidate_annotations.csv": "e53be6c3dd020632792eb29f848528f7b97fc2de057ce916ee11a43e7d2b78df",
   "data/annotations/gene_annotations.csv": "a7584a51d14a1adb91f5af17ad6f6d308fc89b7ca9fb08438797be2f9eed763e",
-  "results/drug_evidence/disease_evidence.csv": "400348f1bad69eabd47b5fb4126a5f922a42b02dfff4c977b59ba97a30a1e7e5",
-  "data/annotations/pathway_membership.csv": "76156e28d88868d0c4f9ada7069c368c6a91807d3b049fcb773e8dc536a6b563",
-  "data/annotations/pathways.csv": "d33b2b4aa43d2267d6d091a8e4b43499684138e68c8934d66f0c9ee64825c908",
-  "data/evidence/sources/BioPlex_HCT116_Network_5.5K_Dec_2019.tsv": "b37be6de6fe15e948151ab9480cfcb88a6795780cf7a4059b386b07f3c1e760d",
-  "data/evidence/sources/BioPlex_293T_Network_10K_Dec_2019.tsv": "5a98def087fc77c7bf07aac79e2553fd64ea1a27a7d0c4617870476f3f120833",
   "https://linkedomics.org/cptac-colon/Human__CPTAC_COAD__PNNL__Proteome__TMT__03_01_2017__BCM__Gene__PNNL_Tumor_TMT_UnsharedLogRatio.cct": "02d9f9ca83886cdff258ba23681423bfd3b9f7a45cdcbd7903b666612376b5ab",
   "https://cptac-pancancer-data.s3.us-west-2.amazonaws.com/data_freeze_v1.2_reorganized/COAD/COAD_proteomics_gene_abundance_log2_reference_intensity_normalized_Tumor.txt": "fa2dde5f9165acdf6320d28e01dbad24b735ede320f5fab4a6ceab6c15aa0580"
 }

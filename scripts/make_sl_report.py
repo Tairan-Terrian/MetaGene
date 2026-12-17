@@ -68,35 +68,6 @@ def figures(selected):
     axes[0].axvline(-1,color='#767676',ls='--');axes[0].set(xlabel='Predicted dLFC',ylabel='Calibrated HT29 event score',title='A  Top500 prediction and eligibility');axes[0].legend(fontsize=8)
     hist=top.chromatin_gene.value_counts().sort_values();axes[1].barh(hist.index,hist.values,color='#3775BA');axes[1].set(xlabel='Pairs in Top500',title='B  Histone-enzyme composition')
     save(fig,'05_candidates')
-    joint=pd.read_csv(ROOT/'results/joint/metrics.csv')
-    styles=[('gears_like','GEARS-like','#42949E'),('metagene','MetaGene','#0F4D92'),
-            ('scaled_sum','Scaled sum','#767676'),('affine_sum','Scaled + offset','#B64342')]
-    fig,axes=plt.subplots(1,2,figsize=(12.8,5.8),sharex=True)
-    lo=min(-12,joint.improvement_pct.min()-11)
-    hi=max(12,joint.improvement_pct.max()+12)
-    for ax,title,transfer in zip(axes,['A   Held-out pairs','B   Cross-study transfer'],[False,True]):
-        ax.vlines([0,0],[-.8,4.5],[3.5,8.5],color='#272727',lw=1.15,zorder=1)
-        ticks,labels=[],[]
-        for i,study in enumerate(['wessels','norman']):
-            sel=joint[(joint.study==study)&(joint.source.ne(study)==transfer)].set_index('model')
-            origin=sel.source.iloc[0]
-            y0=8-5*i
-            label=(origin.title()+' → ' if transfer else '')+study.title()+f"  (n = {sel.pairs.iloc[0]})"
-            ax.text(lo,y0+.85,label,weight='bold',color='#272727',fontsize=12)
-            for j,(tag,name,color) in enumerate(styles):
-                v=float(sel.loc[tag,'improvement_pct'])
-                y=y0-j
-                ticks.append(y)
-                labels.append(name)
-                ax.barh(y,v,height=.64,color=color)
-                ax.text(v+(1.1 if v>=0 else -1.1),y,f'{v:+.1f}',ha='left' if v>=0 else 'right',
-                        va='center',color='#272727',fontsize=11)
-        ax.set_yticks(ticks,labels,fontsize=11)
-        ax.set(xlim=(lo,hi),ylim=(-.8,9.6),xlabel='RMSE reduction relative to additive (%)')
-        ax.set_title(title,loc='left',weight='bold',fontsize=15,pad=8)
-        ax.spines['left'].set_visible(False)
-        ax.tick_params(axis='y',length=0,pad=6)
-    save(fig,'06_joint')
 
 
 def main():

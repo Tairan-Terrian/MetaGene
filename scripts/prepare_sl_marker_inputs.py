@@ -26,23 +26,6 @@ def main():
     ids['entrez_id'] = ids.entrez_id.astype(int)
     assert not ids.isna().any().any() and all(ids[c].is_unique for c in ids)
     ids.to_csv(OUT / 'identifiers.csv')
-    expr = read('results/drug_evidence/disease_evidence.csv', index_col='gene')
-    expr.loc[markers, [c for c in expr if c.startswith('GSE299428_')]].to_csv(OUT / 'gse299428.csv')
-    paths = read('data/annotations/pathway_membership.csv')
-    sizes = read('data/annotations/pathways.csv')
-    relevant = paths.loc[paths.gene.isin(markers), 'pathway_id']
-    paths = paths[paths.gene.isin(genes) & paths.pathway_id.isin(relevant)]
-    paths.merge(sizes, on=['pathway_id', 'pathway_name'], validate='many_to_one').sort_values(
-        ['pathway_id', 'gene']).to_csv(OUT / 'reactome.csv', index=False)
-    edges = []
-    for cell, name in [('HCT116', '5.5K'), ('293T', '10K')]:
-        network = read(f'data/evidence/sources/BioPlex_{cell}_Network_{name}_Dec_2019.tsv', sep='\t')
-        for m in markers:
-            mid = ids.loc[m, 'entrez_id']
-            for a, b in [('GeneA','GeneB'), ('GeneB','GeneA')]:
-                for partner, score in network.loc[network[a].eq(mid), [b, 'pInt']].values:
-                    edges.append([cell, m, int(partner), score])
-    pd.DataFrame(edges, columns=['cell','marker','partner_entrez','pInt']).to_csv(OUT / 'bioplex.csv', index=False)
     for spec in cfg['markers'].values():
         path = OUT / spec['matrix']
         raw = gzip.decompress(path.read_bytes()) if path.suffix == '.gz' else path.read_bytes()
@@ -52,10 +35,10 @@ def main():
     (OUT / 'sources.json').write_text(json.dumps(sources, indent=2) + '\n')
     path = ROOT / 'data/reference/input_manifest.json'
     manifest = json.loads(path.read_text())
-    manifest['version'] = json.loads((ROOT / 'configs/experiment_sl.json').read_text())['version']
-    manifest['scope'] = 'Fixed training inputs, protein markers and downstream response evidence. No fitted parameters.'
+    manifest['version'] = cfg['release']
+    manifest['scope'] = 'Fixed SL inputs and post-ranking protein annotations. No fitted parameters.'
     files = [r for r in manifest['files'] if not r['path'].startswith('data/reference/markers/')]
-    for name in ['identifiers.csv','reactome.csv','gse299428.csv','bioplex.csv','sources.json',
+    for name in ['identifiers.csv','sources.json',
                  *[s['matrix'] for s in cfg['markers'].values()]]:
         p = OUT / name
         files.append({'path': p.relative_to(ROOT).as_posix(), 'bytes': p.stat().st_size,

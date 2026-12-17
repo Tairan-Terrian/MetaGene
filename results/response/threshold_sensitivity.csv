@@ -1,4 +1,0 @@
-drug_lfc,singles_depleted,pairs,inverse_evaluable,inverse_direction,inverse_supported,oxa_evaluable,oxa_supported,oxa_baseline_review,oxa_incomplete,hct8_vitro,hct8_vivo,hct8_complete,hct8_both_contexts,both_evaluable,joint_priority
-0.25,2,550,171,20,0,96,1,442,12,181,305,90,12,30,0
-0.5,2,550,171,20,0,96,1,442,12,181,305,90,2,30,0
-1.0,0,550,171,20,0,96,0,442,12,181,305,90,0,30,0

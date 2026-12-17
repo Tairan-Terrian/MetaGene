@@ -1,177 +1,21 @@
 {
-  "schema_version": 2,
   "files": [
     {
-      "path": "configs/experiment_sl.json",
-      "sha256": "c1ba2511b7549e621a1f26f1d7c5ad15425fb78640ef6cc01a6acd683b08a947"
-    },
-    {
-      "path": "data/annotations/symbol_mapping.csv",
-      "sha256": "39be451a551c6ea72fd0fcbe34ecfc76ffa53450707860c52e44f575c71bf7cc"
-    },
-    {
-      "path": "data/evidence/external/external_pairs_model_domain.csv",
-      "sha256": "0e7ce10d002b4cea6940f2ae6477527243afa35e47aa2df6e5e083b6f014c0d8"
-    },
-    {
-      "path": "data/evidence/genes_annotation.csv",
-      "sha256": "3efee62533f97e630166cf5c7148fc7db12760f1ec14320880d050f57c6e2d83"
-    },
-    {
-      "path": "data/evidence/graphs.npz",
-      "sha256": "da1e02978b7c76d240e961aa7a00bc0460249323be4f1a879aed7e9572747897"
+      "path": "data/sl/ht29_labels.csv",
+      "sha256": "a9550e437dbf5b34e5314736c82684ec200e6558c60388ef26ef3970f97adaea"
     },
     {
       "path": "data/evidence/integrated_features.npz",
       "sha256": "7706373a5dfdded73ff4f00554569595d68627f235d9293ebc36416c6a3b0455"
     },
     {
-      "path": "data/pairs_sources/HT29_annotations.csv",
-      "sha256": "d0d657ead46a8a6d7932d653cd03cc5b98d95c3646adf1d34b0779f30e14cc51"
+      "path": "data/evidence/graphs.npz",
+      "sha256": "da1e02978b7c76d240e961aa7a00bc0460249323be4f1a879aed7e9572747897"
     },
     {
-      "path": "data/pairs_sources/HT29_gene_lfc.csv",
-      "sha256": "a6baa007c9649228ef7a4fac9058c3f7764dfa82917ca600cafc6d7c0620f199"
-    },
-    {
-      "path": "data/processed/model_genes.csv",
-      "sha256": "b85d94058c4040848314331d58d4e3babb835f458d2a291c4b477e3b125cf4af"
-    },
-    {
-      "path": "data/reference/candidate_annotations.csv",
-      "sha256": "e53be6c3dd020632792eb29f848528f7b97fc2de057ce916ee11a43e7d2b78df"
-    },
-    {
-      "path": "data/sl/ht29_labels.csv",
-      "sha256": "a9550e437dbf5b34e5314736c82684ec200e6558c60388ef26ef3970f97adaea"
-    },
-    {
-      "path": "metagene/__init__.py",
-      "sha256": "977e7fa50da32aebff8fd16a5392211280e688914a0291fa06d2831746d8f58d"
-    },
-    {
-      "path": "metagene/models.py",
-      "sha256": "9e9ebe0005b6edf921d0b96aa2ab634315d64b6ad10eb6d166875cdf2b8b8772"
-    },
-    {
-      "path": "metagene/reproducibility.py",
-      "sha256": "a6351c458e20ee2dfe26c2c90c78c57225b79e07b4e19556bb78998bd0a7bcbc"
-    },
-    {
-      "path": "metagene/residual_models.py",
-      "sha256": "cc076f66105ca8763bcabc2cfc480cbe85010a301d64a21e5b8968e2ad4d8691"
-    },
-    {
-      "path": "metagene/sl.py",
-      "sha256": "864934dfafeab810f90021c145e092eb14515b78bf570cffab01e0fd77678d77"
-    },
-    {
-      "path": "metagene/training.py",
-      "sha256": "09dc462b195397e534850b508dbfe97a4f6320e06b8ee32a8d5a3b24ca27e141"
-    },
-    {
-      "path": "scripts/analyze_sl.py",
-      "sha256": "c8e1b1f69a9bb326c2cff71b8295182872a1aae045df53275af7ef7d62a1a30e"
-    },
-    {
-      "path": "scripts/audit_sl.py",
-      "sha256": "089d9a0acfff2b381023cd8bca85355cd4a515d4099c5ef74c0bc23ede7d1372"
-    },
-    {
-      "path": "scripts/deliver_sl.py",
-      "sha256": "a91af5543ae48a7ae83ab4da06342bd2a6bc7b1485f4beae7030ff8206956dfe"
-    },
-    {
-      "path": "scripts/prepare_sl_labels.py",
-      "sha256": "807439281e54b4a8504c29dee7c8fff39113b2cadcfd0191c7fb059882ed6884"
-    },
-    {
-      "path": "scripts/run_pipeline.py",
-      "sha256": "c84bc27416374b6514a5ac1c2fe7642859d190e4551dff5769ecc43c6e7607ab"
-    },
-    {
-      "path": "scripts/run_sl_experiments.py",
-      "sha256": "8033f13ba1d010a2f5fe04b16faa529bc5f571f442250dfb8b2bbdff746a5a71"
+      "path": "configs/experiment_sl.json",
+      "sha256": "cc85d0b19436ab3646dee62257cfb212bf3dc47b73e99d406d6cdd9b8ccf8b64"
     }
   ],
-  "config": {
-    "version": "sl_joint_2026-12-17",
-    "objective": "Rank unmeasured metabolic enzyme x direct histone enzyme pairs by negative synergistic fitness signal, with explicit single-gene eligibility and resistance evidence",
-    "frozen_before_fitting": true,
-    "primary_event": "HT29 control-centered replicate-matched dLFC < -1",
-    "minimum_replicates": 2,
-    "sources": "HT29 knockout only for the primary event; CRISPRi and CRISPRa scales are not assigned the same -1 threshold",
-    "models": [
-      "linear",
-      "xgb",
-      "graphless",
-      "string",
-      "multigraph",
-      "regression_only"
-    ],
-    "protocols": [
-      "pair_holdout",
-      "gene_holdout",
-      "anchor_holdout"
-    ],
-    "seeds": [
-      101,
-      211,
-      307,
-      419,
-      503
-    ],
-    "secondary_seeds": [
-      101,
-      211,
-      307
-    ],
-    "partition_seed": 101,
-    "fractions": {
-      "validation": 0.15,
-      "calibration": 0.1,
-      "test": 0.15
-    },
-    "max_epochs": 120,
-    "patience": 18,
-    "hidden_dim": 96,
-    "dropout": 0.15,
-    "batch_size": 2048,
-    "learning_rate": 0.001,
-    "weight_decay": 0.0001,
-    "regression_weight": 0.25,
-    "ranking_weight": 0.25,
-    "loss": "Mean weighted BCE for dLFC < -1 and auxiliary dLFC < -0.75 heads, plus 0.25 standardized dLFC smooth-L1 and 0.25 positive-negative pairwise logistic ranking loss; sqrt negative/positive class weight capped at 20",
-    "xgb_early_stopping": "Validation aucpr for classifier; RMSE for auxiliary regressor",
-    "selection": "Maximum mean pair-holdout validation average precision across 5 seeds; choose best GNN and report unrestricted best model separately",
-    "early_stopping": "Validation average precision; regression_only uses validation RMSE",
-    "calibration": "Platt logistic calibration of seed-ensemble logits on untouched calibration set; probability refers to the HT29 screening event, not resistant-cell SL",
-    "final_fit": "Refit selected GNN with train+test only after fixed-test evaluation; retain validation and calibration; report benchmark ensemble performance separately",
-    "active_learning": {
-      "rounds": 12,
-      "initial_fraction": 0.05,
-      "query_fraction": 0.02,
-      "strategies": [
-        "random",
-        "probability",
-        "uncertainty",
-        "upper_confidence"
-      ],
-      "seeds": [
-        101,
-        211,
-        307
-      ],
-      "mc_passes": 12
-    },
-    "candidate_policy": {
-      "top500_size": 500,
-      "strong_single_cutoff": -0.5,
-      "maximum_pairs_per_gene": 3,
-      "ranking": "Single-effect compatibility tier, calibrated synergy probability descending, predicted dLFC ascending, canonical pair key",
-      "absolute_joint_fitness_gate": false
-    },
-    "data_reuse": "Existing public data and prior test results were already examined; this is a revised internal experiment, not a new blinded external validation"
-  },
-  "started_unix": 1797500932.288443
+  "started_unix": 1793862232.7600522
 }

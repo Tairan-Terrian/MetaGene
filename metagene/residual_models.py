@@ -42,7 +42,7 @@ class GatedGeneEncoder(nn.Module):
         h = h0 + self.self_branch(h0)
         for name in self.graph_names:
             with torch.autocast(device_type=h0.device.type, enabled=False):
-                neighbors = torch.mm(graphs[name], h0.float())
+                neighbors = torch.sparse.mm(graphs[name], h0.float())
             message = F.gelu(self.graph_projections[name](neighbors))
             message = F.dropout(message, self.dropout, self.training)
             h = h + self.gate_logits[name].sigmoid() * message

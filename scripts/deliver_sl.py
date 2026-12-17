@@ -9,7 +9,7 @@ import pandas as pd
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from metagene import sl
-from metagene.reproducibility import candidate_annotations_path, ensure_run_manifest
+from metagene.reproducibility import candidate_annotations_path, verify_run
 
 METABOLIC={
  'ADK':'催化腺苷磷酸化，参与嘌呤补救','ADPRM':'水解ADP核糖等焦磷酸底物，参与核苷酸代谢',
@@ -91,7 +91,7 @@ def candidate_ensemble(root,model,seeds):
 def main():
     out=ROOT/'results/sl';cand=out/'candidates';cand.mkdir(parents=True,exist_ok=True)
     cfg=json.loads((ROOT/'configs/experiment_sl.json').read_text());selection=json.loads((out/'model_selection.json').read_text());model=selection['selected_gnn']
-    ensure_run_manifest(ROOT,cfg,out)
+    verify_run(ROOT,cfg,out)
     old=pd.read_csv(candidate_annotations_path(ROOT))
     static=['gene_a','gene_b','pair_key','metabolic_gene','chromatin_gene','anchor_gene_count','design_scope','target_resistance_association_count','HCT116_resistance_expression_association','SW480_resistance_expression_association','external_measurement_count','external_hit_count','external_pair_state','external_source_dois']
     static += [c for c in old if c.startswith(('gene_a_','gene_b_')) and not c.endswith('strong_single')]
@@ -165,9 +165,7 @@ def main():
     from write_sl_documents import render_candidate_cards
     (cand/'candidate_evidence_cards.md').write_text(render_candidate_cards(top30.to_dict('records')))
     handoff=out/'handoff';handoff.mkdir(exist_ok=True)
-    feedback=['record_id','pair_key','gene_a','gene_b','cell_model','parental_or_resistant','drug_condition_label','replicate_id','lfc_single_a','lfc_single_b','lfc_double','lfc_control','effect_scale','control_normalization','quality_pass','source_file','measured_at',
-              'matched_reference_id','perturbation','protein_marker','protein_assay','sample_compartment',
-              'protein_value','protein_unit','protein_normalization','response_metric','response_value','response_unit']
+    feedback=['record_id','pair_key','gene_a','gene_b','cell_model','parental_or_resistant','drug_condition_label','replicate_id','lfc_single_a','lfc_single_b','lfc_double','lfc_control','effect_scale','control_normalization','quality_pass','source_file','measured_at']
     pd.DataFrame(columns=feedback).to_csv(handoff/'measured_feedback_template.csv',index=False)
     top[['top500_rank','pair_key','metabolic_gene','chromatin_gene','synergy_probability','pred_dlfc','evidence_level']].to_csv(handoff/'500_pair_targets.csv',index=False)
     slots=[]

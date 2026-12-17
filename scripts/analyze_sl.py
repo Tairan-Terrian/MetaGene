@@ -8,7 +8,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score,roc_auc_score
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from metagene import sl
-from metagene.reproducibility import ensure_run_manifest, resolve_devices
+from metagene.reproducibility import verify_run, resolve_devices
 
 
 def main():
@@ -19,7 +19,7 @@ def main():
     if args.device and args.devices:parser.error('Choose --device or --devices, not both.')
     device=resolve_devices(args.devices or ([args.device] if args.device else None))[0]
     out=ROOT/'results/sl';cfg=json.loads((ROOT/'configs/experiment_sl.json').read_text());selection=json.loads((out/'model_selection.json').read_text());selected=selection['selected_gnn']
-    ensure_run_manifest(ROOT,cfg,out)
+    verify_run(ROOT,cfg,out)
     table,genes,pairs,features,graphs,anchors=sl.load_inputs(ROOT)
     meta=json.loads((ROOT/'data/sl/label_definition.json').read_text())
     control=np.array(list(meta['baseline_nonessential_by_replicate'].values()));nt=np.array(list(meta['baseline_nontarget_sensitivity'].values()))

@@ -1,5 +1,5 @@
 {
-  "version": "sl_joint_2026-12-17",
+  "version": "sl_v2_2026-11-05",
   "objective": "Rank unmeasured metabolic enzyme x direct histone enzyme pairs by negative synergistic fitness signal, with explicit single-gene eligibility and resistance evidence",
   "frozen_before_fitting": true,
   "primary_event": "HT29 control-centered replicate-matched dLFC < -1",

@@ -1,5 +1,5 @@
 {
-  "version": "sl_joint_2026-12-17",
+  "version": "sl_markers_basic_2026-12-17",
   "passed": true,
   "checks": [
     {
@@ -415,189 +415,57 @@
       "passed": true
     },
     {
-      "check": "marker_input_identity",
+      "check": "unique_gene_marker_tests",
       "passed": true
     },
     {
-      "check": "marker_all_pairs_and_predictions_unchanged",
+      "check": "no_small_sample_calls",
       "passed": true
     },
     {
-      "check": "marker_reference_membership",
+      "check": "marker_bh_and_status",
       "passed": true
     },
     {
-      "check": "marker_all_gene_tests",
+      "check": "annotations_core_candidates",
       "passed": true
     },
     {
-      "check": "marker_no_imputed_tests",
+      "check": "annotations_top500",
       "passed": true
     },
     {
-      "check": "marker_bh_family",
+      "check": "annotations_top30",
       "passed": true
     },
     {
-      "check": "marker_protein_thresholds",
+      "check": "annotations_priority8",
       "passed": true
     },
     {
-      "check": "marker_rna_context_separate",
+      "check": "annotations_single_compatible_candidates",
       "passed": true
     },
     {
-      "check": "SERPINE1_arm_membership",
+      "check": "annotations_single_evidence_missing_candidates",
       "passed": true
     },
     {
-      "check": "ERCC1_arm_membership",
+      "check": "annotations_strong_single_synergy_extension",
       "passed": true
     },
     {
-      "check": "marker_strict_shortlist",
+      "check": "annotations_first_round_representatives",
       "passed": true
     },
     {
-      "check": "marker_review_separate",
+      "check": "annotations_500_pair_targets",
       "passed": true
     },
     {
-      "check": "marker_shortlist_complete_rows",
-      "passed": true
-    },
-    {
-      "check": "marker_summary_consistency",
-      "passed": true
-    },
-    {
-      "check": "marker_no_invented_response",
-      "passed": true
-    },
-    {
-      "check": "response_inputs_and_code",
-      "passed": true
-    },
-    {
-      "check": "response_gene_coverage",
-      "passed": true
-    },
-    {
-      "check": "exclude_targets_markers_from_signature",
-      "passed": true
-    },
-    {
-      "check": "response_order_preserved",
-      "passed": true
-    },
-    {
-      "check": "no_pair_measurements_imputed",
-      "passed": true
-    },
-    {
-      "check": "no_inverse_proxy_with_missing_arm",
-      "passed": true
-    },
-    {
-      "check": "drug_growth_confound_excluded",
-      "passed": true
-    },
-    {
-      "check": "truncated_hct8_tables_not_zero_filled",
-      "passed": true
-    },
-    {
-      "check": "drug_direction_reference",
-      "passed": true
-    },
-    {
-      "check": "response_summary_matches_rows",
-      "passed": true
-    },
-    {
-      "check": "response_proxy_values_and_gates",
-      "passed": true
-    },
-    {
-      "check": "response_marker_review_matches",
-      "passed": true
-    },
-    {
-      "check": "joint_inputs_and_config",
-      "passed": true
-    },
-    {
-      "check": "joint_panel_control_detection",
-      "passed": true
-    },
-    {
-      "check": "joint_order_symmetry",
-      "passed": true
-    },
-    {
-      "check": "joint_checkpoint_count",
-      "passed": true
-    },
-    {
-      "check": "joint_checkpoint_selection",
-      "passed": true
-    },
-    {
-      "check": "joint_preserve_all_candidates",
-      "passed": true
-    },
-    {
-      "check": "joint_preserve_marker_order",
-      "passed": true
-    },
-    {
-      "check": "joint_no_drug_label",
-      "passed": true
-    },
-    {
-      "check": "joint_missing_arm_not_imputed",
-      "passed": true
-    },
-    {
-      "check": "joint_panel_alignment",
-      "passed": true
-    },
-    {
-      "check": "joint_ht29_sum",
-      "passed": true
-    },
-    {
-      "check": "joint_recompute_ht29_directions",
-      "passed": true
-    },
-    {
-      "check": "wessels_real_doubles",
-      "passed": true
-    },
-    {
-      "check": "wessels_disjoint_splits",
-      "passed": true
-    },
-    {
-      "check": "wessels_recompute_all_errors",
-      "passed": true
-    },
-    {
-      "check": "norman_real_doubles",
-      "passed": true
-    },
-    {
-      "check": "norman_disjoint_splits",
-      "passed": true
-    },
-    {
-      "check": "norman_recompute_all_errors",
-      "passed": true
-    },
-    {
-      "check": "joint_no_direct_target_readouts",
+      "check": "annotated_handoff_order",
       "passed": true
     }
   ],
-  "count": 149
+  "count": 116
 }

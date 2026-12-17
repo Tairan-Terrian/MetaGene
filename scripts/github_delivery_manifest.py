@@ -29,7 +29,7 @@ def main():
     payload = {
         'delivery_type': 'Complete GitHub project with Git LFS',
         'repository': REPOSITORY,
-        'version': json.loads((ROOT / 'configs/experiment_sl.json').read_text())['version'],
+        'version': json.loads((ROOT / 'configs/resistance_markers.json').read_text())['release'],
         'file_count': len(records),
         'total_uncompressed_bytes': sum(row['bytes'] for row in records),
         'scope': 'Implementation code, configuration, original data snapshots, processed inputs, model weights, per-run outputs, reports, figures, candidate tables and provenance. Environments, caches, and new local reproduction runs are excluded by .gitignore.',
