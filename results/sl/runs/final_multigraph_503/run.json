@@ -2,7 +2,7 @@
   "model": "multigraph",
   "seed": 503,
   "best_epoch": 4,
-  "elapsed_seconds": 3.0226468862965703,
+  "elapsed_seconds": 4.233748064376414,
   "n_train": 11140,
   "n_calibration": 1485
 }

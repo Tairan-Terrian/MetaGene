@@ -8,7 +8,7 @@
 
 ## 本次交付
 
-版本：sl_response_2026-12-17。[Top500](../results/candidates/top500.csv)中500/500对预测dLFC<0，范围-0.686至-0.413，即模型预测双干预产生低于单基因加性预期的适应性变化。每对提供分数、单基因条件、背景证据、功能来源及生物学解释。
+版本：sl_joint_2026-12-17。[Top500](../results/candidates/top500.csv)中500/500对预测dLFC<0，范围-0.686至-0.413，即模型预测双干预产生低于单基因加性预期的适应性变化。每对提供分数、单基因条件、背景证据、功能来源及生物学解释。
 
 首批讨论使用[Top30](../results/candidates/top30.csv)、[逐对证据卡](../results/candidates/candidate_evidence_cards.md)与[3对代表组合](../results/handoff/first_round_representatives.csv)：UCK2 × KAT7、PKM × HDAC1、HK2 × KDM3B。
 
@@ -25,6 +25,12 @@ Top500中有**62对**至少一侧的蛋白丰度与标志物相关。其中49对
 [短名单复核](../results/response/marker_review.csv)保留标志物顺序。[全部配对](../results/response/pair_proxies.csv)按原交付顺序列出。inverse_proxy 取两侧在两项 HT29 研究中四个负相关值的最小值。oxa_proxy 取两侧在三个给药条件下校正 log₂ 比值取负后的最小值。hct8_or_proxy 单列耐药背景负向筛选证据，缺项留空。三列均是单基因证据的保守汇总。
 
 oxa_status 为 baseline_review 时，至少一个单敲在无药条件已明显耗竭。incomplete 表示覆盖不足，discordant 表示条件间方向冲突，both_depleted 表示两侧单独给药筛选均符合耗竭标准。joint_priority 仅标注符合全部条件的配对。未通过时先查原因，缺测不代表无效。pair_outcome 标为 unmeasured 表示尚无双基因药敏结果。详见[实验汇报](../results/MetaGene实验汇报.md)。
+
+## 联合表达预测
+
+两项公开研究共提供 289 对实测双基因转录谱。两种图模型与线性加和比较，在同研究内的 4 项比较中有 4 项误差下降，跨研究的 4 项比较中有 2 项下降。本项目 550 对中有 171 对具备两个靶点的 HT29 单基因敲低数据。其中 21 对在三种模型和两份耐药参照下都呈反向趋势，0 对在所有比较中达到 0.10 的探索阈值，0 对同时满足方向一致且优于较强单基因。**模型预测的是表达变化，无法判定双基因干预能否恢复奥沙利铂药敏。**
+
+[联合预测表](../results/joint/ht29_pairs.csv)保留原交付顺序。[标志物复核表](../results/joint/marker_review.csv)按标志物名次排列。joint_covered 表示两个靶点均有 HT29 干预表达谱。各模型的 min 列取负相关分数中的最小值。all_directions 要求全部分数为正，direction_and_gain 还要求在每项比较中超过两个单基因。single_evidence_priority 沿用单基因证据的原判定，drug_reversal 标为 unmeasured。组合给药效应未实测。
 
 ## 字段与选择顺序
 

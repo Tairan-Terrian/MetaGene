@@ -1,5 +1,5 @@
 {
-  "version": "sl_response_2026-12-17",
+  "version": "sl_joint_2026-12-17",
   "passed": true,
   "checks": [
     {
@@ -521,7 +521,83 @@
     {
       "check": "response_marker_review_matches",
       "passed": true
+    },
+    {
+      "check": "joint_inputs_and_config",
+      "passed": true
+    },
+    {
+      "check": "joint_panel_control_detection",
+      "passed": true
+    },
+    {
+      "check": "joint_order_symmetry",
+      "passed": true
+    },
+    {
+      "check": "joint_checkpoint_count",
+      "passed": true
+    },
+    {
+      "check": "joint_checkpoint_selection",
+      "passed": true
+    },
+    {
+      "check": "joint_preserve_all_candidates",
+      "passed": true
+    },
+    {
+      "check": "joint_preserve_marker_order",
+      "passed": true
+    },
+    {
+      "check": "joint_no_drug_label",
+      "passed": true
+    },
+    {
+      "check": "joint_missing_arm_not_imputed",
+      "passed": true
+    },
+    {
+      "check": "joint_panel_alignment",
+      "passed": true
+    },
+    {
+      "check": "joint_ht29_sum",
+      "passed": true
+    },
+    {
+      "check": "joint_recompute_ht29_directions",
+      "passed": true
+    },
+    {
+      "check": "wessels_real_doubles",
+      "passed": true
+    },
+    {
+      "check": "wessels_disjoint_splits",
+      "passed": true
+    },
+    {
+      "check": "wessels_recompute_all_errors",
+      "passed": true
+    },
+    {
+      "check": "norman_real_doubles",
+      "passed": true
+    },
+    {
+      "check": "norman_disjoint_splits",
+      "passed": true
+    },
+    {
+      "check": "norman_recompute_all_errors",
+      "passed": true
+    },
+    {
+      "check": "joint_no_direct_target_readouts",
+      "passed": true
     }
   ],
-  "count": 130
+  "count": 149
 }

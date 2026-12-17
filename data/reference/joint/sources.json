@@ -1,0 +1,33 @@
+{
+  "norman": {
+    "source": "https://zenodo.org/records/13350497/files/NormanWeissman2019_filtered.h5ad",
+    "md5": "c870e6967d91c017d9da827bab183cd6",
+    "sha256": "efde6f5301fe256725dce1d980f37bd96a13481a9a16135515897368e631affc",
+    "cells": 111445,
+    "controls": 11855,
+    "singles": 105,
+    "pairs": 131,
+    "conditions_before_filter": 237
+  },
+  "wessels": {
+    "source": "https://zenodo.org/records/13350497/files/WesselsSatija2023.h5ad",
+    "md5": "6897bfdcda928a678208fecf4eeb282e",
+    "sha256": "5da0485aed81b23bda57b4a7b4510a394682d54911416db89b4846ff6dd34732",
+    "cells": 30707,
+    "controls": 424,
+    "singles": 28,
+    "pairs": 158,
+    "conditions_before_filter": 187
+  },
+  "priors": {
+    "data/annotations/pathway_membership.csv": "76156e28d88868d0c4f9ada7069c368c6a91807d3b049fcb773e8dc536a6b563",
+    "data/annotations/symbol_mapping.csv": "39be451a551c6ea72fd0fcbe34ecfc76ffa53450707860c52e44f575c71bf7cc",
+    "data/evidence/sources/BioPlex_293T_Network_10K_Dec_2019.tsv": "5a98def087fc77c7bf07aac79e2553fd64ea1a27a7d0c4617870476f3f120833",
+    "data/evidence/sources/BioPlex_HCT116_Network_5.5K_Dec_2019.tsv": "b37be6de6fe15e948151ab9480cfcb88a6795780cf7a4059b386b07f3c1e760d"
+  },
+  "go_url": "https://current.geneontology.org/annotations/goa_human.gaf.gz",
+  "go_sha256": "db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30",
+  "panel": 810,
+  "min_cells": 15,
+  "min_control_detection": 0.01
+}

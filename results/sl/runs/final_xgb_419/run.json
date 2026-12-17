@@ -2,7 +2,7 @@
   "model": "xgb",
   "seed": 419,
   "best_epoch": 23,
-  "elapsed_seconds": 27.49571788031608,
+  "elapsed_seconds": 61.67189691774547,
   "n_train": 11140,
   "n_calibration": 1485
 }

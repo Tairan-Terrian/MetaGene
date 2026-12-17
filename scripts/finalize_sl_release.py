@@ -19,6 +19,9 @@ def main():
     cfg = json.loads((ROOT/'configs/experiment_sl.json').read_text())
     selection = json.loads((out/'model_selection.json').read_text())
     counts, count_source = collect_fit_counts(out, cfg, selection)
+    joint = json.loads((ROOT/'results/joint/summary.json').read_text())
+    counts['joint_graph'] = joint['fits']
+    count_source += ' plus joint training records and checkpoint state dictionaries'
     total_fits = sum(counts.values())
     runtime = {'version':review['version'], 'completed_utc':datetime.now(timezone.utc).isoformat(),
                'python':sys.version, 'platform':platform.platform(), 'numpy':np.__version__,
@@ -43,6 +46,7 @@ def main():
     marker = json.loads((ROOT/'results/markers/summary.json').read_text())
     response = json.loads((ROOT/'results/response/summary.json').read_text())['all']
     rows = [
+      ('双基因转录谱','三模型同研究内留出和双向跨研究测试','已评价',f"{joint['fits']}次图模型拟合，HT29有{joint['ht29']['covered']}对可外推",'results/joint/metrics.csv','无本项目实测双基因药物反应'),
       ('耐药表型逆转','HT29 两项耐药研究和单基因敲低','探索性预测',f"{response['inverse_evaluable']} 对可评价，{response['inverse_supported']} 对达标",'results/response/pair_proxies.csv','无耐药株双基因干预后转录读数'),
       ('奥沙利铂增敏','单敲给药相对同期对照及 HCT8-OR 复核','探索性预测',f"{response['oxa_evaluable']} 对可评价，{response['oxa_supported']} 对两侧均耗竭",'results/response/gene_evidence.csv','未测双敲效应或剂量反应'),
       ('耐药标志物','PAI-1 与 ERCC1 蛋白丰度关联','已筛选',f"Top500中{marker['top500']['associated']}对有关联，{marker['shortlist']['total']}对入围",'results/markers/marker_shortlist.csv','肿瘤标本共丰度，干预后蛋白及药敏待测'),
@@ -62,7 +66,8 @@ def main():
       ('交接','真实结果回传接口','已交付模板','包含单A/单B/双干预/对照及背景、重复、质控','results/handoff/measured_feedback_template.csv','合作方结果回传')]
     pd.DataFrame(rows, columns=['module','item','status','result','artifact','limitation']).to_csv(ROOT/'results/data_requirements_audit.csv', index=False)
     files = sorted([*ROOT.joinpath('metagene').glob('*.py'), *ROOT.joinpath('scripts').glob('*sl*.py'),
-                    ROOT/'configs/experiment_sl.json', ROOT/'configs/resistance_markers.json', ROOT/'configs/response.json',
+                    ROOT/'configs/experiment_sl.json', ROOT/'configs/resistance_markers.json', ROOT/'configs/response.json', ROOT/'configs/joint.json',
+                    *ROOT.joinpath('results/joint').glob('*.*'),
                     *ROOT.joinpath('results/response').glob('*.*'), *ROOT.joinpath('tests').glob('test*.py'),
                     ROOT/'scripts/run_pipeline.py', ROOT/'scripts/reproduce.py', ROOT/'data/reference/input_manifest.json',
                     *ROOT.joinpath('results/markers').glob('*.*'), ROOT/'results/MetaGene实验汇报.md', ROOT/'README.md', *ROOT.joinpath('docs').glob('*.md')])

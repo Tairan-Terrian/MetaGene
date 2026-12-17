@@ -1,10 +1,10 @@
 # 数据来源与固定输入
 
-MetaGene将数据分为三层：**公开研究与数据库来源 → 固定的处理后输入 → 从头训练与结果生成**。当前`sl_response_2026-12-17`的默认复现从第二层开始：仓库提供本版所用的小型输入快照，重新构建标签、划分数据、训练模型并生成评价、候选、蛋白关联、转录逆转和给药筛选结果。无需预训练权重、原计算服务器或重新下载大型公共数据库。运行步骤见[复现说明](REPRODUCIBILITY.md)。
+MetaGene将数据分为三层：**公开研究与数据库来源 → 固定的处理后输入 → 从头训练与结果生成**。当前`sl_joint_2026-12-17`的默认复现从第二层开始：仓库提供本版所用的小型输入快照，重新构建标签、划分数据、训练模型并生成评价、候选、蛋白关联、转录逆转、给药筛选和联合转录预测结果。无需预训练权重、原计算服务器或重新下载大型公共数据库。运行步骤见[复现说明](REPRODUCIBILITY.md)。
 
-## 1. 随仓库提供的24个固定输入
+## 1. 随仓库提供的29个固定输入
 
-以下文件共同固定基因范围、特征行顺序、网络、标签来源及候选证据。前9项用于建模及候选交付，随后7项用于标志物分析，最后8项用于转录逆转与给药筛选。文件大小和SHA256见[输入清单](../data/reference/input_manifest.json)，实验参数另见[冻结配置](../configs/experiment_sl.json)。
+以下文件共同固定基因范围、特征行顺序、网络、标签来源及候选证据。前9项用于建模及候选交付，随后7项用于标志物分析，再有8项用于转录逆转与给药筛选，最后5项用于联合转录预测。文件大小和SHA256见[输入清单](../data/reference/input_manifest.json)，实验参数另见[冻结配置](../configs/experiment_sl.json)。
 
 | 文件 | 数据角色与用途 |
 |---|---|
@@ -32,8 +32,13 @@ MetaGene将数据分为三层：**公开研究与数据库来源 → 固定的�
 | [hct8_or_vivo.csv](../data/reference/response/hct8_or_vivo.csv) | [同文表 S2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10477855/)，HCT8-OR 体内负向筛选。两表均不把未列基因当作零分，不引入临床样本表 |
 | [hct116.csv](../data/reference/response/hct116.csv) | [GSE254136](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254136) 中目标基因的单敲给药效果，仅作描述 |
 | [response/sources.json](../data/reference/response/sources.json) | 来源文件校验值、iLINCS 共识谱编号和 [GSE92742](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742) 签名编号 |
+| [wessels.csv](../data/reference/joint/wessels.csv) | THP-1 Cas13d 抑制，Wessels 等，[GSE213957](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213957)，按条件聚合表达均值 |
+| [norman.csv](../data/reference/joint/norman.csv) | K562 CRISPRa 激活，Norman 等，[GSE133344](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133344)，按条件聚合表达均值 |
+| [control_detection.csv](../data/reference/joint/control_detection.csv) | 810 个共同读出在两项研究的对照细胞中的检出率 |
+| [priors.csv](../data/reference/joint/priors.csv) | 人类 GO 注释、Reactome 通路和 BioPlex 互作邻域的目标基因相似性 |
+| [joint/sources.json](../data/reference/joint/sources.json) | scPerturb 文件来源、原始校验值、筛选参数、保留数量与功能网络来源哈希 |
 
-两张蛋白组表的样本重叠，逐标志物分析，不合并为独立队列。采用第一张表的PAI-1数据是因为其定量覆盖更高，ERCC1仅在第二张表中有记录。来源URL、原始SHA256和分析阈值见[配置](../configs/resistance_markers.json)。完整仓库可用 `python scripts/prepare_sl_marker_inputs.py` 从这两张矩阵和上游注释重新提取上下文并更新固定输入清单，默认训练直接读取已校验的24项输入。
+两张蛋白组表的样本重叠，逐标志物分析，不合并为独立队列。采用第一张表的PAI-1数据是因为其定量覆盖更高，ERCC1仅在第二张表中有记录。来源URL、原始SHA256和分析阈值见[配置](../configs/resistance_markers.json)。完整仓库可用 `python scripts/prepare_sl_marker_inputs.py` 从这两张矩阵和上游注释重新提取上下文并更新固定输入清单，默认训练直接读取已校验的29项输入。
 
 `data/sl/ht29_labels.csv`由前两份HT29来源表结合符号映射重新生成；它是本次运行的产物。`integrated_features.npz`和`graphs.npz`是数据表示，模型参数则在每次训练中重新拟合。
 
@@ -58,7 +63,7 @@ HT29来源为[COLO1组合筛选研究（DOI：10.1038/s41467-025-67256-9）](htt
 | 耐药表达及单基因药物筛选 | 候选背景证据与功能讨论 | GSE76092、GSE299428、GSE289766、GSE42387、GSE254136；[耐药分析来源](../results/disease/source_manifest.json)与[表达效应整理记录](../results/drug_evidence/source_manifest.json) |
 | In4mer与Dede | 独立配对评价 | 论文DOI：[10.1038/s41467-024-47795-3](https://doi.org/10.1038/s41467-024-47795-3)、[10.1186/s13059-020-02173-2](https://doi.org/10.1186/s13059-020-02173-2)；[外部来源清单](../data/evidence/external/source_manifest.json)记录Figshare文件44435639、44435633及各来源的命中定义 |
 
-DepMap、TCGA、单细胞、通量、组蛋白峰、hg19参考注释及STRING的25份获取记录集中在[公共输入获取清单](../data/evidence/requested_sources/acquisition_manifest.json)，包含文件名、URL、字节数、SHA256和获取时间。该清单用于追溯特征来源；默认复现读取24个固定输入。
+DepMap、TCGA、单细胞、通量、组蛋白峰、hg19参考注释及STRING的25份获取记录集中在[公共输入获取清单](../data/evidence/requested_sources/acquisition_manifest.json)，包含文件名、URL、字节数、SHA256和获取时间。该清单用于追溯特征来源；默认复现读取29个固定输入。
 
 ## 4. 人工审定与版本选择
 
@@ -87,6 +92,7 @@ DepMap、TCGA、单细胞、通量、组蛋白峰、hg19参考注释及STRING的
 | `prepare_external.py` | 独立In4mer／Dede组合评价数据 |
 | `fetch_sl_signatures.py`、`prepare_sl_response_inputs.py` | 可选的来源提取和校验。默认复现直接使用固定表 |
 | `screen_sl_response.py`、`oxa_sl_evidence.py` | 单靶点转录逆转、用药效应及组合证据完整性分析 |
+| `prepare_sl_joint.py`、`benchmark_sl_joint.py`、`joint_sl_models.py` | 聚合公开双基因转录数据，训练并验证联合表达预测，向 HT29 外推 |
 | `prepare_sl_marker_inputs.py`、`screen_sl_markers.py` | 提取两种标志物的来源证据，计算蛋白丰度关联及分层短名单 |
 | `prepare_sl_labels.py` | 从固定HT29来源表重建本版dLFC标签 |
 
@@ -115,3 +121,26 @@ python scripts/reproduce.py --check-only
 ```
 
 iLINCS 的动态查询可能随数据库版本改变，保留固定快照及校验值可避免这种变动影响同版复现。GSE76092 和 GSE42387 采用仓库中的上游结果，给药与无药的直接对照取自 GSE294894。GSE76092 两细胞状态的给药剂量不同，未用于估计增敏。详见[阈值配置](../configs/response.json)与[实验报告](../results/MetaGene实验汇报.md)。
+
+## 重建双基因转录谱和功能图
+
+本版固定表按 [scPerturb v1.4](https://doi.org/10.5281/zenodo.13350497) 数据集和干预标签聚合。两份 H5AD 合计约 918 MB，默认复现无需下载。原始计数按细胞文库归一化，以 log1p 后的条件均值与对照作差。无序靶点对合并后要求单、双扰动均至少 15 个细胞。排除项目基因、两个标志物和任一来源的干预靶点，要求两份对照各至少 1% 检出。保留的读出无须在测试组合中表现差异。
+
+功能先验按 [Gene Ontology 人类注释](https://geneontology.org/docs/download-go-annotations/)的生物过程和分子功能正向注释、Reactome 成员和 BioPlex 相互作用伙伴分别计算 Jaccard 相似度，BioPlex 直接互作取 1。所用 GOA 文件的 GOC 生成日期为 2026-05-21。[固定清单](../data/reference/joint/sources.json)记录原文件 SHA256。公开的 current 链接可能随版本变化，重建时请比较哈希。默认训练使用仓库内冻结的相似表。来源研究和目标背景的基因图均按自身已知单基因谱构建，双扰动真值不会用于建图。
+
+以下为选做的上游重建步骤，会覆盖联合转录输入及固定输入清单。请在完整副本中执行。
+
+```bash
+set -euo pipefail
+python -m pip install anndata==0.11.4
+src=reproductions/joint_sources
+mkdir -p "$src"
+for f in WesselsSatija2023.h5ad NormanWeissman2019_filtered.h5ad; do
+  curl -fsSL "https://zenodo.org/records/13350497/files/$f?download=1" -o "$src/$f"
+done
+curl -fsSL https://current.geneontology.org/annotations/goa_human.gaf.gz -o "$src/goa_human.gaf.gz"
+python scripts/prepare_sl_joint.py "$src"
+python scripts/reproduce.py --check-only
+```
+
+参考方法见 [GEARS](https://www.nature.com/articles/s41587-023-01905-6)、[加和基准研究](https://www.nature.com/articles/s41592-025-02772-6)及[校正和评价研究](https://www.nature.com/articles/s41587-026-03307-w)。项目内 GEARS 类网络为简化实现，读出面板、划分和指标与论文有差异，数值不能直接横向排名。

@@ -3,7 +3,7 @@
   "files": [
     {
       "path": "configs/experiment_sl.json",
-      "sha256": "fed4bd28fa28596e36ac8e61748c59f5f6ea07319a9b22ddc3bb9648f1a3748e"
+      "sha256": "c1ba2511b7549e621a1f26f1d7c5ad15425fb78640ef6cc01a6acd683b08a947"
     },
     {
       "path": "data/annotations/symbol_mapping.csv",
@@ -75,7 +75,7 @@
     },
     {
       "path": "scripts/audit_sl.py",
-      "sha256": "2e8b83673e1b0357667089c1ed1d18bc274fa0288239bb94ccdaee6b0ab27704"
+      "sha256": "089d9a0acfff2b381023cd8bca85355cd4a515d4099c5ef74c0bc23ede7d1372"
     },
     {
       "path": "scripts/deliver_sl.py",
@@ -87,7 +87,7 @@
     },
     {
       "path": "scripts/run_pipeline.py",
-      "sha256": "f616b56a875423b947f1fb65491e95a1486387cdc1f27389d0bab8b657a3a6fb"
+      "sha256": "c84bc27416374b6514a5ac1c2fe7642859d190e4551dff5769ecc43c6e7607ab"
     },
     {
       "path": "scripts/run_sl_experiments.py",
@@ -95,7 +95,7 @@
     }
   ],
   "config": {
-    "version": "sl_response_2026-12-17",
+    "version": "sl_joint_2026-12-17",
     "objective": "Rank unmeasured metabolic enzyme x direct histone enzyme pairs by negative synergistic fitness signal, with explicit single-gene eligibility and resistance evidence",
     "frozen_before_fitting": true,
     "primary_event": "HT29 control-centered replicate-matched dLFC < -1",
@@ -173,5 +173,5 @@
     },
     "data_reuse": "Existing public data and prior test results were already examined; this is a revised internal experiment, not a new blinded external validation"
   },
-  "started_unix": 1797492487.089683
+  "started_unix": 1797500932.288443
 }

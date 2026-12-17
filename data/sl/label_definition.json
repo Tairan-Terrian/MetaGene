@@ -1,5 +1,5 @@
 {
-  "version": "sl_response_2026-12-17",
+  "version": "sl_joint_2026-12-17",
   "threshold": -1,
   "event": "control-centered dLFC < -1 with at least 2 measured biological replicates",
   "formula": "dLFC_r = LFC_AB,r - median(LFC_A+control,r at position1) - median(LFC_control+B,r at position2) + median(LFC_nonessential+nonessential,r)",

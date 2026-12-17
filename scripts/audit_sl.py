@@ -77,6 +77,8 @@ def main():
     audit_markers(ROOT, check)
     from screen_sl_response import audit_response
     audit_response(ROOT, check)
+    from benchmark_sl_joint import audit_joint
+    audit_joint(ROOT, check)
     result={'version':cfg['version'],'passed':all(x['passed'] for x in checks),'checks':checks,'count':len(checks)}
     for path in [out/'integrity_audit.json',ROOT/'results/integrity_audit.json']:path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'passed':result['passed'],'checks':len(checks)}))

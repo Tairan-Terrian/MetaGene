@@ -1,5 +1,5 @@
 {
-  "version": "sl_response_2026-12-17",
+  "version": "sl_joint_2026-12-17",
   "threshold": -1,
   "event": "control-centered dLFC < -1 with at least 2 measured biological replicates",
   "formula": "dLFC_r = LFC_AB,r - median(LFC_A+control,r at position1) - median(LFC_control+B,r at position2) + median(LFC_nonessential+nonessential,r)",
@@ -36,7 +36,7 @@
 {"phase_completed": "active"}
 {"phase_completed": "summarize"}
 {
-  "version": "sl_response_2026-12-17",
+  "version": "sl_joint_2026-12-17",
   "candidate_universe": 550,
   "previously_assayed_removed": 1,
   "top500": 500,
@@ -86,7 +86,10 @@
   "absolute_joint_gate": false
 }
 {"total": 500, "associated": 62, "both": 1, "eligible": 28, "SERPINE1": 49, "ERCC1": 14}
-{"version": "sl_response_2026-12-17", "genes": 53, "ht29_kd": 28, "landmarks": 965, "reference_rho": 0.1921741217325973, "inverse_genes": [], "drug_genes": ["DGUOK", "HDAC2"], "drug_status": {"baseline_depleted": 32, "inconclusive": 12, "discordant": 6, "depleted": 2, "incomplete": 1}, "drug_usable": 20, "hct8_vitro": 30, "hct8_vivo": 40, "slc43a1_enrichment": {"rko_lfc": 12.414677617114606, "sw038_lfc": 7.980355417636966, "sw050_lfc": 10.110359360845614}, "all": {"pairs": 550, "inverse_evaluable": 171, "inverse_direction": 20, "inverse_supported": 0, "oxa_evaluable": 96, "oxa_supported": 1, "oxa_baseline_review": 442, "oxa_incomplete": 12, "hct8_vitro": 181, "hct8_vivo": 305, "hct8_complete": 90, "hct8_both_contexts": 2, "both_evaluable": 30, "joint_priority": 0}, "top500": {"pairs": 500, "inverse_evaluable": 150, "inverse_direction": 20, "inverse_supported": 0, "oxa_evaluable": 96, "oxa_supported": 1, "oxa_baseline_review": 392, "oxa_incomplete": 12, "hct8_vitro": 159, "hct8_vivo": 287, "hct8_complete": 85, "hct8_both_contexts": 2, "both_evaluable": 30, "joint_priority": 0}, "top30": {"pairs": 30, "inverse_evaluable": 9, "inverse_direction": 0, "inverse_supported": 0, "oxa_evaluable": 7, "oxa_supported": 0, "oxa_baseline_review": 22, "oxa_incomplete": 1, "hct8_vitro": 5, "hct8_vivo": 18, "hct8_complete": 4, "hct8_both_contexts": 0, "both_evaluable": 1, "joint_priority": 0}, "markers": {"pairs": 28, "inverse_evaluable": 9, "inverse_direction": 1, "inverse_supported": 0, "oxa_evaluable": 8, "oxa_supported": 0, "oxa_baseline_review": 20, "oxa_incomplete": 0, "hct8_vitro": 4, "hct8_vivo": 20, "hct8_complete": 3, "hct8_both_contexts": 1, "both_evaluable": 3, "joint_priority": 0}, "measured_double_perturbations": 0, "affects_ranking": false}
+{"version": "sl_joint_2026-12-17", "genes": 53, "ht29_kd": 28, "landmarks": 965, "reference_rho": 0.1921741217325973, "inverse_genes": [], "drug_genes": ["DGUOK", "HDAC2"], "drug_status": {"baseline_depleted": 32, "inconclusive": 12, "discordant": 6, "depleted": 2, "incomplete": 1}, "drug_usable": 20, "hct8_vitro": 30, "hct8_vivo": 40, "slc43a1_enrichment": {"rko_lfc": 12.414677617114606, "sw038_lfc": 7.980355417636966, "sw050_lfc": 10.110359360845614}, "all": {"pairs": 550, "inverse_evaluable": 171, "inverse_direction": 20, "inverse_supported": 0, "oxa_evaluable": 96, "oxa_supported": 1, "oxa_baseline_review": 442, "oxa_incomplete": 12, "hct8_vitro": 181, "hct8_vivo": 305, "hct8_complete": 90, "hct8_both_contexts": 2, "both_evaluable": 30, "joint_priority": 0}, "top500": {"pairs": 500, "inverse_evaluable": 150, "inverse_direction": 20, "inverse_supported": 0, "oxa_evaluable": 96, "oxa_supported": 1, "oxa_baseline_review": 392, "oxa_incomplete": 12, "hct8_vitro": 159, "hct8_vivo": 287, "hct8_complete": 85, "hct8_both_contexts": 2, "both_evaluable": 30, "joint_priority": 0}, "top30": {"pairs": 30, "inverse_evaluable": 9, "inverse_direction": 0, "inverse_supported": 0, "oxa_evaluable": 7, "oxa_supported": 0, "oxa_baseline_review": 22, "oxa_incomplete": 1, "hct8_vitro": 5, "hct8_vivo": 18, "hct8_complete": 4, "hct8_both_contexts": 0, "both_evaluable": 1, "joint_priority": 0}, "markers": {"pairs": 28, "inverse_evaluable": 9, "inverse_direction": 1, "inverse_supported": 0, "oxa_evaluable": 8, "oxa_supported": 0, "oxa_baseline_review": 20, "oxa_incomplete": 0, "hct8_vitro": 4, "hct8_vivo": 20, "hct8_complete": 3, "hct8_both_contexts": 1, "both_evaluable": 3, "joint_priority": 0}, "measured_double_perturbations": 0, "affects_ranking": false}
+Completed wessels 30 graph fits
+Completed norman 30 graph fits
+{"total": 550, "covered": 171, "all_directions": 21, "all_stronger_than_single": 0, "all_at_threshold": 0, "direction_and_gain": 0, "with_oxa": 0}
            dataset            scope   n  positives  prevalence    auprc    auroc                 source_doi                                               hit_definition
      dede2020_a549    all_available  23          3    0.130435 0.432367 0.633333 10.1186/s13059-020-02173-2 dLFC < -1 and Cohen D > 0.8 (2024 source reanalysis; no FDR)
      dede2020_a549 pair_not_in_ht29  12          1    0.083333 0.083333 0.000000 10.1186/s13059-020-02173-2 dLFC < -1 and Cohen D > 0.8 (2024 source reanalysis; no FDR)
@@ -102,9 +105,9 @@
    in4mer2024_k562 pair_not_in_ht29  45          3    0.066667 0.055828 0.222222 10.1038/s41467-024-47795-3             dLFC < -1 (source effect-size threshold; no FDR)
 in4mer2024_meljuso    all_available 115         12    0.104348 0.388519 0.634304 10.1038/s41467-024-47795-3             dLFC < -1 (source effect-size threshold; no FDR)
 in4mer2024_meljuso pair_not_in_ht29  79          4    0.050633 0.057810 0.450000 10.1038/s41467-024-47795-3             dLFC < -1 (source effect-size threshold; no FDR)
-{"passed": true, "checks": 130}
+{"passed": true, "checks": 149}
 {
-  "version": "sl_response_2026-12-17",
+  "version": "sl_joint_2026-12-17",
   "n_candidates": 500,
   "predicted_dlfc_below_zero": 500,
   "predicted_dlfc_min": -0.685755632,
@@ -117,4 +120,4 @@ in4mer2024_meljuso pair_not_in_ht29  79          4    0.050633 0.057810 0.450000
   "marker_screen_modifies_synergy_rank": false,
   "response_analysis_modifies_synergy_rank": false
 }
-{"total_fits": 232, "inventory_files": 49}
+{"total_fits": 292, "inventory_files": 64}

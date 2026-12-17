@@ -1,5 +1,5 @@
 {
-  "version": "sl_response_2026-12-17",
+  "version": "sl_joint_2026-12-17",
   "n_candidates": 500,
   "predicted_dlfc_below_zero": 500,
   "predicted_dlfc_min": -0.685755632,
