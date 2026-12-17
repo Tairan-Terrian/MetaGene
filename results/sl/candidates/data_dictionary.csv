@@ -12,5 +12,5 @@ target_resistance_association_count,HCT116/SW480的耐药表达关联细胞背�
 biological_rationale,逐对功能事实、机制假说、预测及局限；来源列链接UniProt审查记录
 seed_score_sd/seed_dlfc_sd,优化随机性，不是实验标准误、FDR或完整预测不确定性
 top30_rank,按交付顺序选择，单基因最多出现3次；多样性选择不改变Top500排序
-protein_marker,至少一侧靶蛋白与 PAI-1 或 ERCC1 的肿瘤蛋白丰度相关。缺测单列，未达标不等于没有关联。
-marker_evidence,达标靶点及样本间相关方向。不能推断干预后的蛋白变化或药敏。
+protein_marker,耐药逆转验证的候选蛋白标志物。至少一个靶蛋白与 PAI-1 或 ERCC1 的丰度相关时标注。横线表示当前无关联标注，不代表阴性。
+marker_evidence,关联靶点及其与标志物在肿瘤样本中的相关方向。蛋白数据有限表示可用样本不足或丰度无变异。相关方向不能预测干预后蛋白或药敏变化。

@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REF = 'data/reference/markers'
 CFG = 'configs/resistance_markers.json'
 FIELDS = ['protein_marker', 'marker_evidence']
+DIRECTION = {'negative_correlation': '负相关', 'positive_correlation': '正相关'}
+LINK_FIELDS = ['top30_rank', 'top500_rank', 'metabolic_gene', 'chromatin_gene',
+               'protein_marker', 'marker_gene', 'associated_target', 'direction',
+               'n', 'rho', 'q']
 
 
 def load_matrix(ref, spec, ids):
@@ -50,12 +54,11 @@ def adjust(frame, config):
     frame['q'] = np.nan
     if tested.any():
         frame.loc[tested, 'q'] = false_discovery_control(frame.loc[tested, 'p'], method='bh')
-    frame['protein_pass'] = (frame.q.lt(config['max_bh_q_exclusive']) &
-                             frame.rho.abs().ge(config['min_abs_spearman']))
-    frame['status'] = np.select([~tested, frame.protein_pass & frame.rho.lt(0), frame.protein_pass],
-                                ['not_evaluable', 'inverse', 'positive'], default='below_cutoff')
+    linked = frame.q.lt(config['max_bh_q_exclusive']) & frame.rho.abs().ge(config['min_abs_spearman'])
+    frame['status'] = np.select([~tested, linked & frame.rho.lt(0), linked],
+                                ['limited_data', 'negative_correlation', 'positive_correlation'],
+                                default='estimated')
     return frame
-
 
 
 def evidence_for(root, config, genes):
@@ -83,19 +86,29 @@ def annotate(genes, lookup):
         related = False
         for g in genes:
             status = tests[g]
-            if status == 'not_evaluable':
+            if status == 'limited_data':
                 missing.append(f'{g}–{protein}')
-            elif status in ('positive', 'inverse'):
+            elif status in DIRECTION:
                 related = True
-                direction = '正相关' if status == 'positive' else '负相关'
-                details.append(f'{g} 与 {protein} {direction}')
+                details.append(f'{g} 与 {protein} {DIRECTION[status]}')
+            elif status != 'estimated':
+                raise ValueError(f'Unexpected marker status: {status}')
         if related:
             hits.append(protein)
-    label = ' / '.join(hits) or ('不可评估' if len(missing) == len(genes)*len(lookup)
-                               else '未达标（部分缺测）' if missing else '未达标')
     if missing:
-        details.append('不可评估 ' + '、'.join(missing))
-    return label, '。'.join(details) or '未发现达标关联'
+        details.append('蛋白数据有限（' + '、'.join(missing) + '）')
+    return ' / '.join(hits) or '—', '。'.join(details) or '—'
+
+
+def marker_links(short, evidence):
+    """One row per observed target–protein link, ordered by existing Top30 rank."""
+    for r in short:
+        for e in evidence:
+            if e['status'] not in DIRECTION or e['gene'] not in (r['metabolic_gene'], r['chromatin_gene']):
+                continue
+            yield {**{k:r[k] for k in LINK_FIELDS[:4]}, 'protein_marker': e['protein'],
+                   'marker_gene': e['marker'], 'associated_target': e['gene'],
+                   'direction': DIRECTION[e['status']], **{k:e[k] for k in ['n','rho','q']}}
 
 
 def mapping(evidence, core):
@@ -147,11 +160,18 @@ def audit_markers(root, check):
     check('no_small_sample_calls', ev.loc[ev.n.lt(cfg['min_complete_samples']), 'p'].isna().all())
     adjusted = adjust(ev.copy(), cfg)
     check('marker_bh_and_status', np.allclose(adjusted.q, ev.q, equal_nan=True) and
-          adjusted.status.equals(ev.status) and adjusted.protein_pass.equals(ev.protein_pass))
+          adjusted.status.equals(ev.status))
     labels = mapping(ev, core)
     for src, dst in tables():
         check('annotations_' + Path(dst).stem, (out/dst).read_bytes() == (out/'sl'/src).read_bytes()
               and all(tuple(r[k] for k in FIELDS) == labels[r['pair_key']] for r in read(out/dst)))
+    short = read(out/'candidates/top30.csv')
+    links = read(out/'markers/top30_marker_links.csv')
+    check('marker_links_match_gene_statistics',
+          links == list(marker_links(short, read(out/'markers/gene_marker_evidence.csv'))))
+    check('marked_top30_pairs_preserve_order',
+          list(dict.fromkeys(r['top30_rank'] for r in links)) ==
+          [r['top30_rank'] for r in short if r['protein_marker'] != '—'])
     top = read(out/'candidates/top500.csv')
     handoff = read(out/'handoff/500_pair_targets.csv')
     check('annotated_handoff_order', [r['pair_key'] for r in top] == [r['pair_key'] for r in handoff])
@@ -179,8 +199,13 @@ def main():
         write_annotated(out/'sl'/src, labels)
         (out/dst).write_bytes((out/'sl'/src).read_bytes())
     path = out/'sl/candidates/data_dictionary.csv'
-    definitions = ['至少一侧靶蛋白与 PAI-1 或 ERCC1 的肿瘤蛋白丰度相关。缺测单列，未达标不等于没有关联。',
-                   '达标靶点及样本间相关方向。不能推断干预后的蛋白变化或药敏。']
+    links = marker_links(read(out/'candidates/top30.csv'), read(out/'markers/gene_marker_evidence.csv'))
+    with (out/'markers/top30_marker_links.csv').open('w', newline='') as f:
+        writer = csv.DictWriter(f, LINK_FIELDS, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(links)
+    definitions = ['耐药逆转验证的候选蛋白标志物。至少一个靶蛋白与 PAI-1 或 ERCC1 的丰度相关时标注。横线表示当前无关联标注，不代表阴性。',
+                   '关联靶点及其与标志物在肿瘤样本中的相关方向。蛋白数据有限表示可用样本不足或丰度无变异。相关方向不能预测干预后蛋白或药敏变化。']
     data = [r for r in read(path) if r['field'] not in FIELDS]
     with path.open('w', newline='') as f:
         writer = csv.DictWriter(f, ['field','definition_zh'], lineterminator='\n')
@@ -189,7 +214,7 @@ def main():
         for key, meaning in zip(FIELDS, definitions):
             writer.writerow(dict(field=key, definition_zh=meaning))
     (out/'candidates/data_dictionary.csv').write_bytes(path.read_bytes())
-    print(evidence[evidence.protein_pass].to_string(index=False))
+    print(evidence[evidence.status.isin(DIRECTION)].to_string(index=False))
     for name in ('top500','top30','priority8'):
         print(name, pd.read_csv(out/f'candidates/{name}.csv').protein_marker.value_counts().to_dict())
 

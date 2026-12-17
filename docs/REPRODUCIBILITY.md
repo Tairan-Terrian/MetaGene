@@ -36,7 +36,11 @@ python scripts/write_sl_documents.py
 python scripts/finalize_sl_release.py
 ```
 
-交付表为 [500_pair_targets.csv](../results/handoff/500_pair_targets.csv)，统计依据见[靶点与蛋白关联](../results/markers/gene_marker_evidence.csv)。可用 `python -m unittest discover -s tests -v` 检查标注逻辑。发布清单记录仓库提交时的内容，修改代码后请在新的输出目录运行。
+交付表为 [500_pair_targets.csv](../results/handoff/500_pair_targets.csv)，[Top30 标志物关联表](../results/markers/top30_marker_links.csv)按原排名列出每对组合的关联靶点、标志物及统计量。若一对组合有多条关联，分别列出各条。统计依据见[靶点与蛋白关联](../results/markers/gene_marker_evidence.csv)。
+
+基因级统计表中，`n` 为同时检出的样本数，`rho` 为 Spearman 相关系数，`p` 为双侧置换检验结果，`q` 为多重检验校正结果。`status` 中的 `negative_correlation` 和 `positive_correlation` 表示组合表引用的负相关和正相关，`estimated` 表示仅保留统计估计，`limited_data` 表示可用样本有限或丰度无变异。组合表中的横线（—）表示没有标注，证据栏单独说明数据覆盖情况。
+
+可用 `python -m unittest discover -s tests -v` 检查标注逻辑。发布清单记录仓库提交时的内容，修改代码后请在新的输出目录运行。
 
 ## 从头训练当前版本
 

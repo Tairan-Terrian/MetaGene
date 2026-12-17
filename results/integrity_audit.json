@@ -463,9 +463,17 @@
       "passed": true
     },
     {
+      "check": "marker_links_match_gene_statistics",
+      "passed": true
+    },
+    {
+      "check": "marked_top30_pairs_preserve_order",
+      "passed": true
+    },
+    {
       "check": "annotated_handoff_order",
       "passed": true
     }
   ],
-  "count": 116
+  "count": 118
 }

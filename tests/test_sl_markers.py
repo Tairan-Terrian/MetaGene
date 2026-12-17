@@ -9,7 +9,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from annotate_sl_markers import association, adjust, annotate, write_annotated, read, FIELDS
+from annotate_sl_markers import association, adjust, annotate, write_annotated, read, FIELDS, marker_links
 from tempfile import TemporaryDirectory
 
 CONFIG = json.loads((ROOT / 'configs/resistance_markers.json').read_text())
@@ -34,29 +34,40 @@ class MarkerTests(unittest.TestCase):
     def test_bh_with_missing_and_boundary(self):
         e = adjust(pd.DataFrame(dict(p=[.01, .05, np.nan, .002], rho=[-.33,.9,np.nan,.29])), CONFIG)
         np.testing.assert_allclose(e.q, [.015, .05, np.nan, .006])
-        self.assertEqual(e.protein_pass.tolist(), [True,False,False,False])
+        self.assertEqual(e.status.tolist(), ['negative_correlation', 'estimated', 'limited_data', 'estimated'])
 
     def test_hit_on_either_side(self):
-        tests = {'PAI-1':{'a':'inverse', 'b':'below_cutoff'},
-                 'ERCC1':{'a':'not_evaluable', 'b':'positive'}}
+        tests = {'PAI-1':{'a':'negative_correlation', 'b':'estimated'},
+                 'ERCC1':{'a':'limited_data', 'b':'positive_correlation'}}
         for genes in [('a','b'), ('b','a')]:
             name, detail = annotate(genes, tests)
             self.assertEqual(name, 'PAI-1 / ERCC1')
             self.assertIn('a 与 PAI-1 负相关',detail)
             self.assertIn('b 与 ERCC1 正相关',detail)
-            self.assertIn('不可评估',detail)
+            self.assertIn('蛋白数据有限（a–ERCC1）',detail)
 
     def test_missingness(self):
-        for status, expected in [('not_evaluable','不可评估'), ('below_cutoff','未达标（部分缺测）')]:
-            self.assertEqual(annotate(('a','b'),{'PAI-1':{'a':'not_evaluable','b':status}})[0],expected)
-        self.assertEqual(annotate(('a','b'),{'ERCC1':{'a':'below_cutoff','b':'below_cutoff'}})[0],'未达标')
+        for status in ['limited_data','estimated']:
+            name, detail = annotate(('a','b'),{'PAI-1':{'a':'limited_data','b':status}})
+            self.assertEqual(name, '—')
+            self.assertIn('a–PAI-1',detail)
+        self.assertEqual(annotate(('a','b'),{'ERCC1':{'a':'estimated','b':'estimated'}}),('—','—'))
+
+    def test_shared_link_is_reused_only_for_matching_pairs(self):
+        pairs = [dict(top30_rank=str(i), top500_rank=str(i+2), metabolic_gene=a, chromatin_gene=b)
+                 for i,(a,b) in enumerate([('A','B'),('C','D'),('E','B')],1)]
+        hit = dict(protein='PAI-1', marker='SERPINE1', gene='B', status='negative_correlation',
+                   n='70', rho='-0.4', q='0.016')
+        links = list(marker_links(pairs,[hit,dict(hit,gene='C',status='estimated')]))
+        self.assertEqual([r['top30_rank'] for r in links],['1','3'])
+        self.assertTrue(all(r['associated_target']=='B' and r['direction']=='负相关' for r in links))
 
     def test_idempotent_and_unchanged_scores(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / 'pairs.csv'
             path.write_text('pair_key,chromatin_gene,score\nb,X,0.1200\na,Y,7.123456789012345678\n')
             before = read(path)
-            labels = {'a': ('PAI-1','related'), 'b': ('未达标','none')}
+            labels = {'a': ('PAI-1','related'), 'b': ('—','—')}
             write_annotated(path, labels)
             first = path.read_bytes()
             write_annotated(path, labels)

@@ -56,7 +56,7 @@ def mechanism(row,annotation):
     else:
         bridge='可检验的假说是代谢稳态受扰后，细胞对该组蛋白修饰通路的适应性调节依赖增强；现有功能注释本身不能证明二者形成代偿。'
     s=f'当前单基因审查为{row.single_effect_status}；模型估计dLFC={row.pred_dlfc:.3f}，HT29强协同事件校准分数={row.synergy_probability:.4f}。'
-    evidence=('HCT116/SW480至少一臂具有耐药表达关联，支持背景相关性。' if row.target_resistance_association_count>0 else '尚无达到预设阈值的HCT116/SW480耐药表达关联。')
+    evidence=('HCT116/SW480至少一臂具有耐药表达关联，支持背景相关性。' if row.target_resistance_association_count>0 else 'HCT116/SW480 耐药表达分析仅提供背景信息，当前组合的关联背景数为 0。')
     return base+bridge+s+evidence+'以上为功能事实支持的组合假说，未证明该配对在耐药细胞中合成致死或逆转耐药。'
 
 
